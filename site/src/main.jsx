@@ -4,7 +4,7 @@ const lazyNamed=(loader,name)=>React.lazy(()=>loader().then(m=>({default:m[name]
 const Hub=lazyNamed(()=>import('./Plus'),'Hub')
 const ProjectExtra=lazyNamed(()=>import('./Plus'),'ProjectExtra')
 const Tools=lazyNamed(()=>import('./Studio'),'Tools')
-const Info=lazyNamed(()=>import('./Plus'),'Info')
+const Info=lazyNamed(()=>import('./Plus'),'Info'),Stats=lazyNamed(()=>import('./Plus'),'Stats')
 const Social=lazyNamed(()=>import('./Plus'),'Social')
 const MusicPlayer=lazyNamed(()=>import('./Plus'),'MusicPlayer')
 const Hello=()=>{let h=new Date().getHours();return rows('个人资料')[0]?.hello||((h<6?'Still up?':h<12?'Morning,':h<18?'Hey,':'Evening,')+' I’m')}
@@ -162,7 +162,7 @@ function Pages(){
  <Screen active={id==='work'} label={names[1]}><Projects/></Screen>
   {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}</Life></React.Suspense></Screen>)}
  <Screen active={id==='music'} label={names[3]}><section className="wrap life"><React.Suspense fallback={<PageFallback/>}><Music/></React.Suspense></section></Screen>
- <Screen active={id==='about'} label={names[4]}><About/><Preferences/><React.Suspense fallback={null}><Info/></React.Suspense><React.Suspense fallback={null}><Social/></React.Suspense><footer className="wrap"><Mark/><span>© {new Date().getFullYear()} Young__Yang</span><button onClick={()=>go(0)}>{en?'Home':'回首页'}</button></footer></Screen>
+ <Screen active={id==='about'} label={names[4]}><About/><Preferences/><React.Suspense fallback={null}><Info/></React.Suspense><React.Suspense fallback={null}><Stats/></React.Suspense><React.Suspense fallback={null}><Social/></React.Suspense><footer className="wrap"><Mark/><span>© {new Date().getFullYear()} Young__Yang</span><button onClick={()=>go(0)}>{en?'Home':'回首页'}</button></footer></Screen>
  {detail&&<Screen active key={id} label={works[stories.indexOf(id)].title[en]}><Detail id={id}/></Screen>}
  </>
 }

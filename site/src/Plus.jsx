@@ -89,6 +89,22 @@ export function Info(){
  <button onClick={()=>{localStorage.removeItem('yy-theme');location.reload()}}>外观跟随系统</button></section>
 }
 
+
+export function Stats(){
+ const [pl,setPl]=S(null)
+ E(()=>{fetch('/playlist.json').then(r=>r.json()).then(setPl).catch(()=>{})},[])
+ if(!pl)return null
+ const songs=pl.songs||[],art={}
+ songs.forEach(s=>{const a=(s[1]||'').split(' / ')[0];if(a)art[a]=(art[a]||0)+1})
+ const top=Object.entries(art).sort((a,b)=>b[1]-a[1]).slice(0,6),hours=Math.round(songs.reduce((n,s)=>n+(s[3]||0),0)/3600)
+ const groups={};frames.forEach(f=>{if(f.group)groups[f.group]=(groups[f.group]||0)+1})
+ return <section className="wrap yy extra"><h3>数据里的我</h3><small>歌单与照片，都是自动统计的真实数字</small>
+ <div className="statgrid">
+ <div className="tile"><b>{songs.length} 首收藏</b><p>全部听完要 {hours} 小时，接近三天三夜。</p>{top.map(([a,n])=><label key={a}>{a} · {n}<progress value={n} max={top[0][1]}/></label>)}</div>
+ <div className="tile"><b>{frames.length} 张专题</b><p>精选 12 张是门面，其余是慢慢翻的底片。</p>{Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([g,n])=><label key={g}>{g} · {n}<progress value={n} max={Math.max(...Object.values(groups))}/></label>)}</div>
+ <div className="tile"><b>{visible().length} 件作品</b><p>影像、城市、游戏、音乐、工具、实验——大二的全部家当。</p><p>在做：EwokOS、Lightcraft、实验室。归档的计算器是来时路。</p></div>
+ </div></section>
+}
 export function MusicLinks(){
  const tracks=rows('音乐'),[q,query]=S(''),[recent,save]=S(localStorage.yyRecent||'')
  const remember=t=>{save(t);localStorage.yyRecent=t}

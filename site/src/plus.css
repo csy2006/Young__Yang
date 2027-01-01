@@ -85,3 +85,5 @@ body.docked #root>nav{width:min(calc(100vw - 64px),385px);scale:1}
 h1.wordmark{font-size:min(7.35vw,103px)}
 .wordmark>span>span:nth-child(6){margin-right:.13em}
 @media(max-width:700px){h1.wordmark{font-size:min(13.6vw,78px)}}
+
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}.statgrid .tile{margin:0}.statgrid label{display:grid;gap:4px;font-size:13px;color:var(--muted);width:100%}.statgrid progress{width:100%;height:6px;appearance:none}.statgrid progress::-webkit-progress-bar{background:var(--soft);border-radius:9px}.statgrid progress::-webkit-progress-value{background:var(--ink);border-radius:9px}.statgrid .tile b{font-size:22px;letter-spacing:-.02em}
