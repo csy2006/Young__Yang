@@ -89,7 +89,7 @@ export function GithubFeed(){
  const msg=e=>e.payload?.commits?.[0]?.message?.split('\n')[0]||e.payload?.action||''
  if(!items)return null
  return <div className="tile ghfeed"><button className="ghhead" onClick={()=>{setOpen(!open);localStorage.yyGhOpen=open?'0':'1'}}><b>GitHub 动态</b><small>每 3 分钟同步 · csy2006</small><span>{open?'收起':'展开'}</span></button>
- {open&&<ul>{items.slice(0,8).map(e=><li key={e.id}><a href={'https://github.com/'+e.repo.name} target="_blank" rel="noreferrer">{label(e)} {e.repo.name.split('/')[1]}</a>{msg(e)&&<span>{msg(e)}</span>}<time>{new Date(e.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></li>)}</ul>}</div>
+ {open&&<ul>{[...items].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8).map(e=><li key={e.id}><a href={'https://github.com/'+e.repo.name} target="_blank" rel="noreferrer">{label(e)} {e.repo.name.split('/')[1]}</a>{msg(e)&&<span>{msg(e)}</span>}<time>{new Date(e.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></li>)}</ul>}</div>
 }
 
 export function Info(){
