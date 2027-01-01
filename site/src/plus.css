@@ -140,3 +140,7 @@ body::after{background:#ffb37a;bottom:-20vmax;right:-14vmax;animation:yyDrift 32
 .hero .actions .btn.secondary{animation:yyBob 4.5s ease-in-out -2.2s infinite}
 .hero p{animation:yySway 8s ease-in-out infinite;transform-origin:0 50%}
 @media(prefers-reduced-motion:reduce){.hero .wordmark>span>span,.hero::before,.hero::after{animation:none!important}}
+.widgets>*{animation:yyBob 6.5s ease-in-out infinite}
+.widgets>*:nth-child(2n){animation-delay:-2.2s}
+.widgets>*:nth-child(3n){animation-delay:-4.3s}
+body::before,body::after{opacity:.24}
