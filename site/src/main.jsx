@@ -2,7 +2,8 @@ import {repos} from './repos'
 import '@fontsource/ma-shan-zheng/400.css'
 import {FilmStrip} from './visual'
 import {push,pressProps} from './events'
-const lazyNamed=(loader,name)=>React.lazy(()=>loader().then(m=>({default:m[name]})))
+const lazyRetry=loader=>loader().catch(e=>{if(!sessionStorage.yyReload){sessionStorage.yyReload='1';location.reload()}throw e})
+const lazyNamed=(loader,name)=>React.lazy(()=>lazyRetry(loader).then(m=>({default:m[name]})))
 const Hub=lazyNamed(()=>import('./Plus'),'Hub')
 const ProjectExtra=lazyNamed(()=>import('./Plus'),'ProjectExtra')
 const Tools=lazyNamed(()=>import('./Studio'),'Tools')
@@ -25,7 +26,7 @@ import BezierEasing from 'bezier-easing'
 import {assets,works,profile} from './works'
 import {Locale,useLang,Segment,Mark,Star,Github,spring,ext} from './ui'
 import {shoreline} from './sea'
-const Lab=React.lazy(()=>import('./Lab'))
+const Lab=React.lazy(()=>lazyRetry(()=>import('./Lab')))
 const Life=lazyNamed(()=>import('./Life'),'Life')
 const Music=lazyNamed(()=>import('./Life'),'Music')
 import {useRoute,pages,stories,cameras,linkFor,pathFor,openPage,back,go,interests,sections} from './routes'
