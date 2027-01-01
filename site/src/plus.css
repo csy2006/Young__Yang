@@ -133,14 +133,16 @@ body::after{background:#ffb37a;bottom:-20vmax;right:-14vmax;animation:yyDrift 32
 .hero .wordmark>span>span:nth-child(8){animation-delay:-2.1s}.hero .wordmark>span>span:nth-child(9){animation-delay:-2.4s}
 .hero .wordmark>span>span:nth-child(10){animation-delay:-2.7s}.hero .wordmark>span>span:nth-child(11){animation-delay:-3s}
 .hero{position:relative}
-.hero::before,.hero::after{content:"✦";position:absolute;color:#f5a623;pointer-events:none;animation:yyTwinkle 2.8s ease-in-out infinite;z-index:2}
-.hero::before{top:16%;left:46%;font-size:22px}
-.hero::after{top:58%;left:6%;font-size:17px;animation-delay:-1.4s;color:#7aa7ff}
+.hero .intro::before,.hero .intro::after{content:"✦";position:absolute;color:#f5a623;pointer-events:none;animation:yyTwinkle 2.8s ease-in-out infinite;z-index:2}
+.hero .intro::before{top:16%;left:46%;font-size:22px}
+.hero .intro::after{top:58%;left:6%;font-size:17px;animation-delay:-1.4s;color:#7aa7ff}
 .hero .actions .btn.primary{animation:yyGlow 3.2s ease-in-out infinite,yyBob 4.5s ease-in-out infinite}
 .hero .actions .btn.secondary{animation:yyBob 4.5s ease-in-out -2.2s infinite}
 .hero p{animation:yySway 8s ease-in-out infinite;transform-origin:0 50%}
-@media(prefers-reduced-motion:reduce){.hero .wordmark>span>span,.hero::before,.hero::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hero .wordmark>span>span,.hero .intro::before,.hero .intro::after{animation:none!important}}
 .widgets>*{animation:yyBob 6.5s ease-in-out infinite}
 .widgets>*:nth-child(2n){animation-delay:-2.2s}
 .widgets>*:nth-child(3n){animation-delay:-4.3s}
 body::before,body::after{opacity:.24}
+
+.hero .intro{position:relative}
