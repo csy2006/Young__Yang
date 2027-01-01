@@ -132,3 +132,4 @@ html,body{overflow-x:hidden}
 .ahgrid span{border-radius:12px;padding:10px;min-height:56px;display:flex;flex-direction:column;justify-content:space-between}
 .ahgrid b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ahgrid small{color:var(--muted)}
 .detail .cover{max-height:560px}.detail .cover img{width:100%;height:100%;object-fit:cover}
+.exifrow>div{flex:1}.exifrow span{flex:1}.exifrow i{width:min(64px,80%)}
