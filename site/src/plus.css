@@ -148,3 +148,10 @@ body::before,body::after{opacity:.24}
 .filmtrack img{height:118px!important;width:158px!important;object-fit:cover;border-radius:6px;display:block}
 @media(max-width:640px){.filmtrack img{height:92px!important;width:124px!important}}
 .hero .wordmark>span>span{animation:yyWave 2.2s ease-in-out infinite!important}
+/* 小羊敲键盘 */
+@keyframes yyType{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(3px) rotate(-1.6deg)}50%{transform:translateY(-2px) rotate(1.2deg)}75%{transform:translateY(3px) rotate(.8deg)}}
+@keyframes yyCode{0%,100%{opacity:.25;transform:translateY(0) scale(.9)}50%{opacity:1;transform:translateY(-8px) scale(1.15)}}
+.hero .mascot img{animation:yyType .42s ease-in-out infinite;transform-origin:50% 85%}
+.hero .scribble.code{animation:yyCode 1.1s ease-in-out infinite}
+.buddy img{animation:yyType .5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero .mascot img,.buddy img{animation:none!important}}

@@ -60,7 +60,7 @@ function Header({night,theme,language}){
  <button className="theme" onClick={theme} title={label} aria-label={label}><AnimatePresence mode="wait" initial={false}><motion.span key={night?'n':'d'} initial={{scale:.4,rotate:-70}} animate={{scale:1,rotate:0}} exit={{scale:.35,rotate:60}} transition={{duration:.15}}>{night?<Sun size={21}/>:<Moon size={21}/>}</motion.span></AnimatePresence></button></div></div></header>{mobile&&navigation}</>
 }
 function Mascot(){
- const en=useLang(),reduced=useReducedMotion(),[hit,change]=useState(0),[open,set]=useState(false)
+ const en=useLang(),reduced=useReducedMotion(),[hit,change]=useState(()=>+localStorage.yyHit||0),[open,set]=useState(false)
  const [nap,sleep]=useState(false)
  useEffect(()=>{const t=setTimeout(()=>sleep(true),45000);return()=>clearTimeout(t)},[hit])
  const x=useSpring(0,{stiffness:140,damping:19}),y=useSpring(0,{stiffness:140,damping:19})
@@ -74,7 +74,7 @@ function Mascot(){
  <div className="dotfield"/><span aria-hidden="true" className="scribble code">&lt;/&gt;</span>
  <svg className="scribble twinkles" viewBox="0 0 74 72" aria-hidden="true"><path d="M25 18Q26 42 4 46Q26 45 30 68Q30 48 48 42Q27 42 25 18Z"/><path d="M56 3Q57 16 46 19Q58 18 60 30Q60 18 70 15Q57 16 56 3Z"/></svg>
  <svg className="scribble marks" viewBox="0 0 60 55" aria-hidden="true"><path d="m5 25 6-20m9 28 21-22m-10 34 24-5"/></svg>
- <button className="mascot" aria-label={en?'Say hi to Yang':'和小羊打个招呼'} onPointerMove={follow} onPointerLeave={()=>{x.set(0);y.set(0)}} onClick={()=>{change(n=>n+1);set(true);push("pet")}}>
+ <button className="mascot" aria-label={en?'Say hi to Yang':'和小羊打个招呼'} onPointerMove={follow} onPointerLeave={()=>{x.set(0);y.set(0)}} onClick={()=>{change(n=>{localStorage.yyHit=n+1;return n+1});set(true);push("pet")}}>
  <motion.span className={nap?"nap":""} drag dragSnapToOrigin dragElastic={.3} dragConstraints={{left:-40,right:40,top:-30,bottom:30}} style={{x,y,touchAction:"none",filter:"hue-rotate("+Math.floor(hit/4)*50+"deg)"}}><motion.img src={assets.mascot} alt="" draggable="false" fetchPriority="high" key={hit} initial={false} animate={!hit||reduced?{}:{y:[0,-16,0,-4,0],rotate:[0,-3,1,-1,0]}} transition={{duration:.54,ease:'easeOut'}}/>{nap?<b className="sleep">Z z z</b>:hit>=5&&<b className="outfit">{['🎧','👑','🎓','🎀','📷','☕','🎸','🕶️','🧢','🌸'][Math.floor((hit-5)/3)%10]}</b>}</motion.span></button>
  <div className="bubble-slot" aria-live="polite"><AnimatePresence>{open&&<motion.span className="bubble glass" initial={{opacity:0,scale:.65,y:14}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,y:-10,scale:.92}} transition={spring} key={hit}>{phrases[(hit-1)%phrases.length]}</motion.span>}</AnimatePresence></div></motion.div>
 }
