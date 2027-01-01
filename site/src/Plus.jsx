@@ -82,9 +82,21 @@ export function ProjectExtra({w}){
 export function Info(){
  const m=me()
  return <section className="wrap yy extra">
- <div className="tile"><b>相机</b><div className="camgrid">{[['a6000','Sony A6000','日常主力'],['zve10','Sony ZV-E10','拍视频'],['70d','Canon 70D','单反的仪式感'],['ricoh','理光双反','慢慢拍']].map(([id,name,note])=><figure key={id}><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><figcaption><strong>{name}</strong><small>{note}</small></figcaption></figure>)}</div><p>{m.about0}</p></div>
+ <Cameras m={m}/>
  <div className="tile"><b>关于我</b><p>{m.about2}</p><p>{m.about3}</p><p>{m.about7}</p><p>{m.about1}</p>{m.links&&<div className="line">{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="chip" {...ext} href={b}>{a} ↗</a>:null})}</div>}</div>
  </section>
+}
+
+const CAMERAS=[
+ ['a6000','Sony A6000','日常主力','APS-C · 2430 万像素','专题里大部分照片出自它。小、快、对焦利落，揣进包里就能出门扫街。'],
+ ['zve10','Sony ZV-E10','拍视频','APS-C · 4K 视频','为视频而生的机身，翻转屏和产品展示对焦很顺手，记录日常和实验室。'],
+ ['70d','Canon 70D','单反的仪式感','APS-C · 2020 万像素','光学取景器里看出去的世界不一样。重一点，慢一点，但每一次快门都很有分量。'],
+ ['ricoh','理光双反','慢慢拍','120 胶片 · 双镜头反光','腰平取景，左右是反的。一卷只有 12 张，所以每一张都先想好再按。']]
+export function Cameras({m}){
+ const [open,set]=S(null),cam=CAMERAS.find(c=>c[0]===open)
+ return <div className="tile"><b>相机</b><div className="camgrid">{CAMERAS.map(([id,name,note])=><button key={id} className="camcard" onClick={()=>set(open===id?null:id)} aria-expanded={open===id}><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><span><strong>{name}</strong><small>{note}</small></span></button>)}</div>
+ {cam&&<div className="camdetail"><img src={'/cameras/'+cam[0]+'.webp'} alt={cam[1]}/><div><h4>{cam[1]}</h4><small>{cam[3]}</small><p>{cam[4]}</p></div></div>}
+ <p>{m.about0}</p></div>
 }
 
 export function Stats(){
