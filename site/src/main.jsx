@@ -165,7 +165,7 @@ function Pages(){
  <Screen active={id==='home'} label={names[0]}><Hero/><FilmStrip/><Dashboard/></Screen>
  {id==='gallery'&&<Screen active label="摄影专题"><React.Suspense fallback={<PageFallback/>}><Gallery/></React.Suspense></Screen>}
  <Screen active={id==='work'} label={names[1]}><Projects/></Screen>
-  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}{v==="life"&&<><WeatherCal/><Cameras m={{}}/></>}</Life></React.Suspense></Screen>)}
+  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}{v==="today"&&<><WeatherCal/><Cameras m={{}}/></>}</Life></React.Suspense></Screen>)}
  <Screen active={id==='music'} label={names[3]}><section className="wrap life"><React.Suspense fallback={<PageFallback/>}><Music/></React.Suspense></section></Screen>
  <Screen active={id==='about'} label={names[4]}><About/><Preferences/><React.Suspense fallback={null}><Info/></React.Suspense><React.Suspense fallback={null}><Stats/></React.Suspense><React.Suspense fallback={null}><Social/></React.Suspense><footer className="wrap"><Mark/><span>© {new Date().getFullYear()} Young__Yang</span><button onClick={()=>go(0)}>{en?'Home':'回首页'}</button></footer></Screen>
  {cameras.includes(id)&&<Screen active key={id} label={id}><React.Suspense fallback={<PageFallback/>}><CameraDetail id={id}/></React.Suspense></Screen>}
