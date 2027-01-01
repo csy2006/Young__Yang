@@ -1,4 +1,5 @@
 import {repos} from './repos'
+import '@fontsource/ma-shan-zheng/400.css'
 import {FilmStrip} from './visual'
 import {push,pressProps} from './events'
 const lazyNamed=(loader,name)=>React.lazy(()=>loader().then(m=>({default:m[name]})))

@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.6",
     "@fontsource/caveat": "^5.2.6",
+    "@fontsource/ma-shan-zheng": "^6.0.1",
     "@number-flow/react": "^0.5.10",
     "bezier-easing": "^2.1.0",
     "exifr": "7.1.3",
