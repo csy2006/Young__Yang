@@ -214,3 +214,5 @@ body::before,body::after{opacity:.24}
 @keyframes yyBtnIcon{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
 .hero .actions button:active,.hero .actions a:active{transform:scale(.94)}
 @media(prefers-reduced-motion:reduce){.hero .actions button,.hero .actions a,.hero .actions svg{animation:none!important}}
+.hero .mascot:before{display:none!important}
+.hero .mascot img{filter:none!important}
