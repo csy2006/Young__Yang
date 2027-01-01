@@ -9,7 +9,7 @@ const ProjectExtra=lazyNamed(()=>import('./Plus'),'ProjectExtra')
 const Tools=lazyNamed(()=>import('./Studio'),'Tools')
 const Info=lazyNamed(()=>import('./Plus'),'Info'),Stats=lazyNamed(()=>import('./Plus'),'Stats'),CameraDetail=lazyNamed(()=>import('./Plus'),'CameraDetail')
 const Social=lazyNamed(()=>import('./Plus'),'Social')
-const WeatherCal=lazyNamed(()=>import('./Plus'),'WeatherCal'),Cameras=lazyNamed(()=>import('./Plus'),'Cameras')
+const WeatherCal=lazyNamed(()=>import('./Plus'),'WeatherCal'),Cameras=lazyNamed(()=>import('./Plus'),'Cameras'),Weibo=lazyNamed(()=>import('./Plus'),'Weibo')
 const MusicPlayer=lazyNamed(()=>import('./Plus'),'MusicPlayer')
 const Hello=()=>{let h=new Date().getHours();return rows('个人资料')[0]?.hello||((h<6?'Still up?':h<12?'Morning,':h<18?'Hey,':'Evening,')+' I’m')}
 const PageFallback=()=><div className="page-loading" aria-busy="true"/>
@@ -85,7 +85,7 @@ function Hero(){
  return <section className="hero wrap" id="home">
  <div className="intro"><div className="hello"><Hello/><svg viewBox="0 0 50 42" aria-hidden="true"><path d="m7 22 5-16m4 22 16-16m-7 24 19-3"/></svg></div>
  <h1 className="wordmark" aria-label="Young__Yang"><span aria-hidden="true">{[...'Young__Yang'].map((c,i)=><span key={i} style={{animationDelay:(-i*.18)+'s'}}>{c}</span>)}</span><i/></h1>
- <p>{en?'Data science student at GPNU. I code in C and React, listen to Khalil Fong and take my camera for coffee.':<><span style={{display:'block'}}>广师大 · 数据科学与大数据技术</span>写代码，听方大同，用相机记下日常。</>}</p>
+ <p>{en?'Data science student at GPNU. I code in C and React, listen to Khalil Fong and take my camera for coffee.':<><span style={{display:'block'}}>广师大 · 数据科学与大数据技术</span>志如青鸾凌云，谦似白鸽守朴<span style={{display:'block'}}>00337788</span></>}</p>
  <div className="actions"><button className="btn primary" onClick={()=>go(1)}><LayoutGrid size={18}/>{en?'My work':'我的作品'}</button><button className="btn secondary" onClick={()=>openPage("gallery")}><Camera size={18}/>{en?'Photography':'摄影专题'}</button></div>
  </div><Mascot/></section>
 }
@@ -165,7 +165,7 @@ function Pages(){
  <Screen active={id==='home'} label={names[0]}><Hero/><FilmStrip/><Dashboard/></Screen>
  {id==='gallery'&&<Screen active label="摄影专题"><React.Suspense fallback={<PageFallback/>}><Gallery/></React.Suspense></Screen>}
  <Screen active={id==='work'} label={names[1]}><Projects/></Screen>
-  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}{v==="today"&&<><WeatherCal/><Cameras m={{}}/></>}</Life></React.Suspense></Screen>)}
+  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}{v==="today"&&<><WeatherCal/><Cameras m={{}}/></>}{v==="weibo"&&<Weibo/>}</Life></React.Suspense></Screen>)}
  <Screen active={id==='music'} label={names[3]}><section className="wrap life"><React.Suspense fallback={<PageFallback/>}><Music/></React.Suspense></section></Screen>
  <Screen active={id==='about'} label={names[4]}><About/><Preferences/><React.Suspense fallback={null}><Info/></React.Suspense><React.Suspense fallback={null}><Stats/></React.Suspense><React.Suspense fallback={null}><Social/></React.Suspense><footer className="wrap"><Mark/><span>© {new Date().getFullYear()} Young__Yang</span><button onClick={()=>go(0)}>{en?'Home':'回首页'}</button></footer></Screen>
  {cameras.includes(id)&&<Screen active key={id} label={id}><React.Suspense fallback={<PageFallback/>}><CameraDetail id={id}/></React.Suspense></Screen>}

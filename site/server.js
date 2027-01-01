@@ -38,6 +38,18 @@ export default {async fetch(req,env){
   events.sort((a,b)=>a.start-b.start)
   return new Response(JSON.stringify({events:events.slice(0,14)}),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}})
  }
+
+ if(p==='/weibo.json'&&req.method==='GET'){
+  try{
+   const h={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)','Referer':'https://m.weibo.cn/'}
+   const info=await(await fetch('https://m.weibo.cn/api/container/getIndex?type=uid&value=2112496475', {headers:h})).json()
+   const cid=info?.data?.tabsInfo?.tabs?.find(x=>x.tab_type==='weibo')?.containerid
+   const list=await(await fetch('https://m.weibo.cn/api/container/getIndex?type=uid&value=2112496475&containerid='+cid,{headers:h})).json()
+   const posts=(list?.data?.cards||[]).filter(c=>c.mblog).slice(0,10).map(c=>({id:c.mblog.id,text:c.mblog.text.replace(/<[^>]+>/g,''),time:c.mblog.created_at,img:c.mblog.pics?.[0]?.url||null,likes:c.mblog.attitudes_count,comments:c.mblog.comments_count,reposts:c.mblog.reposts_count}))
+   const user=info?.data?.userInfo
+   return new Response(JSON.stringify({user:user?{name:user.screen_name,avatar:user.profile_image_url,followers:user.followers_count,desc:user.description}:null,posts}),{headers:{'Content-Type':'application/json','Cache-Control':'public,max-age=1800'}})
+  }catch(e){return new Response(JSON.stringify({user:null,posts:[]}),{headers:{'Content-Type':'application/json'}})}
+ }
  if(p==='/owner')return json(auth)
  if(p==='/community'&&req.method==='POST'&&req.headers.get('Origin')===url.origin&&req.headers.get('X-YY')==='visit')return community(req,env)
  if(p==='/activity'){
