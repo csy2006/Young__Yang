@@ -23,7 +23,7 @@ export function Hello(){let h=new Date().getHours();return me().hello||((h<6?'St
 const today=()=>new Date().toLocaleDateString('sv-SE')
 export function Updates(){
  const [weather,set]=S(''),[year,choose]=S(''),all=(data||[]).filter(x=>x.type!=='个人资料').slice().sort((a,b)=>(b.date||b.created||'').localeCompare(a.date||a.created||'')),years=[...new Set(all.map(x=>(x.date||x.created||'').slice(0,4)).filter(Boolean))]
- E(()=>{if(globalThis.embeddedArt)return;fetch('https://api.open-meteo.com/v1/forecast?latitude=23.35&longitude=116.68&current=temperature_2m,weather_code').then(r=>r.json()).then(({current:c})=>{set('汕头 '+Math.round(c.temperature_2m)+'°  '+(c.weather_code<2?'晴':c.weather_code<50?'多云':'雨'));document.body.dataset.sky=c.weather_code<2?'sun':'mist'}).catch(()=>{})},[])
+ E(()=>{if(globalThis.embeddedArt)return;fetch('https://api.open-meteo.com/v1/forecast?latitude=23.35&longitude=116.68&current=temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,wind_speed_10m').then(r=>r.json()).then(({current:c})=>{set('汕头 '+Math.round(c.temperature_2m)+'°  '+(c.weather_code<2?'晴':c.weather_code<50?'多云':'雨'));document.body.dataset.sky=c.weather_code<2?'sun':'mist'}).catch(()=>{})},[])
  const list=year?all.filter(x=>(x.date||x.created||'').startsWith(year)):all.slice(0,4)
  return <section className="wrap yy recents"><div className="row"><h3>{year?year+' 年度回顾 · '+list.length:'最近动态'}</h3><select aria-label="年度回顾" onChange={e=>choose(e.target.value)}><option value="">最近</option>{years.map(y=><option key={y}>{y}</option>)}</select></div><div className="line">{me().status&&<b>● {me().status}</b>}{weather&&<a {...ext} href="https://open-meteo.com/">{weather} · Open-Meteo</a>}<button onClick={()=>push('social')}>留言与来信</button></div>
  <div className="rail">{list.map(x=><button key={x.id} onClick={()=>jump(x)}><small>{x.type}　{x.date||x.created?.slice(0,10)}</small><strong>{x.title}</strong></button>)}</div></section>
@@ -106,7 +106,7 @@ export function WeatherCal(){
  const week=['日','一','二','三','四','五','六']
  return <div className="tile wxcal"><button className="ghhead" onClick={()=>setOpen(!open)}><b>天气与日历</b><small>{now.getMonth()+1}月{now.getDate()}日 星期{week[now.getDay()]} · 农历{lunar}</small><span>{open?'收起':'展开'}</span></button>
  {open&&<><div className="wxgrid">{(w||[]).map(({n,d})=><div key={n}><b>{icon(d.current.weather_code)} {n} {Math.round(d.current.temperature_2m)}°</b>
-  <small>今天 {Math.round(d.daily.temperature_2m_min[0])}~{Math.round(d.daily.temperature_2m_max[0])}°</small></div>)}</div>
+  <small>今天 {Math.round(d.daily.temperature_2m_min[0])}~{Math.round(d.daily.temperature_2m_max[0])}° · 体感 {Math.round(d.current.apparent_temperature)}° · 湿度 {d.current.relative_humidity_2m}% · 风 {Math.round(d.current.wind_speed_10m)}km/h</small></div>)}</div>
  {sch&&sch.length>0&&<ul className="schlist">{sch.slice(0,8).map((e,i)=><li key={i}><time>{new Date(e.start).toLocaleString('zh-CN',{month:'numeric',day:'numeric',...(e.allDay?{}:{hour:'2-digit',minute:'2-digit'})})}</time><span>{e.title}</span><small>{e.cal}</small></li>)}</ul>}
  <p className="wxnote">🎂 距离生日（12月26日）还有 {days} 天</p></>}</div>
 }
