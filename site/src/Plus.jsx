@@ -79,10 +79,23 @@ export function ProjectExtra({w}){
  {!w.source&&<><div className="line"><strong>实机预览</strong>{['关闭','手机','平板','桌面'].map((t,n)=><button key={n} aria-pressed={n===size} onClick={()=>set(n)}>{t}</button>)}</div>{size>0&&<div className="device" style={{maxWidth:[0,393,768,1180][size],containerType:'inline-size',aspectRatio:[0,393/852,768/1024,1180/800][size]}}><iframe style={{width:[0,393,768,1180][size],height:[0,852,1024,800][size],transformOrigin:"top left",transform:"scale(tan(atan2(100cqw, "+[0,393,768,1180][size]+"px)))"}} title={w.title[0]} sandbox="allow-scripts allow-forms" src={'https://csy2006.github.io/'+w.repo+'/'}/></div>}</>}
  <h3>相关作品</h3>{related.map(t=><button className="result" key={t.art} onClick={()=>openPage(page(t))}>{record(t).title||t.title[0]}<ChevronRight/></button>)}</section>
 }
+
+export function GithubFeed(){
+ const [items,set]=useState(null)
+ useEffect(()=>{let on=true
+  const load=()=>fetch('https://api.github.com/users/csy2006/events/public?per_page=12').then(r=>r.json()).then(d=>{if(on&&Array.isArray(d))set(d)}).catch(()=>{})
+  load();const t=setInterval(load,180000);return()=>{on=false;clearInterval(t)}},[])
+ const label=e=>({PushEvent:'推送了代码',CreateEvent:'创建了',WatchEvent:'星标了',ForkEvent:'复刻了',IssuesEvent:'处理了 Issue',IssueCommentEvent:'评论了 Issue',PullRequestEvent:'提交了 PR',ReleaseEvent:'发布了版本',PublicEvent:'公开了仓库'}[e.type]||e.type.replace('Event',''))
+ const msg=e=>e.payload?.commits?.[0]?.message?.split('\n')[0]||e.payload?.action||''
+ if(!items)return null
+ return <div className="tile ghfeed"><b>GitHub 动态</b><small>每 3 分钟同步 · csy2006</small>
+ <ul>{items.slice(0,8).map(e=><li key={e.id}><a href={'https://github.com/'+e.repo.name} target="_blank" rel="noreferrer">{label(e)} {e.repo.name.split('/')[1]}</a>{msg(e)&&<span>{msg(e)}</span>}<time>{new Date(e.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></li>)}</ul></div>
+}
+
 export function Info(){
  const m=me()
  return <section className="wrap yy extra">
- <Cameras m={m}/>
+ <Cameras m={m}/><GithubFeed/>
  <div className="tile"><b>关于我</b><p>{m.about2}</p><p>{m.about3}</p><p>{m.about7}</p><p>{m.about1}</p>{m.links&&<div className="line">{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="chip" {...ext} href={b}>{a} ↗</a>:null})}</div>}</div>
  </section>
 }

@@ -162,3 +162,8 @@ body::before,body::after{opacity:.24}
 .hero .mascot{animation:yySip 30s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.yy-cup,.hero .mascot{animation:none!important}}
 .hero .mascot>span{animation:yyType .42s ease-in-out infinite!important}
+.ghfeed ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+.ghfeed li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ghfeed a{font-weight:700}.ghfeed span{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%}
+.ghfeed time{margin-left:auto;color:var(--muted);font-size:13px}
+.ghfeed small{color:var(--muted);margin-left:8px}
