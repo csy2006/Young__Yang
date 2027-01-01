@@ -96,7 +96,7 @@ export function GithubFeed(){
 export function WeatherCal(){
  const [w,set]=S(null),[open,setOpen]=S(true),[sch,setSch]=S(null)
  E(()=>{const cities=[['汕头',23.35,116.68],['广州',23.13,113.26]]
-  Promise.all(cities.map(([n,la,lo])=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FShanghai&forecast_days=4`).then(r=>r.json()).then(d=>({n,d})).catch(()=>null))).then(r=>set(r.filter(Boolean)))},[])
+  Promise.all(cities.map(([n,la,lo])=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FShanghai&forecast_days=4`).then(r=>r.json()).then(d=>({n,d})).catch(()=>null))).then(r=>set(r.filter(Boolean)))},[])
  E(()=>{fetch('/schedule.json').then(r=>r.json()).then(d=>setSch(d.events)).catch(()=>{})},[])
  const icon=c=>c===0?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':'⛈️'
  const now=new Date()
