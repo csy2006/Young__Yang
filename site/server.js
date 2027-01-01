@@ -97,6 +97,7 @@ export default {async fetch(req,env){
  const path=p.slice(1).replace(/\/$/,'')
  if(env.ASSETS){
  if(/^work\/p-[a-z0-9-]+$/.test(path))return env.ASSETS.fetch(new Request(url.origin+'/work/',req))
+ if(/^camera\/(a6000|zve10|70d|ricoh)$/.test(path))return env.ASSETS.fetch(new Request(url.origin+'/about/',req))
  const asset=await env.ASSETS.fetch(req)
  if(asset.status!==404)return asset
  }
