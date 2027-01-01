@@ -225,3 +225,8 @@ body::before,body::after{opacity:.24}
 .wbpost time{color:var(--muted);font-size:.85em}
 .wbpost img{max-width:100%;border-radius:14px;margin:8px 0}
 .wbpost small{color:var(--muted)}
+
+.hero .stage{position:relative}
+.hero .stage::before{content:"";position:absolute;inset:-6.hero .stage{position:relative}
+.hero .stage::before{content:"";position:absolute;inset:-6% -4%;background:radial-gradient(ellipse at 50% 42%,rgba(255,248,235,.92),rgba(255,248,235,.55) 55%,transparent 75%);border-radius:50%;z-index:0}
+.hero .mascot{position:relative;z-index:1}
