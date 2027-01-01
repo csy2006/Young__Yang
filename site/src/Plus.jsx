@@ -49,7 +49,7 @@ export function Hub(){
  return()=>bindings.forEach(([k,f])=>window.removeEventListener(k,f,true))},[])
  E(()=>{set('');api('view',{id,visitor:!sessionStorage.yyVisit}).then(()=>sessionStorage.yyVisit='1').catch(()=>{})},[id])
  const close=()=>set(''),x=panel.payload,match=t=>String(t).toLowerCase().includes(query.trim().toLowerCase())
- const places=[['首页','home'],['全部作品','work'],['摄影专题 光，经过这里','gallery'],['足迹','places'],['摄影与预设','photo'],['音乐 QQ音乐','music'],['生活','life'],['手记','notes'],['实验室','lab'],['个人中心','about']]
+ const places=[['首页','home'],['全部作品','work'],['摄影专题 光，经过这里','gallery'],['足迹','places'],['摄影与预设','photo'],['音乐 QQ音乐','music'],['片段','life'],['手记','notes'],['实验室','lab'],['个人中心','about']]
  return <><AnimatePresence>{tip&&<motion.div key="toast" className="isle" initial={{y:-60,scale:.5}} animate={{y:0,scale:1}} exit={{y:-65}} role="status">{pets>=5?'🏅 ':''}{tip}</motion.div>}
  {panel&&<Sheet className={panel.type==='photo'?'yyphoto':''} key={panel.type} title="Young__Yang" dismiss={close}><div className="yy inset">
  {panel.type==='search'&&<><h3>搜索全站</h3><input autoFocus type="search" placeholder="作品、手记、生活…" value={query} onChange={e=>q(e.target.value)}/>{places.filter(([t])=>match(t)).map(([t,k])=><button className="result" key={k} onClick={()=>{close();openPage(k)}}>{t}<ChevronRight size={16}/></button>)}{(data||[]).filter(x=>x.type!=='个人资料'&&match(x.title+x.body+x.group+x.tags)).map(x=><button className="result" key={x.id} onClick={()=>{close();jump(x)}}>{x.title}<small>{x.type}</small></button>)}</>}

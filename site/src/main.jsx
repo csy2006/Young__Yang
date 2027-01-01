@@ -50,7 +50,7 @@ function Header({night,theme,language}){
  const label=night?(en?'Light mode':'浅色模式'):(en?'Dark mode':'深色模式')
  const [mobile,width]=useState(()=>matchMedia('(max-width:700px)').matches)
  useEffect(()=>{const q=matchMedia('(max-width:700px)'),fn=()=>width(q.matches);q.addEventListener('change',fn);return()=>q.removeEventListener('change',fn)},[])
- const navigation=<nav><Segment cls="nav" name={en?'Navigation':'主导航'} items={(en?['Home','Work','Life','Music','About']:['首页','作品','生活','音乐','我的']).map((name,i)=>{const Icon=Icons[i];return {name,icon:<><Icon size={20}/><span>{name}</span></>}})} value={active} onChange={go}/></nav>
+ const navigation=<nav><Segment cls="nav" name={en?'Navigation':'主导航'} items={(en?['Home','Work','Moments','Music','About']:['首页','作品','片段','音乐','我的']).map((name,i)=>{const Icon=Icons[i];return {name,icon:<><Icon size={20}/><span>{name}</span></>}})} value={active} onChange={go}/></nav>
  return <><header><div className="wrap bar"><Mark/>
  {!mobile&&navigation}
  <div className="utilities"><button aria-label="搜索" onClick={()=>push("search")}><Search size={19}/></button><Sound/><b/><button className="lang" onClick={language} aria-label={en?'切换中文':'Switch to English'}>{en?'中':'EN'}</button>
@@ -154,7 +154,7 @@ const Screen=React.memo(Panel,(a,b)=>a.active===b.active&&a.label===b.label)
 function Pages(){
  const id=useRoute(),en=useLang()
  const detail=stories.includes(id)
- const names=en?['Home','Work','Life','Music','About']:['首页','作品','生活','音乐','关于我']
+ const names=en?['Home','Work','Moments','Music','About']:['首页','作品','片段','音乐','关于我']
  useEffect(()=>{const title=id==='gallery'?'摄影专题':detail?works[stories.indexOf(id)].title[en]:interests.includes(id)?sections[interests.indexOf(id)][en]:names[pages.indexOf(id)];document.title='Young__Yang · '+title},[id,en])
  return <>
  <Screen active={id==='home'} label={names[0]}><Hero/><Dashboard/></Screen>
