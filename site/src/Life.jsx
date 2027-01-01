@@ -83,5 +83,5 @@ function Notes(){
 }
 export function Life({index,children}){
  const i=useLang(),Part=[Moments,Photo,Notes,Footprints,null][index]
- return <section className="wrap life"><div className="heading"><h2><Star/>{i?'Off the clock':'我的日常'}</h2><Segment cls="topics" name={i?'Topics':'生活栏目'} value={index} onChange={n=>openPage(interests[n])} items={sections.map(s=>({name:s[i]}))}/></div>{index<2&&<ExhibitLink/>}{index===1&&<React.Suspense fallback={null}><Journal photos/></React.Suspense>}{index===4?children:<Part/>}{index===1&&<React.Suspense fallback={null}><Preset/></React.Suspense>}{index===3&&<details className="walks"><summary>汕头咖啡散步 · 48 家</summary><CoffeeList/></details>}</section>
+ return <section className="wrap life"><div className="heading"><h2><Star/>{i?'Off the clock':'我的日常'}</h2><Segment cls="topics" name={i?'Topics':'生活栏目'} value={index} onChange={n=>openPage(interests[n])} items={sections.map(s=>({name:s[i]}))}/></div>{index<2&&<ExhibitLink/>}{index===1&&<React.Suspense fallback={null}><Journal photos/></React.Suspense>}{index===4?children:<><Part/>{children}</>}{index===1&&<React.Suspense fallback={null}><Preset/></React.Suspense>}{index===3&&<details className="walks"><summary>汕头咖啡散步 · 48 家</summary><CoffeeList/></details>}</section>
 }
