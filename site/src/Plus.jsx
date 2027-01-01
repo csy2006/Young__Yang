@@ -81,8 +81,8 @@ export function ProjectExtra({w}){
 }
 
 export function GithubFeed(){
- const [items,set]=useState(null)
- useEffect(()=>{let on=true
+ const [items,set]=S(null)
+ E(()=>{let on=true
   const load=()=>fetch('https://api.github.com/users/csy2006/events/public?per_page=12').then(r=>r.json()).then(d=>{if(on&&Array.isArray(d))set(d)}).catch(()=>{})
   load();const t=setInterval(load,180000);return()=>{on=false;clearInterval(t)}},[])
  const label=e=>({PushEvent:'推送了代码',CreateEvent:'创建了',WatchEvent:'星标了',ForkEvent:'复刻了',IssuesEvent:'处理了 Issue',IssueCommentEvent:'评论了 Issue',PullRequestEvent:'提交了 PR',ReleaseEvent:'发布了版本',PublicEvent:'公开了仓库'}[e.type]||e.type.replace('Event',''))
