@@ -36,7 +36,7 @@ export default {async fetch(req,env){
     if(start&&title&&start>=now&&start<=until)events.push({title,start,cal,allDay:!/T\d/.test(get('DTSTART')||'')})
    }}catch{}}))
   events.sort((a,b)=>a.start-b.start)
-  return new Response(JSON.stringify({events:events.slice(0,30)}),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}})
+  return new Response(JSON.stringify({events:events.slice(0,14)}),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}})
  }
  if(p==='/owner')return json(auth)
  if(p==='/community'&&req.method==='POST'&&req.headers.get('Origin')===url.origin&&req.headers.get('X-YY')==='visit')return community(req,env)

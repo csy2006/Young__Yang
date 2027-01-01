@@ -107,7 +107,7 @@ export function WeatherCal(){
  return <div className="tile wxcal"><button className="ghhead" onClick={()=>setOpen(!open)}><b>天气与日历</b><small>{now.getMonth()+1}月{now.getDate()}日 星期{week[now.getDay()]} · 农历{lunar}</small><span>{open?'收起':'展开'}</span></button>
  {open&&<><div className="wxgrid">{(w||[]).map(({n,d})=><div key={n}><b>{icon(d.current.weather_code)} {n} {Math.round(d.current.temperature_2m)}°</b>
   <span className="wxchips"><i>今天 {Math.round(d.daily.temperature_2m_min[0])}~{Math.round(d.daily.temperature_2m_max[0])}°</i><i>体感 {Math.round(d.current.apparent_temperature)}°</i><i>湿度 {d.current.relative_humidity_2m}%</i><i>风 {Math.round(d.current.wind_speed_10m)}km/h</i></span></div>)}</div>
- {sch&&sch.length>0&&<ul className="schlist">{sch.slice(0,8).map((e,i)=><li key={i}><time>{new Date(e.start).toLocaleString('zh-CN',{month:'numeric',day:'numeric',...(e.allDay?{}:{hour:'2-digit',minute:'2-digit'})})}</time><span>{e.title}</span><small>{e.cal}</small></li>)}</ul>}
+ {sch&&sch.length>0&&<ul className="schlist">{sch.slice(0,14).map((e,i)=><li key={i}><time>{new Date(e.start).toLocaleString('zh-CN',{month:'numeric',day:'numeric',...(e.allDay?{}:{hour:'2-digit',minute:'2-digit'})})}</time><span>{e.title}</span><small>{e.cal}</small></li>)}</ul>}
  <p className="wxnote">🎂 距离生日（12月26日）还有 {days} 天</p></>}</div>
 }
 
