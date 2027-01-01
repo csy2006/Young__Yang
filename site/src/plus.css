@@ -183,3 +183,7 @@ body::before,body::after{opacity:.24}
 .yy-keys i{width:16px;height:16px;border-radius:5px;background:#fff;border:1px solid #d8d2c4;box-shadow:0 3px 0 #cfc8b8;font-style:normal;font-size:10px;display:grid;place-items:center;color:#8a8272;animation:yyKey .5s ease-in-out infinite}
 .yy-keys i:nth-child(2){animation-delay:-.12s}.yy-keys i:nth-child(3){animation-delay:-.24s}.yy-keys i:nth-child(4){animation-delay:-.36s}.yy-keys i:nth-child(5){animation-delay:-.48s}
 @keyframes yyKey{0%,100%{transform:translateY(0);box-shadow:0 3px 0 #cfc8b8}50%{transform:translateY(3px);box-shadow:0 0 0 #cfc8b8;background:#eaf1ff}}
+.schlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.schlist li{display:flex;gap:10px;align-items:baseline}
+.schlist time{color:var(--blue);white-space:nowrap;font-weight:700}
+.schlist small{color:var(--muted);margin-left:auto;white-space:nowrap}

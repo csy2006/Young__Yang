@@ -21,6 +21,23 @@ export default {async fetch(req,env){
  if(req.method!=='POST'||!env.PLAYLIST_KEY||req.headers.get('X-Playlist-Key')!==env.PLAYLIST_KEY)return reply('Forbidden',403)
  return updatePlaylist(req,env)
  }
+
+ if(p==='/schedule.json'&&req.method==='GET'){
+  const urls=await storeJSON(env,'ical-urls')||[]
+  const now=Date.now(),until=now+14*864e5,events=[]
+  const parseD=s=>{const m=s.match(/(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/);if(!m)return null
+   return m[7]?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]||0,+m[5]||0):new Date(+m[1],+m[2]-1,+m[3],+m[4]||0,+m[5]||0).getTime()-8*3600e3+new Date().getTimezoneOffset()*60e3}
+  await Promise.all(urls.map(async u=>{try{
+   const txt=await(await fetch(u.replace('webcal://','https://'))).text()
+   const cal=(txt.match(/X-WR-CALNAME:(.+)/)||[])[1]?.trim()||''
+   for(const block of txt.split('BEGIN:VEVENT').slice(1)){
+    const get=k=>(block.match(new RegExp(k+'[^:\\r\\n]*:([^\\r\\n]+)'))||[])[1]?.trim()
+    const start=parseD(get('DTSTART')||''),title=get('SUMMARY')
+    if(start&&title&&start>=now-864e5&&start<=until)events.push({title,start,cal,allDay:!/T\d/.test(get('DTSTART')||'')})
+   }}catch{}}))
+  events.sort((a,b)=>a.start-b.start)
+  return new Response(JSON.stringify({events:events.slice(0,30)}),{headers:{'Content-Type':'application/json','Cache-Control':'public,max-age=900'}})
+ }
  if(p==='/owner')return json(auth)
  if(p==='/community'&&req.method==='POST'&&req.headers.get('Origin')===url.origin&&req.headers.get('X-YY')==='visit')return community(req,env)
  if(p==='/activity'){
