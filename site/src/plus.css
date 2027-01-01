@@ -195,3 +195,4 @@ body::before,body::after{opacity:.24}
 @media(prefers-reduced-motion:reduce){.yy-paw{animation:none!important}}
 .yy-paw,.yy-cup{display:none!important}
 .hero .mascot img{animation:none!important}
+.hero .mascot img{object-fit:contain!important;width:auto!important;max-width:100%;height:100%}
