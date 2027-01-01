@@ -92,10 +92,27 @@ export function GithubFeed(){
  {open&&<ul>{[...items].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8).map(e=><li key={e.id}><a href={'https://github.com/'+e.repo.name} target="_blank" rel="noreferrer">{label(e)} {e.repo.name.split('/')[1]}</a>{msg(e)&&<span>{msg(e)}</span>}<time>{new Date(e.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></li>)}</ul>}</div>
 }
 
+
+export function WeatherCal(){
+ const [w,set]=S(null),[open,setOpen]=S(true)
+ E(()=>{const cities=[['汕头',23.35,116.68],['广州',23.13,113.26]]
+  Promise.all(cities.map(([n,la,lo])=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FShanghai&forecast_days=4`).then(r=>r.json()).then(d=>({n,d})).catch(()=>null))).then(r=>set(r.filter(Boolean)))},[])
+ const icon=c=>c===0?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':'⛈️'
+ const now=new Date()
+ const lunar=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{month:'long',day:'numeric'}).format(now)
+ const bday=new Date(now.getFullYear(),11,26); if(bday<now)bday.setFullYear(now.getFullYear()+1)
+ const days=Math.ceil((bday-now)/864e5)
+ const week=['日','一','二','三','四','五','六']
+ return <div className="tile wxcal"><button className="ghhead" onClick={()=>setOpen(!open)}><b>天气与日历</b><small>{now.getMonth()+1}月{now.getDate()}日 星期{week[now.getDay()]} · 农历{lunar}</small><span>{open?'收起':'展开'}</span></button>
+ {open&&<><div className="wxgrid">{(w||[]).map(({n,d})=><div key={n}><b>{icon(d.current.weather_code)} {n} {Math.round(d.current.temperature_2m)}°</b>
+  <small>{d.daily.time.slice(0,4).map((t,i)=><span key={t}>{i===0?'今天':t.slice(5).replace('-','/')} {icon(d.daily.weather_code[i])}{Math.round(d.daily.temperature_2m_min[i])}~{Math.round(d.daily.temperature_2m_max[i])}° </span>)}</small></div>)}</div>
+ <p className="wxnote">🎂 距离生日（12月26日）还有 {days} 天</p></>}</div>
+}
+
 export function Info(){
  const m=me()
  return <section className="wrap yy extra">
- <Cameras m={m}/><GithubFeed/>
+ <Cameras m={m}/><GithubFeed/><WeatherCal/>
  <div className="tile"><b>关于我</b><p>{m.about2}</p><p>{m.about3}</p><p>{m.about7}</p><p>{m.about1}</p>{m.links&&<div className="line">{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="chip" {...ext} href={b}>{a} ↗</a>:null})}</div>}</div>
  </section>
 }
