@@ -170,6 +170,22 @@ function Pages(){
  {detail&&<Screen active key={id} label={works[stories.indexOf(id)].title[en]}><Detail id={id}/></Screen>}
  </>
 }
+
+function GithubToast(){
+ const [ev,set]=useState(null)
+ useEffect(()=>{let on=true
+  const load=()=>fetch('https://api.github.com/users/csy2006/events/public?per_page=5').then(r=>r.json()).then(d=>{
+   if(!on||!Array.isArray(d)||!d.length)return
+   const last=localStorage.yyGhLast
+   if(last&&d[0].id!==last)set(d[0])
+   localStorage.yyGhLast=d[0].id}).catch(()=>{})
+  load();const t=setInterval(load,120000);return()=>{on=false;clearInterval(t)}},[])
+ if(!ev)return null
+ const label=({PushEvent:'推送了代码',CreateEvent:'创建了',WatchEvent:'星标了',ForkEvent:'复刻了',IssuesEvent:'处理了 Issue',PullRequestEvent:'提交了 PR',ReleaseEvent:'发布了版本'}[ev.type]||'新动态')
+ return <button className="ghtost glass" onClick={()=>{set(null);localStorage.yyGhOpen='1';openPage('about');setTimeout(()=>document.querySelector('.ghfeed')?.scrollIntoView({behavior:'smooth',block:'center'}),600)}}>
+  <b>GitHub 新消息</b><span>{label} {ev.repo.name.split('/')[1]}</span><small>点开看</small></button>
+}
+
 function App(){
  const [en,language]=useState(read('yy-en')),[dark,set]=useState(()=>localStorage.getItem('yy-theme')==='dark'||(localStorage.getItem('yy-theme')!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)),reduced=useReducedMotion()
  useEffect(()=>{document.documentElement.lang=en?'en':'zh-CN';document.documentElement.dataset.mode=dark?'dark':'light'
@@ -184,7 +200,7 @@ function App(){
  }
  return <MotionConfig reducedMotion={rows("个人资料")[0]?.motion==="少"?"always":"user"}><Locale.Provider value={+en}>
  <Header night={dark} theme={change} language={()=>language(!en)}/>
- <Pages/><React.Suspense fallback={null}><Hub/></React.Suspense><Buddy/><React.Suspense fallback={null}><MusicPlayer/></React.Suspense>
+ <Pages/><React.Suspense fallback={null}><Hub/></React.Suspense><Buddy/><GithubToast/><React.Suspense fallback={null}><MusicPlayer/></React.Suspense>
  </Locale.Provider></MotionConfig>
 }
 load().then(addPrints).then(setup).then(()=>{createRoot(document.getElementById('root')).render(<App/>);const prefetch=()=>{import('./Gallery');import('./Life');import('./Plus')};if('requestIdleCallback'in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500)})

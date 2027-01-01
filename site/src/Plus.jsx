@@ -81,15 +81,15 @@ export function ProjectExtra({w}){
 }
 
 export function GithubFeed(){
- const [items,set]=S(null)
+ const [items,set]=S(null),[open,setOpen]=S(()=>localStorage.yyGhOpen==='1')
  E(()=>{let on=true
   const load=()=>fetch('https://api.github.com/users/csy2006/events/public?per_page=12').then(r=>r.json()).then(d=>{if(on&&Array.isArray(d))set(d)}).catch(()=>{})
   load();const t=setInterval(load,180000);return()=>{on=false;clearInterval(t)}},[])
  const label=e=>({PushEvent:'推送了代码',CreateEvent:'创建了',WatchEvent:'星标了',ForkEvent:'复刻了',IssuesEvent:'处理了 Issue',IssueCommentEvent:'评论了 Issue',PullRequestEvent:'提交了 PR',ReleaseEvent:'发布了版本',PublicEvent:'公开了仓库'}[e.type]||e.type.replace('Event',''))
  const msg=e=>e.payload?.commits?.[0]?.message?.split('\n')[0]||e.payload?.action||''
  if(!items)return null
- return <div className="tile ghfeed"><b>GitHub 动态</b><small>每 3 分钟同步 · csy2006</small>
- <ul>{items.slice(0,8).map(e=><li key={e.id}><a href={'https://github.com/'+e.repo.name} target="_blank" rel="noreferrer">{label(e)} {e.repo.name.split('/')[1]}</a>{msg(e)&&<span>{msg(e)}</span>}<time>{new Date(e.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></li>)}</ul></div>
+ return <div className="tile ghfeed"><button className="ghhead" onClick={()=>{setOpen(!open);localStorage.yyGhOpen=open?'0':'1'}}><b>GitHub 动态</b><small>每 3 分钟同步 · csy2006</small><span>{open?'收起':'展开'}</span></button>
+ {open&&<ul>{items.slice(0,8).map(e=><li key={e.id}><a href={'https://github.com/'+e.repo.name} target="_blank" rel="noreferrer">{label(e)} {e.repo.name.split('/')[1]}</a>{msg(e)&&<span>{msg(e)}</span>}<time>{new Date(e.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></li>)}</ul>}</div>
 }
 
 export function Info(){
