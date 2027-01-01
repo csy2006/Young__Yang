@@ -161,3 +161,4 @@ body::before,body::after{opacity:.24}
 .yy-cup{position:absolute;right:8%;bottom:22%;font-size:34px;pointer-events:none;opacity:0;animation:yyDrink 30s ease-in-out infinite;z-index:3}
 .hero .mascot{animation:yySip 30s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.yy-cup,.hero .mascot{animation:none!important}}
+.hero .mascot>span{animation:yyType .42s ease-in-out infinite!important}
