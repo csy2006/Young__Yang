@@ -24,3 +24,25 @@ export function AlbumWall({songs,onPick}){
  if(items.length<8)return null
  return <div className="albumwall">{items.map(s=><button key={s[5]} onClick={()=>onPick&&onPick(s)} aria-label={s[2]}><Art mid={s[5]}/></button>)}</div>
 }
+
+export function ExifWall(){
+ const parse=p=>{const m=(p||'').match(/(\d+)\s*mm.*ƒ\/(\d+(?:\.\d+)?).*ISO\s*(\d+)/);return m?{f:+m[1],a:+m[2],iso:+m[3]}:null}
+ const items=frames.map(x=>({...x,e:parse(x.params)})).filter(x=>x.e)
+ if(items.length<10)return null
+ const bar=(label,vals)=>{const max=Math.max(...vals.map(v=>v[1]));return <div className="exifrow"><small>{label}</small><div>{vals.map(([k,n])=><span key={k}><i style={{height:Math.max(12,n/max*64)+'px'}}/><em>{k}</em><b>{n}</b></span>)}</div></div>}
+ const bucket=(fn,labels)=>labels.map(([k,test])=>[k,items.filter(x=>test(fn(x.e))).length]).filter(v=>v[1])
+ return <div className="exifwall"><div className="cwhead"><b>拍摄参数</b><small>{items.length} 张有 EXIF · 最爱 {Math.round(items.reduce((s,x)=>s+x.e.f,0)/items.length)}mm</small></div>
+ {bar('焦段',bucket(e=>e.f,[['≤24',v=>v<=24],['35',v=>v>24&&v<=40],['50',v=>v>40&&v<=55],['60+',v=>v>55]]))}
+ {bar('光圈',bucket(e=>e.a,[['ƒ/2.8',v=>v<=2.8],['ƒ/4',v=>v>2.8&&v<=4.5],['ƒ/5.6',v=>v>4.5&&v<=6.3],['ƒ/8+',v=>v>6.3]]))}
+ {bar('ISO',bucket(e=>e.iso,[['100',v=>v<=100],['200',v=>v>100&&v<=200],['400',v=>v>200&&v<=400],['800+',v=>v>400]]))}
+ </div>
+}
+export function ArtistHeat({songs}){
+ const counts={}
+ for(const s of songs||[])for(const a of (s[1]||'').split(' / '))counts[a]=(counts[a]||0)+1
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,28)
+ if(top.length<8)return null
+ const max=top[0][1]
+ return <div className="artistheat"><div className="cwhead"><b>收藏热力</b><small>听得最多的歌手</small></div>
+ <div className="ahgrid">{top.map(([a,n])=><span key={a} style={{background:'color-mix(in srgb,var(--blue) '+Math.round(18+n/max*72)+'%,var(--card))'}} title={a+' · '+n+' 首'}><b>{a}</b><small>{n}</small></span>)}</div></div>
+}

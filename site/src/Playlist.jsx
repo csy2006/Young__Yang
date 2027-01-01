@@ -5,7 +5,7 @@ import {AnimatePresence,motion} from 'motion/react'
 import {Sheet,useLang,ext,spring} from './ui'
 import {push} from './events'
 import {Art} from './art'
-import {AlbumWall} from './visual'
+import {AlbumWall,ArtistHeat} from './visual'
 export {Art} from './art'
 import './playlist.css'
 const official='https://y.qq.com/n/ryqq_v2/'
@@ -88,7 +88,7 @@ export default function Playlist(){
  </div></>:<><div className="qqhero">{songs.slice(0,4).map((s,i)=><Art key={i} mid={s[5]} hero/>)}<Heart fill="white" color="white"/></div>
  <div><small>QQ 音乐</small><h3>{en?'My favorites':'我喜欢'}</h3><p>Young__Yang</p><small>{songs.length.toLocaleString('en-US')} {en?'tracks':'首'} · {data.date} {en?'synced':'同步'}</small></div></>}
  </motion.div>
- {!album&&mode===0&&<AlbumWall songs={songs} onPick={s=>focus(s[2],s)}/>}
+ {!album&&mode===0&&<><AlbumWall songs={songs} onPick={s=>focus(s[2],s)}/><ArtistHeat songs={songs}/></>}
  <div className="qqbar" ref={top}><div className="modes">{(en?['Songs','Albums','Stats']:['歌曲','专辑','报告']).map((t,i)=><button key={t} aria-pressed={mode===[0,2,1][i]} onClick={()=>change([0,2,1][i])}>{t}{mode===[0,2,1][i]&&<motion.i layoutId="music-line" transition={spring}/>}</button>)}</div>
  <button type="button" onClick={pick} disabled={!rows.length} aria-label="随机推荐"><Shuffle size={21}/></button>
  {mode===0&&<label><ArrowDownWideNarrow size={21}/><select value={sort} aria-label="排序" onChange={e=>{order(+e.target.value);show(40)}}>{orders.map((s,n)=><option key={s} value={n}>{s}</option>)}</select></label>}</div>
