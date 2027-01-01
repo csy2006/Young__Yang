@@ -64,13 +64,12 @@ export default function Gallery(){
  <div className="exbar"><button onClick={()=>history.state?.yyFrom?history.back():openPage('life')}><ArrowLeft size={18}/> {en?'Back':'返回'}</button><small>YOUNG__YANG　 /　 PHOTO ARCHIVE</small></div>
  <div className="extitle"><div><h2>{en?'In passing':'光，经过这里'}</h2><p>{en?'Photographs':'摄影专题'}　{filtered.length} / {frames.length}</p></div>
  <Segment name="展示方式" cls="views3" items={[LayoutGrid,List,Film].map((Icon,n)=>({icon:<Icon size={18}/>,name:['网格','列表','胶片'][n]}))} value={mode} onChange={n=>{set(n);localStorage.yyGrid=n}}/></div>
- <ExifWall/>
- <ColorWall onPick={x=>view(frames.indexOf(x),frames)}/>
  <div className="expills"><div>{groups.map(g=><button key={g} aria-pressed={g===category} onClick={()=>filter(g)}>{g==='收藏'&&<Heart size={14}/>}{g}</button>)}</div><button aria-label="反转顺序" onClick={()=>sort(!reverse)} aria-pressed={reverse}><ArrowUpDown size={16}/></button></div>
  {!frames.length?(data?<p>暂无公开照片。</p>:<button className="btn secondary" onClick={()=>location.reload()}>照片加载失败，点此重试</button>):!filtered.length&&<p>打开照片后轻触爱心，就能在这台设备上收藏。</p>}
  <motion.div key={mode+category+reverse} className={'prints v'+mode+(dense?' dense':'')} initial={{opacity:.3,y:10}} animate={{opacity:1,y:0}} transition={spring}
  onTouchStart={e=>{if(e.touches.length===2)pinch.current=Math.abs(e.touches[0].clientX-e.touches[1].clientX)}} onTouchMove={e=>{if(e.touches.length===2&&pinch.current){let d=Math.abs(e.touches[0].clientX-e.touches[1].clientX)-pinch.current;if(Math.abs(d)>25)pack(d<0)}}}>
  {mode===2?Array.from({length:Math.ceil(filtered.length/8)},(_,n)=><div className="ribbon" key={n}>{filtered.slice(n*8,n*8+8).map((x,i)=>cell(x,n*8+i))}</div>):filtered.map(cell)}</motion.div>
+ <ExifWall/><ColorWall onPick={x=>view(frames.indexOf(x),frames)}/>
  <AnimatePresence>{idx!==null&&<Viewer items={snapshot} index={idx} onIndex={open} onExit={close} stars={stars} toggle={toggle}/>}</AnimatePresence>
  </section>
 }
