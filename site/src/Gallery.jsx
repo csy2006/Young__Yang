@@ -4,7 +4,7 @@ import {ArrowLeft,LayoutGrid,List,Film,X,ChevronLeft,ChevronRight,Heart,ZoomIn,Z
 import {useLang,Segment,spring} from './ui'
 import {linkFor,openPage} from './routes'
 import {data} from './cms'
-import {frames,printURL,Thumbnail} from './frames'
+import {frames,printURL,Thumbnail,name} from './frames'
 export {frames,addPrints,printURL,Thumbnail,ExhibitLink} from './frames'
 export function Viewer({items,index,onIndex,onExit,stars=[],toggle}){
  const x=items[index],dlg=useRef(),start=useRef(),prev=useRef(0),strip=useRef(),reduced=useReducedMotion()

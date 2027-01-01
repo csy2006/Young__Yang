@@ -8,7 +8,7 @@ export function addPrints(){
  frames.splice(0,frames.length,...(globalThis.offlineFrames||exhibition))
 }
 export const printURL=(x,big=false)=>x.image?(big?x.image:x.thumb):globalThis.printFiles?.[x.id+(big?'':'-t')]||'/prints/v3/'+x.id+(big?'':'-t')+'.webp'
-const name=x=>x.title||('No. '+x.id)
+export const name=x=>x.title||('No. '+x.id)
 export function Thumbnail({x}){
  return <img src={printURL(x)} width={x.w} height={x.h} alt={name(x)} draggable="false" loading="lazy" decoding="async"/>
 }
