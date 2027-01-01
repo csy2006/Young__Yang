@@ -193,3 +193,5 @@ body::before,body::after{opacity:.24}
 .yy-paw.right{right:31%;animation:yyPaw .36s ease-in-out -.18s infinite}
 @keyframes yyPaw{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(7px) scale(.94)}}
 @media(prefers-reduced-motion:reduce){.yy-paw{animation:none!important}}
+.yy-paw,.yy-cup{display:none!important}
+.hero .mascot img{animation:none!important}
