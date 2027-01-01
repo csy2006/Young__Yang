@@ -1,5 +1,14 @@
 import {repos} from './repos'
-import {Hub,Updates,ProjectExtra,Tools,Hello,Info,Like,Social,push,pressProps,MusicPlayer} from './Plus'
+import {push,pressProps} from './events'
+const lazyNamed=(loader,name)=>React.lazy(()=>loader().then(m=>({default:m[name]})))
+const Hub=lazyNamed(()=>import('./Plus'),'Hub')
+const ProjectExtra=lazyNamed(()=>import('./Plus'),'ProjectExtra')
+const Tools=lazyNamed(()=>import('./Studio'),'Tools')
+const Info=lazyNamed(()=>import('./Plus'),'Info')
+const Social=lazyNamed(()=>import('./Plus'),'Social')
+const MusicPlayer=lazyNamed(()=>import('./Plus'),'MusicPlayer')
+const Hello=()=>{let h=new Date().getHours();return rows('个人资料')[0]?.hello||((h<6?'Still up?':h<12?'Morning,':h<18?'Hey,':'Evening,')+' I’m')}
+const PageFallback=()=><div className="page-loading" aria-busy="true"/>
 import {Search} from 'lucide-react'
 import Overview,{Print} from './Profile'
 import {setup,groups,english} from './catalog'
@@ -14,12 +23,14 @@ import BezierEasing from 'bezier-easing'
 import {assets,works,profile} from './works'
 import {Locale,useLang,Segment,Mark,Star,Github,spring,ext} from './ui'
 import {shoreline} from './sea'
-import Lab from './Lab'
-import {Life,Music,Daily,interests,sections} from './Life'
-import {useRoute,pages,stories,linkFor,pathFor,openPage,back,go} from './routes'
+const Lab=React.lazy(()=>import('./Lab'))
+const Life=lazyNamed(()=>import('./Life'),'Life')
+const Music=lazyNamed(()=>import('./Life'),'Music')
+import {useRoute,pages,stories,linkFor,pathFor,openPage,back,go,interests,sections} from './routes'
 import './style.css'
 import './plus.css'
-import Gallery,{addPrints} from './Gallery'
+import {addPrints} from './frames'
+const Gallery=React.lazy(()=>import('./Gallery'))
 import {Dashboard,Preferences,Buddy} from './Today'
 import './v3.css'
 const ease=BezierEasing(.2,.8,.18,1)
@@ -117,7 +128,7 @@ function Detail({id}){
  <div className="row detail-nav"><button className="btn secondary" onClick={back}>{i?'Back':'返回'}</button><button className="btn secondary" onClick={share}><Share size={18}/>{i?'Share':'分享'}</button></div>
  {feedback&&<div className="toast glass" role="status">{feedback}</div>}
  <div className="detail-grid"><div><Cover w={w} detail/><div className="info-tags">{w.tags.map(t=><span key={t}>{t}</span>)}</div></div><div className="info"><h1>{edit?.title||w.title[i]}</h1>{w.custom?<p>{w.blurb[i]}</p>:<>{edit&&<p>{edit.body}</p>}<h3>{w.question[i]}</h3><p>{w.body[i]}</p><p>{w.tip[i]}</p></>}
- <div className="actions">{!w.source&&<a className="btn primary" href={'https://csy2006.github.io/'+w.repo+'/'} {...ext}><Globe2 size={18}/>{i?'Open project':'打开作品'}</a>}{(!w.custom||w.url)&&<a className="btn secondary" href={w.custom?w.url:edit?.url||profile+'/'+w.repo} {...ext}>{w.custom&&!w.url?.startsWith('https://github.com/')?(i?'Open link':'打开链接'):<><Github/>{i?'Source':'查看源码'}</>}</a>}</div></div></div><ProjectExtra w={w}/>
+ <div className="actions">{!w.source&&<a className="btn primary" href={'https://csy2006.github.io/'+w.repo+'/'} {...ext}><Globe2 size={18}/>{i?'Open project':'打开作品'}</a>}{(!w.custom||w.url)&&<a className="btn secondary" href={w.custom?w.url:edit?.url||profile+'/'+w.repo} {...ext}>{w.custom&&!w.url?.startsWith('https://github.com/')?(i?'Open link':'打开链接'):<><Github/>{i?'Source':'查看源码'}</>}</a>}</div></div></div><React.Suspense fallback={null}><ProjectExtra w={w}/></React.Suspense>
  </article>
 }
 function Clock(){
@@ -128,7 +139,7 @@ function Clock(){
 function About(){
  const me=rows("个人资料")[0]
  const i=useLang()
- return <Overview about clock={<Clock/>}><div className="about-body"><div><h3>{i?'A little about YoungYang.':'前端、摄影与咖啡'}</h3>
+ return <Overview about clock={<Clock/>}><div className="about-body"><div><h3>{i?'A little about Young__Yang.':'前端、摄影与咖啡'}</h3>
  <p>{i?'I work with React and C. In an interface I care about how quickly a button springs back after a tap. In a photograph I wonder how much of an edge can survive a trip through a grid of beads.':'我写前端，也写 C。用 React 做界面时，我喜欢琢磨手指松开以后，按钮该用多快的速度弹回来。研究图像时，我又会盯着照片里的一条边，想知道它变成拼豆以后，还能留下多少细节。'}</p>
  <p>{i?'I’m a Khalil Fong fan and made a tribute to his music. I also like photography and pour-over coffee. If you know a café to add to my Shantou map, tell me its name and your usual order.':'我喜欢方大同，给他做过一个纪念网站。也喜欢摄影和手冲咖啡，在地图上收集了一些汕头的小店。如果你也有私藏，欢迎告诉我店名和你常点的那一杯。'}</p>
  <div className="actions"><a className="btn primary" href={profile+'/Coffee-Map-of-YoungYang/issues'} {...ext}><Coffee size={19}/>{i?'Suggest a café':'推荐咖啡馆'}</a><a className="btn secondary" href={profile} {...ext}><Github/>GitHub</a></div></div>
@@ -147,11 +158,11 @@ function Pages(){
  useEffect(()=>{const title=id==='gallery'?'摄影专题':detail?works[stories.indexOf(id)].title[en]:interests.includes(id)?sections[interests.indexOf(id)][en]:names[pages.indexOf(id)];document.title='Young__Yang · '+title},[id,en])
  return <>
  <Screen active={id==='home'} label={names[0]}><Hero/><Dashboard/></Screen>
- {id==='gallery'&&<Screen active label="摄影专题"><Gallery/></Screen>}
+ {id==='gallery'&&<Screen active label="摄影专题"><React.Suspense fallback={<PageFallback/>}><Gallery/></React.Suspense></Screen>}
  <Screen active={id==='work'} label={names[1]}><Projects/></Screen>
-  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}</Life></Screen>)}
- <Screen active={id==='music'} label={names[3]}><section className="wrap life"><Music/></section></Screen>
- <Screen active={id==='about'} label={names[4]}><About/><Preferences/><Info/><Social/><footer className="wrap"><Mark/><span>© {new Date().getFullYear()} YoungYang</span><button onClick={()=>go(0)}>{en?'Home':'回首页'}</button></footer></Screen>
+  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}</Life></React.Suspense></Screen>)}
+ <Screen active={id==='music'} label={names[3]}><section className="wrap life"><React.Suspense fallback={<PageFallback/>}><Music/></React.Suspense></section></Screen>
+ <Screen active={id==='about'} label={names[4]}><About/><Preferences/><React.Suspense fallback={null}><Info/></React.Suspense><React.Suspense fallback={null}><Social/></React.Suspense><footer className="wrap"><Mark/><span>© {new Date().getFullYear()} Young__Yang</span><button onClick={()=>go(0)}>{en?'Home':'回首页'}</button></footer></Screen>
  {detail&&<Screen active key={id} label={works[stories.indexOf(id)].title[en]}><Detail id={id}/></Screen>}
  </>
 }
@@ -169,7 +180,7 @@ function App(){
  }
  return <MotionConfig reducedMotion={rows("个人资料")[0]?.motion==="少"?"always":"user"}><Locale.Provider value={+en}>
  <Header night={dark} theme={change} language={()=>language(!en)}/>
- <Pages/><Hub/><Buddy/><MusicPlayer/>
+ <Pages/><React.Suspense fallback={null}><Hub/></React.Suspense><Buddy/><React.Suspense fallback={null}><MusicPlayer/></React.Suspense>
  </Locale.Provider></MotionConfig>
 }
-load().then(addPrints).then(setup).then(()=>createRoot(document.getElementById('root')).render(<App/>))
+load().then(addPrints).then(setup).then(()=>{createRoot(document.getElementById('root')).render(<App/>);const prefetch=()=>{import('./Gallery');import('./Life');import('./Plus')};if('requestIdleCallback'in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500)})

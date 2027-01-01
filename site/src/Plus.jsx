@@ -5,7 +5,9 @@ import {works,assets} from './works'
 import {rows,data} from './cms'
 import {stories,openPage,useRoute,linkFor,back} from './routes'
 import {Heart,Send,Search,Music2,ChevronRight} from 'lucide-react'
-import {frames} from './Gallery'
+import {frames} from './frames'
+import {push,pressProps,jump,mapURL} from './events'
+export {push,pressProps,jump,mapURL} from './events'
 import MarkdownIt from 'markdown-it'
 import {levels,first} from './activity'
 import {Tools} from './Studio'
@@ -14,11 +16,8 @@ const md=new MarkdownIt({html:false,breaks:true,linkify:false})
 md.disable(['image'])
 const me=()=>rows('个人资料')[0]||{},page=w=>stories[works.indexOf(w)],record=w=>rows('作品').find(x=>x.id===w.art)||{}
 const visible=()=>works.filter(w=>!data||record(w).id)
-export const push=(type,payload)=>window.dispatchEvent(new CustomEvent('yy',{detail:{type,payload}}))
 const toast=s=>push('toast',s)
 const api=async (action,fields={})=>{let res=await fetch('/community',{method:'POST',headers:{'X-YY':'visit'},body:JSON.stringify({action,...fields})});if(!res.ok)throw Error('稍后再试');return res.json()}
-let hold,fired
-export function pressProps(key,id){return {onPointerDown:e=>{fired=false;hold=setTimeout(()=>{fired=true;push('menu',{key,id})},560)},onPointerCancel:()=>clearTimeout(hold),onPointerUp:()=>clearTimeout(hold),onContextMenu:e=>e.preventDefault(),onClickCapture:e=>{if(fired){e.preventDefault();e.stopPropagation();fired=false}}}}
 function copy(text){navigator.clipboard.writeText(text).then(()=>toast('已复制')).catch(()=>prompt('复制',text))}
 export function Hello(){let h=new Date().getHours();return me().hello||((h<6?'Still up?':h<12?'Morning,':h<18?'Hey,':'Evening,')+' I’m')}
 const today=()=>new Date().toLocaleDateString('sv-SE')
@@ -28,12 +27,6 @@ export function Updates(){
  const list=year?all.filter(x=>(x.date||x.created||'').startsWith(year)):all.slice(0,4)
  return <section className="wrap yy recents"><div className="row"><h3>{year?year+' 年度回顾 · '+list.length:'最近动态'}</h3><select aria-label="年度回顾" onChange={e=>choose(e.target.value)}><option value="">最近</option>{years.map(y=><option key={y}>{y}</option>)}</select></div><div className="line">{me().status&&<b>● {me().status}</b>}{weather&&<a {...ext} href="https://open-meteo.com/">{weather} · Open-Meteo</a>}<button onClick={()=>push('social')}>留言与来信</button></div>
  <div className="rail">{list.map(x=><button key={x.id} onClick={()=>jump(x)}><small>{x.type}　{x.date||x.created?.slice(0,10)}</small><strong>{x.title}</strong></button>)}</div></section>
-}
-export function jump(x){
- if(x.type==='作品')openPage(page(works.find(w=>w.art===x.id)))
- else if(x.type==='照片')push('photo',x)
- else if(x.type==='音乐')openPage('music')
- else push('read',x)
 }
 export function Hub(){
  const id=useRoute(),[panel,set]=S(''),[query,q]=S(''),[tip,note]=S(''),[owner,auth]=S(false),[pets,pet]=S(0),[read,progress]=S(0)
@@ -131,7 +124,3 @@ export function Preset(){
  E(()=>()=>{if(url.startsWith('blob:'))URL.revokeObjectURL(url)},[url])
  return <section className="yy extra"><h3>海岸暖调</h3><p>拖动分界线比较原图和暖调。试色仅在本机进行。</p><div className="compare"><img src={url}/><img src={url} style={{filter:'sepia(.43) contrast(1.08)',clipPath:'inset(0 0 0 '+pos+'%)'}}/><i style={{left:pos+'%'}}/><input aria-label="调色对比" type="range" value={pos} onChange={e=>slide(e.target.value)}/></div><div className="line"><label className="chip">试自己的照片<input hidden type="file" accept="image/*" onChange={e=>e.target.files[0]&&set(URL.createObjectURL(e.target.files[0]))}/></label><a className="chip" href="/warm.xmp" download="YoungYang-Coastal-Warm.xmp">下载 XMP</a></div></section>
 }
-
-
-export function mapURL(s){let [a,b]=s.split(/[,，]/).map(Number);if(!(Math.abs(a)<=85&&Math.abs(b)<=180))return 'about:blank'
- return 'https://www.openstreetmap.org/export/embed.html?bbox='+[b-.02,a-.02,b+.02,a+.02].join(',')+'&layer=mapnik&marker='+a+','+b}

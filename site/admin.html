@@ -1,8 +1,13 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Young__Yang · 内容管理</title>
 <style>*{box-sizing:border-box}body{background:#f3f5f9;color:#171923;font:16px/1.65 system-ui;margin:5vh auto;width:min(92%,760px)}a{color:#245efa}section{background:white;border-radius:24px;padding:5%;box-shadow:0 8px 35px #2339600a}input,select,textarea,button{font:inherit;padding:10px 14px;border:1px solid #dddfea;border-radius:13px;background:white;color:inherit;max-width:100%}input,textarea,select{width:100%;margin:4px 0 16px}button{cursor:pointer;margin:4px}button[type=submit]{color:white;background:#175aff}img{max-width:100%;max-height:200px}#items{display:grid;gap:5px}#items button{text-align:left}p{color:#565d70}#status{position:sticky;top:0;background:#f3f5f9}button:disabled{opacity:.4}</style>
-<a href="/">查看网站</a> · <a href="/signout-with-chatgpt?return_to=/">退出</a>
+<a href="/">查看网站</a> · <a href="/admin/logout">退出登录</a>
 <h1>Young__Yang 的后台</h1><p id="status">正在读取…</p>
 <style>body{margin:20px auto 100px}h1{font-size:26px}button{cursor:pointer;margin:4px;min-height:44px}button:active{transform:scale(.96)}.sort{display:flex;align-items:center;border-bottom:1px solid #eee}.sort button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}pre,article{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:14px;background:#f3f6fb;border-radius:16px}section{margin-bottom:16px}label[hidden]{display:none!important}select{display:block}textarea{min-height:110px}#items{display:block}</style><script src="/exifr.js"></script><section id="panel" hidden><button id="curate"><img id="cArt" alt="" hidden><span>摄影专题<small id="cBadge"></small></span><span>›</span></button><details><summary>管理工具与统计</summary><div id="dashboard"></div><div id="out"></div></details><hr><select id="category"><option>照片</option><option>手记</option><option>生活</option><option>作品</option><option>音乐</option><option>个人资料</option></select><button id="add">＋ 新建</button><div id="items"></div></section>
+<section id="passwordBox"><details><summary>修改后台密码</summary>
+<form id="pwForm"><label>当前密码<input type="password" name="current" autocomplete="current-password" required></label>
+<label>新密码（至少 8 位）<input type="password" name="next" autocomplete="new-password" minlength="8" required></label>
+<label>再输一次新密码<input type="password" name="again" autocomplete="new-password" minlength="8" required></label>
+<button type="submit">修改密码</button><p>改完下次登录用新密码；当前登录状态不受影响。</p></form></details></section>
 <section id="edit" hidden><form><label>标题 / 名字<input required maxlength="100" name="title"></label><label id="workgroup">作品分类<select name="group"><option value="">默认分类</option><option>影像</option><option>城市</option><option>游戏</option><option>音乐</option><option>工具</option><option>实验</option></select></label><label>正文 / 简介（手记支持 Markdown）<textarea rows="7" name="body"></textarea></label><label>外部链接（可选）<input type="url" name="url" pattern="https://.*" placeholder="https://"></label><label>配图（发布后公开）<input type="file" accept="image/*" id="file"></label><img id="pic" alt=""><br><button type="button" id="clear">移除配图</button><p>按上方可见性保存。草稿和私人内容仅在后台可见。</p><button type="submit">保存</button><button id="hide" type="button">下架</button><button id="cancel" type="button">取消</button></form></section>
 <script>
 const $=id=>document.getElementById(id),form=document.forms[0],msg=s=>$('status').textContent=s
@@ -112,6 +117,7 @@ form.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!$('edit').hidden
 action(dashboard,'恢复本次草稿',()=>{if(sessionStorage.yyDraft)edit(JSON.parse(sessionStorage.yyDraft));else msg('当前标签页没有未保存的草稿')})
 
 
+$('pwForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('next')!==f.get('again'))return msg('两次新密码不一致');try{await api('password',JSON.stringify({current:f.get('current'),next:f.get('next')}));e.target.reset();msg('密码已修改，下次登录用新密码')}catch(err){msg('改密码失败 '+err.message)}}
 api('data').then(d=>{items=d.items;version=d.version;if(location.hash==='#gallery')return collection();list();const target=items.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));if(target){if(target.type==='专题')collection();else edit(target)}}).catch(e=>msg('读取失败 '+e.message))
 </script>
 <!-- curator -->

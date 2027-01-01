@@ -2,6 +2,8 @@ import {useSyncExternalStore} from 'react'
 import {flushSync} from 'react-dom'
 export const pages=['home','work','life','music','about']
 export const extras=['music','photo','notes','places']
+export const interests=['life','photo','notes','places','lab']
+export const sections=[['动态','Feed'],['摄影','Photo'],['手记','Notes'],['足迹','Places'],['实验室','Lab']]
 export const stories=['pixelcraft','coffee-map','prismden','ashen-moon']
 const offline=Boolean(window.embeddedArt)||location.protocol==='file:'
 export const pathFor=id=>id==='home'?'/':extras.includes(id)?'/life/'+id+'/':stories.includes(id)?'/work/'+id+'/':'/'+id+'/'

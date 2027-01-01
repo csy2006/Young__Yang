@@ -3,7 +3,9 @@ import NumberFlow from '@number-flow/react'
 import {ChevronLeft,ChevronRight,Download,Heart,Ellipsis,Search,ArrowDownWideNarrow,Shuffle,Disc3,ExternalLink,Link2,UserRound,Music2,X} from 'lucide-react'
 import {AnimatePresence,motion} from 'motion/react'
 import {Sheet,useLang,ext,spring} from './ui'
-import {push} from './Plus'
+import {push} from './events'
+import {Art} from './art'
+export {Art} from './art'
 import './playlist.css'
 const official='https://y.qq.com/n/ryqq_v2/'
 
@@ -11,10 +13,6 @@ const find=t=>'https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(t)
 const url=s=>s[4]?official+'songDetail/'+s[4]:find(s[0]+' '+s[1])
 const duration=n=>n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):''
 const norm=s=>s.toLocaleLowerCase().normalize('NFKC').replace(/\s/g,'')
-export function Art({mid,hero=false}){
- const [bad,set]=useState(false)
- return <span className="qqart" style={mid?{filter:'none',background:'linear-gradient(137deg,hsl('+([...mid].reduce((s,k)=>s*3+k.charCodeAt(0),0)%360)+' 31% 56%),#1e2938)'}:undefined}><Disc3 size={24}/>{mid&&!bad&&<img alt="" referrerPolicy="no-referrer" loading={hero?'eager':'lazy'} onError={()=>set(true)} src={'https://y.qq.com/music/photo_new/T002R300x300M000'+mid+'.jpg'}/>}</span>
-}
 function Report({songs,history,mode,focus,limit,more}){
  const {artists,albums,total}=useMemo(()=>{
  const a=new Map(),b=new Map();let total=0

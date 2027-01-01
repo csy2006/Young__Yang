@@ -4,6 +4,6 @@ const pages={'gallery':'光，经过这里','life/places':'足迹','life':'我�
 for(const [path,title] of Object.entries(pages)){
  const dir='dist/'+path
  mkdirSync(dir,{recursive:true})
- const html=root.replace(/<title>.*?<\/title>/,'<title>'+title+' · Young__Yang</title>').replace('<link rel="preload" as="image" href="./img/mascot.webp">','')
+ const html=root.replace(/<title>.*?<\/title>/,'<title>'+title+' · Young__Yang</title>').replace(/<meta property="og:title" content="[^"]*">/,'<meta property="og:title" content="'+title+' · Young__Yang">').replace(/<meta name="twitter:title" content="[^"]*">/,'<meta name="twitter:title" content="'+title+' · Young__Yang">').replace('<meta property="og:url" content="https://youngyang.youngyang-csy.workers.dev/">','<meta property="og:url" content="https://youngyang.youngyang-csy.workers.dev/'+path+'/">').replace('<link rel="preload" as="image" href="./img/mascot.webp">','')
  writeFileSync(dir+'/index.html',html)
 }

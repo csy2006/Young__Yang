@@ -10,11 +10,13 @@ export default {async fetch(req,env){
  const auth=await owner(req,env)
  if(/^\/prints\/v3\/\d{3}(-t)?\.webp$/.test(p)&&['GET','HEAD'].includes(req.method)){
  const id=p.split('/').pop().slice(0,3)
- if(!auth&&!(await read(env)).items.some(x=>x.type==='专题'&&x.id===id&&published(x)))return reply('Missing',404)
+ const isPublished=(await read(env)).items.some(x=>x.type==='专题'&&x.id===id&&published(x))
+ if(!auth&&!isPublished)return reply('Missing',404)
  const buf=await env.MEDIA?.get(p.slice(1),'arrayBuffer');if(!buf)return reply('Missing',404)
- return new Response(req.method==='HEAD'?null:buf,{headers:{'Content-Type':'image/webp','Cache-Control':'private,no-cache','Content-Length':buf.byteLength}})
+ // 已发布专题图编号固定、后台无法替换同编号文件，可 immutable 长缓存；未发布仅站主可见，不缓存
+ return new Response(req.method==='HEAD'?null:buf,{headers:{'Content-Type':'image/webp','Cache-Control':isPublished?'public, max-age=31536000, immutable':'private,no-store','Content-Length':buf.byteLength}})
  }
- if(p==='/playlist.json'&&req.method==='GET'){const row=await storeGet(env,'qq-favorites');return row?reply(row.value,200,'application/json'):json(playlist)}
+ if(p==='/playlist.json'&&req.method==='GET'){const row=await storeGet(env,'qq-favorites');return cachedText(req,row?row.value:JSON.stringify(playlist))}
  if(p==='/sync-qq'){
  if(req.method!=='POST'||!env.PLAYLIST_KEY||req.headers.get('X-Playlist-Key')!==env.PLAYLIST_KEY)return reply('Forbidden',403)
  return updatePlaylist(req,env)
@@ -45,6 +47,7 @@ export default {async fetch(req,env){
  if(!env.DB||!env.MEDIA)return reply('存储未连接',503)
  if(req.method==='GET'&&p==='/admin/data')return json(await read(env))
  if(req.method!=='POST'||req.headers.get('Origin')!==url.origin||req.headers.get('X-YY')!=='edit')return reply('Forbidden',403)
+ if(p==='/admin/password')return changePassword(req,env)
  if(p==='/admin/playlist'){
  return updatePlaylist(req,env)
  }
@@ -73,9 +76,10 @@ export default {async fetch(req,env){
  return reply('Not found',404)
  }
  if(req.method!=='GET'&&req.method!=='HEAD')return reply('Method',405)
- if(p==='/content.json')return json((await read(env)).items.filter(published))
+ if(p==='/content.json')return cachedText(req,JSON.stringify((await read(env)).items.filter(published)))
  if(/^\/media\/[a-f0-9-]+\.(jpg|mp3|mp4)$/.test(p)){
- if(!auth&&!(await read(env)).items.some(x=>[x.image,x.thumb,x.video,x.audio,...(x.album||"").split(",")].includes(p)&&published(x)))return reply('Not found',404)
+ const referenced=(await read(env)).items.some(x=>[x.image,x.thumb,x.video,x.audio,...(x.album||"").split(",")].includes(p)&&published(x))
+ if(!auth&&!referenced)return reply('Not found',404)
  const buf=await env.MEDIA?.get(p.slice(1),'arrayBuffer');if(!buf)return reply('',404)
  const type=p.endsWith('mp3')?'audio/mpeg':p.endsWith('mp4')?'video/mp4':'image/jpeg'
  const range=parseRange(req.headers.get('Range'),buf.byteLength)
@@ -84,6 +88,8 @@ export default {async fetch(req,env){
  }
  const body=range?buf.slice(range.start,range.end+1):buf
  const r=reply(req.method==='HEAD'?null:body,range?206:200,type)
+ // media 文件名是 uuid 不会复用；但内容下架后不应长期留在共享缓存，故一天 + SWR，不用 immutable
+ r.headers.set('Cache-Control',referenced?'public, max-age=86400, stale-while-revalidate=604800':'private,no-store')
  r.headers.set('Accept-Ranges','bytes');r.headers.set('Content-Length',body.byteLength)
  if(range)r.headers.set('Content-Range','bytes '+range.start+'-'+range.end+'/'+buf.byteLength)
  return r
@@ -212,6 +218,47 @@ async function updatePlaylist(req,env){
  await storePut(env,'qq-favorites',JSON.stringify({date:d.date,songs:d.songs,history}))
  return json(d.songs.length)
 }
+
+// ---- 接口缓存（ETag / 304）----
+// content.json 已用 published() 过滤 hidden/私人/草稿/未到发布时间，playlist 为公开歌单，
+// 两者都可 public 短缓存；ETag 取正文哈希，内容变了必然失效。
+async function cachedText(req,body){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body))
+ const etag='"'+Array.from(new Uint8Array(digest)).slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')+'"'
+ const cache='public, max-age=60, stale-while-revalidate=300'
+ const inm=req.headers.get('If-None-Match')
+ if(inm&&inm.split(',').map(s=>s.trim().replace(/^W\//,'')).includes(etag))
+ return new Response(null,{status:304,headers:{ETag:etag,'Cache-Control':cache}})
+ return new Response(body,{headers:{'Content-Type':'application/json',ETag:etag,'Cache-Control':cache,'X-Content-Type-Options':'nosniff'}})
+}
+// ---- 后台密码（D1 admin-auth 优先，env.ADMIN_PASSWORD 兜底）----
+const hex=buf=>Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')
+async function passwordHash(salt,password){
+ return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'.'+password)))
+}
+async function verifyPassword(env,password){
+ const rec=await storeJSON(env,'admin-auth')
+ if(rec?.salt&&rec?.hash){
+ const given=await passwordHash(rec.salt,String(password))
+ return timingSafeEqual(new TextEncoder().encode(given),new TextEncoder().encode(rec.hash))
+ }
+ if(!env.ADMIN_PASSWORD)return false
+ const [given,expected]=await Promise.all([
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(password))),
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode(env.ADMIN_PASSWORD))
+ ])
+ return timingSafeEqual(new Uint8Array(given),new Uint8Array(expected))
+}
+async function changePassword(req,env){
+ let body;try{body=await req.json()}catch{return reply('格式不正确',400)}
+ const current=String(body?.current||''),next=String(body?.next||'')
+ if(next.length<8)return reply('新密码至少 8 位',400)
+ if(next.length>200)return reply('新密码太长',400)
+ if(!(await verifyPassword(env,current)))return reply('当前密码不对',403)
+ const salt=hex(crypto.getRandomValues(new Uint8Array(16)))
+ await storePut(env,'admin-auth',JSON.stringify({salt,hash:await passwordHash(salt,next)}))
+ return json(true)
+}
 // ---- 密码登录与会话 ----
 const SESSION_COOKIE='yy_session',SESSION_DAYS=30
 const enc=new TextEncoder()
@@ -237,7 +284,7 @@ async function makeSession(env){
 }
 const sessionCookie=(value,maxAge)=>SESSION_COOKIE+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+maxAge
 async function owner(req,env){
- if(!env.SESSION_SECRET||!env.ADMIN_PASSWORD)return false
+ if(!env.SESSION_SECRET)return false
  const cookie=req.headers.get('Cookie')||''
  const m=new RegExp('(?:^|;\\s*)'+SESSION_COOKIE+'=([^;]+)').exec(cookie)
  if(!m)return false
@@ -249,7 +296,7 @@ async function owner(req,env){
  }catch{return false}
 }
 async function login(req,env,url){
- if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return reply('后台未配置',503)
+ if(!env.SESSION_SECRET)return reply('后台未配置',503)
  if(req.headers.get('Origin')&&req.headers.get('Origin')!==url.origin)return reply('Forbidden',403)
  const ip=req.headers.get('cf-connecting-ip')||'guest'
  const ipHash=b64url(await crypto.subtle.digest('SHA-256',enc.encode('yy-login.'+ip))).slice(0,24)
@@ -264,11 +311,7 @@ async function login(req,env,url){
  if(type.includes('application/json'))password=(await req.json())?.password||''
  else password=(await req.formData()).get('password')||''
  }catch{password=''}
- const [given,expected]=await Promise.all([
- crypto.subtle.digest('SHA-256',enc.encode(String(password))),
- crypto.subtle.digest('SHA-256',enc.encode(env.ADMIN_PASSWORD))
- ])
- if(!timingSafeEqual(new Uint8Array(given),new Uint8Array(expected))){
+ if(!(await verifyPassword(env,password))){
  await mutateStore(env,'login-limit',s=>{
  for(const k of Object.keys(s))if(now-s[k].first>=windowMs)delete s[k]
  const r=s[ipHash]

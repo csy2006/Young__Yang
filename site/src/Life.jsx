@@ -1,7 +1,9 @@
-import {ExhibitLink} from './Gallery'
+import {ExhibitLink} from './frames'
 import {Moments,Footprints} from './Today'
-import Playlist from './Playlist'
-import {MusicLinks,Journal,Preset} from './Plus'
+const Playlist=React.lazy(()=>import('./Playlist'))
+const MusicLinks=React.lazy(()=>import('./Plus').then(m=>({default:m.MusicLinks})))
+const Journal=React.lazy(()=>import('./Plus').then(m=>({default:m.Journal})))
+const Preset=React.lazy(()=>import('./Plus').then(m=>({default:m.Preset})))
 import {Entries,data} from './cms'
 import React,{useState,useMemo,useEffect,useRef} from 'react'
 import {Camera,Disc3,Coffee,BookOpen,Shuffle,Heart,MapPin,Search,Music2,RotateCcw,Grid3x3,Plus} from 'lucide-react'
@@ -9,13 +11,12 @@ import {AnimatePresence,motion} from 'motion/react'
 import NumberFlow from '@number-flow/react'
 import {Star,Segment,Sheet,ext,useLang,spring} from './ui'
 import {assets} from './works'
-import {openPage,useRoute,linkFor} from './routes'
+import {openPage,useRoute,linkFor,interests,sections} from './routes'
+export {interests,sections} from './routes'
 import shops from './cafes.json'
 import './life.css'
 
-export const interests=['life','photo','notes','places','lab']
 const dailyLinks=['places','music','photo']
-export const sections=[['动态','Feed'],['摄影','Photo'],['手记','Notes'],['足迹','Places'],['实验室','Lab']]
 const daily=[
  ['coffee2',Coffee,'汕头咖啡散步','Café walks','从 48 家店里，挑一杯今天的咖啡。','Find a café among 48 stops in Shantou.'],
  ['record',Disc3,'我喜欢','My favorites','我的 QQ 音乐收藏。','My QQ Music playlist.'],
@@ -57,7 +58,7 @@ function CoffeeList(){
  <AnimatePresence>{random&&<Sheet title={random.name} dismiss={()=>pick(null)} className="pick"><img className="pick-img" src={assets.coffee2} alt=""/>{cafe(random,true)}</Sheet>}</AnimatePresence>
  </div>
 }
-export function Music(){return <><Playlist/><MusicLinks/></>}
+export function Music(){return <React.Suspense fallback={<div className="page-loading" aria-busy="true"/>}><Playlist/><MusicLinks/></React.Suspense>}
 function Photo(){
  const i=useLang(),[crop,set]=useState(0),[grid,show]=useState(true),[tone,color]=useState(0)
  const formats=['16:9','4:3','1:1']
@@ -76,11 +77,11 @@ const writings=[
 ]
 function Notes(){
  const i=useLang(),[open,set]=useState(0)
- if(data)return <Journal/>
+ if(data)return <React.Suspense fallback={null}><Journal/></React.Suspense>
  return <div className="notes">{writings.map(([tag,title,a,b],n)=><div className="note" key={n}><button aria-expanded={open===n} onClick={()=>set(open===n?-1:n)}><span>{tag[i]}</span><strong>{title[i]}</strong><Plus size={21}/></button>
  <AnimatePresence initial={false}>{open===n&&<motion.div className="note-body" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.25}}><p>{a[i]}</p><p>{b[i]}</p><button className="all-work" onClick={()=>openPage(dailyLinks[n])}>{[i?'Browse cafés':'去挑咖啡',i?'Visit the shelf':'去看歌单',i?'Try framing':'去试试构图'][n]}</button></motion.div>}</AnimatePresence></div>)}</div>
 }
 export function Life({index,children}){
  const i=useLang(),Part=[Moments,Photo,Notes,Footprints,null][index]
- return <section className="wrap life"><div className="heading"><h2><Star/>{i?'Off the clock':'我的日常'}</h2><Segment cls="topics" name={i?'Topics':'生活栏目'} value={index} onChange={n=>openPage(interests[n])} items={sections.map(s=>({name:s[i]}))}/></div>{index<2&&<ExhibitLink/>}{index===1&&<Journal photos/>}{index===4?children:<Part/>}{index===1&&<Preset/>}{index===3&&<details className="walks"><summary>汕头咖啡散步 · 48 家</summary><CoffeeList/></details>}</section>
+ return <section className="wrap life"><div className="heading"><h2><Star/>{i?'Off the clock':'我的日常'}</h2><Segment cls="topics" name={i?'Topics':'生活栏目'} value={index} onChange={n=>openPage(interests[n])} items={sections.map(s=>({name:s[i]}))}/></div>{index<2&&<ExhibitLink/>}{index===1&&<React.Suspense fallback={null}><Journal photos/></React.Suspense>}{index===4?children:<Part/>}{index===1&&<React.Suspense fallback={null}><Preset/></React.Suspense>}{index===3&&<details className="walks"><summary>汕头咖啡散步 · 48 家</summary><CoffeeList/></details>}</section>
 }

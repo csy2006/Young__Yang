@@ -3,9 +3,10 @@ import {motion,AnimatePresence,Reorder} from 'motion/react'
 import {ArrowUpRight,SlidersHorizontal,Check,GripVertical,ArrowUp,ArrowDown,Music2,Camera,GitBranch,MessageCircle,MapPin,BookOpen,Headphones,Clock3,Sun,CloudRain,Cloud} from 'lucide-react'
 import {useLang,spring,ext,Sheet} from './ui'
 import {data,rows} from './cms'
-import {frames,Viewer,Thumbnail,ExhibitLink} from './Gallery'
-import {Art} from './Playlist'
-import {mapURL,push,jump} from './Plus'
+import {frames,Thumbnail,ExhibitLink} from './frames'
+import {Art} from './art'
+import {mapURL,push,jump} from './events'
+const Viewer=React.lazy(()=>import('./Gallery').then(m=>({default:m.Viewer})))
 import {openPage,useRoute,stories} from './routes'
 import {Calendar} from './Profile'
 import {works,assets} from './works'
@@ -59,7 +60,7 @@ export function Dashboard(){
  const firstPair=shown.find(t=>pair.includes(t))
  return <section className="wrap today"><div className="tbar"><h2>{en?'Today':'今天'}</h2>{me().status&&<small>{me().status}</small>}<button aria-label="编辑首页" onClick={()=>set(true)}><SlidersHorizontal size={18}/></button></div>
  <div className="widgets">{shown.map(t=>!pair.includes(t)?cell(t):t===firstPair?<div className="widgetPair" key="pair">{pair.filter(k=>shown.includes(k)).map(cell)}</div>:null)}</div>
- <AnimatePresence>{edit&&<Sheet title="编辑首页" dismiss={()=>set(false)}><div className="tune"><h3>编辑首页</h3><p>拖动排序，点选显示。手记和留言同排显示。</p><Reorder.Group values={order} onReorder={arrange} axis="y">{order.map((t,i)=><Reorder.Item value={t} key={t}><GripVertical size={18}/><button aria-pressed={!hide.includes(t)} onClick={()=>toggle(hide.includes(t)?hide.filter(x=>x!==t):[...hide,t])}>{t}{!hide.includes(t)&&<Check size={17}/>}</button>{[-1,1].map(d=><button key={d} aria-label={d<0?'上移':'下移'} disabled={!order[i+d]} onClick={()=>arrange(move(order,i,d))}>{d<0?<ArrowUp size={16}/>:<ArrowDown size={16}/>}</button>)}</Reorder.Item>)}</Reorder.Group><button onClick={()=>{arrange(widgets);toggle([])}}>恢复默认</button><button className="btn primary" onClick={()=>set(false)}>完成</button></div></Sheet>}{idx!==null&&<Viewer items={frames} index={idx} onIndex={open} onExit={()=>open(null)}/>}</AnimatePresence></section>
+ <AnimatePresence>{edit&&<Sheet title="编辑首页" dismiss={()=>set(false)}><div className="tune"><h3>编辑首页</h3><p>拖动排序，点选显示。手记和留言同排显示。</p><Reorder.Group values={order} onReorder={arrange} axis="y">{order.map((t,i)=><Reorder.Item value={t} key={t}><GripVertical size={18}/><button aria-pressed={!hide.includes(t)} onClick={()=>toggle(hide.includes(t)?hide.filter(x=>x!==t):[...hide,t])}>{t}{!hide.includes(t)&&<Check size={17}/>}</button>{[-1,1].map(d=><button key={d} aria-label={d<0?'上移':'下移'} disabled={!order[i+d]} onClick={()=>arrange(move(order,i,d))}>{d<0?<ArrowUp size={16}/>:<ArrowDown size={16}/>}</button>)}</Reorder.Item>)}</Reorder.Group><button onClick={()=>{arrange(widgets);toggle([])}}>恢复默认</button><button className="btn primary" onClick={()=>set(false)}>完成</button></div></Sheet>}{idx!==null&&<React.Suspense fallback={null}><Viewer items={frames} index={idx} onIndex={open} onExit={()=>open(null)}/></React.Suspense>}</AnimatePresence></section>
 }
 export function Moments(){
  const [filter,set]=S('全部'),[idx,open]=S(null),[month,choose]=S(''),d=useSongs()
@@ -72,7 +73,7 @@ export function Moments(){
  return <div className="moments"><div className="expills"><div>{['全部','摄影','手记','生活','音乐'].map(t=><button key={t} aria-pressed={t===filter} onClick={()=>set(t)}>{t}</button>)}</div><select value={month} aria-label="月份" onChange={e=>choose(e.target.value)}><option value="">月份</option>{[...new Set(items.map(x=>stamp(x).slice(0,7)).filter(Boolean))].map(m=><option key={m}>{m}</option>)}</select></div>
  <motion.div key={filter+month} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={spring}>{list.map(x=><article key={x.id}><small>{[stamp(x),x.type,x.place,x.mood].filter(Boolean).join('　')}</small>
  {x.imgs?<><h3>{x.title} · {x.imgs.length} 幅</h3><div className="reel">{x.imgs.map(v=><button key={v.id} onClick={()=>open(frames.indexOf(v))}><Thumbnail x={v}/></button>)}</div></>:<button onClick={()=>jump(x)}>{x.image&&<img src={x.thumb||x.image} loading="lazy" alt=""/>}{x.album&&<small>+ {x.album.split(',').length} 张照片</small>}{x.mid&&<Art mid={x.mid}/>}<h3>{x.title}</h3><p>{x.body?.slice(0,86)}</p></button>}</article>)}
- {!list.length&&<p>这个分类下还没有记录。</p>}</motion.div>{idx!==null&&<Viewer items={frames} index={idx} onIndex={open} onExit={()=>open(null)}/>}</div>
+ {!list.length&&<p>这个分类下还没有记录。</p>}</motion.div>{idx!==null&&<React.Suspense fallback={null}><Viewer items={frames} index={idx} onIndex={open} onExit={()=>open(null)}/></React.Suspense>}</div>
 }
 export function Footprints(){
  const all=feed().filter(x=>x.place||x.coords),[pin,select]=S(all[0])

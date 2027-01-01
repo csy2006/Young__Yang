@@ -219,3 +219,4 @@ API 侧：
 2. assets 上传 FormData part 构造（Blob+type）为按 spec 推导，未实测。
 3. D1 REST /query 请求体大小上限（spec 未标注）；batch+params 避开多语句参数对应问题。
 4. deployments 列表响应确切嵌套形状。
+> 后台密码：站主在 `/admin` 改过密码后以 D1 `kv_store` 的 `admin-auth` 记录为准；deploy.py 每次部署重设的 secret `ADMIN_PASSWORD` 只是首次登录/兜底，不会覆盖已改的密码。
