@@ -116,3 +116,8 @@ html,body{overflow-x:hidden}
 .albumwall button:hover .qqart{transform:scale(1.07)}
 @media(max-width:640px){.hero{padding:20px 16px}.filmtrack img{height:92px;width:124px}.albumwall{grid-template-columns:repeat(6,1fr)}}
 @media(prefers-reduced-motion:reduce){.filmtrack{animation:none}}
+.project{transition:transform .35s var(--spring),box-shadow .35s}
+@media(hover:hover){.project:hover{transform:translateY(-4px) rotate(-.4deg)}}
+.hero::before{animation:herodrift 24s ease-in-out infinite alternate}
+@keyframes herodrift{from{background-position:center 30%}to{background-position:center 45%}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}.project:hover{transform:none}}
