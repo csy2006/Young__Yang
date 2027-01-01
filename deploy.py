@@ -156,13 +156,13 @@ def main():
         "main_module": "index.js",
         "compatibility_date": "2026-12-01",
         "assets": {"jwt": completion, "config": {"html_handling": "auto-trailing-slash", "not_found_handling": "none"}},
+        # keep existing secrets: ADMIN_PASSWORD may have been changed by the
+        # owner in the dashboard or via /admin; never overwrite on redeploy.
+        "keep_bindings": ["secret_text"],
         "bindings": [
             {"type": "kv_namespace", "name": "MEDIA", "namespace_id": KV_ID},
             {"type": "d1", "name": "DB", "database_id": D1_ID},
             {"type": "assets", "name": "ASSETS"},
-            {"type": "secret_text", "name": "ADMIN_PASSWORD", "text": secrets["ADMIN_PASSWORD"]},
-            {"type": "secret_text", "name": "SESSION_SECRET", "text": secrets["SESSION_SECRET"]},
-            {"type": "secret_text", "name": "PLAYLIST_KEY", "text": secrets["PLAYLIST_KEY"]},
         ],
     }
     body, ctype = multipart([
