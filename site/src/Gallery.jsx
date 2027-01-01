@@ -39,7 +39,7 @@ export function Viewer({items,index,onIndex,onExit,stars=[],toggle}){
  <button onClick={flip} aria-label="缩放">{factor>1?<ZoomOut/>:<ZoomIn/>}</button>{toggle&&<button aria-label="收藏照片" aria-pressed={stars.includes(x.id)} onClick={()=>toggle(x.id)}><Heart fill={stars.includes(x.id)?'#ff546c':'none'}/></button>}
  {frames.includes(x)&&!globalThis.embeddedArt&&<button aria-label="分享照片" onClick={share}><Share/></button>}</div>
  <div className="neg" onTouchStart={down} onTouchMove={move} onTouchEnd={up} onTouchCancel={()=>zoom([1,0,0])} onClick={()=>{if(Date.now()-prev.current<325)flip();prev.current=Date.now()}}>
- <motion.div key={x.id} initial={{scale:.84,opacity:.35}} animate={{scale:factor,x:dx,y:dy,opacity:1}} transition={start.current?{duration:0}:spring}>
+ <motion.div key={x.id} initial={{scale:.97,opacity:1}} animate={{scale:factor,x:dx,y:dy,opacity:1}} transition={start.current?{duration:0}:spring}>
  <img alt="" className="proxy" src={printURL(x)}/><img draggable="false" alt={name(x)} src={printURL(x,true)} style={{opacity:ready===x.id?1:0}} onLoad={()=>loaded(x.id)} onError={()=>say('当前显示缩略图')}/>
  </motion.div></div>
  <div className="loupefoot"><button aria-label="上一张" onClick={()=>next(-1)}><ChevronLeft/></button><div><strong>{name(x)}</strong><small>{notice||[x.date,x.camera,x.params].filter(Boolean).join(' · ')||x.group}</small></div><button aria-label="下一张" onClick={()=>next(1)}><ChevronRight/></button></div>
@@ -54,6 +54,7 @@ export default function Gallery(){
  const [snapshot,snap]=S([])
  function view(i,list=filtered){snap(list);open(i)}
  function toggle(id){let a=stars.includes(id)?stars.filter(k=>k!==id):[...stars,id];save(a);localStorage.yyStars=JSON.stringify(a)}
+ E(()=>{const pre=()=>filtered.slice(0,12).forEach(x=>{const im=new Image();im.src=printURL(x,true)});const h=window.requestIdleCallback?requestIdleCallback(pre,{timeout:2000}):setTimeout(pre,600);return()=>{window.cancelIdleCallback?cancelIdleCallback(h):clearTimeout(h)}},[category])
  E(()=>{const id=new URLSearchParams(location.search).get('frame'),i=frames.findIndex(x=>x.id===id);if(i>=0)view(i,frames)},[])
  function close(){open(null);if(location.search.includes('frame='))history.replaceState(history.state,'',linkFor('gallery'))}
  function cell(x,i){return <button className="frame" key={x.id} onClick={()=>view(i)}><Thumbnail x={x}/><span><small>{x.image?'NEW':x.id}</small>{mode===1?<strong>{name(x)}</strong>:null}{stars.includes(x.id)&&<Heart size={13} fill="currentColor"/>}</span>{mode===1&&<small>{x.date||x.group}</small>}</button>}
