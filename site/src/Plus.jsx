@@ -85,7 +85,8 @@ export function Info(){
 
  return <section className="wrap yy extra"><h3>我的档案</h3><small>{visible().length} 件作品 · {rows('照片').length+frames.filter(x=>!x.image).length} 张照片 · {rows('手记').length} 篇手记</small><div className="line">{[...new Set(visible().flatMap(w=>w.tags).filter(t=>t.length<13))].slice(0,8).map(t=><span className="chip" key={t}>{t}</span>)}</div>
  {Object.keys(langs).length>0&&<div className="tile"><b>仓库主语言</b>{Object.entries(langs).sort((a,b)=>b[1]-a[1]).map(([k,v])=><label key={k}>{k} · {v} <progress value={v} max={visible().length}/></label>)}</div>}
- {['设备与相机','常用软件','成长时间轴','正在学习','成就','联系方式','书影音收藏','最近在做'].map((t,n)=>m['about'+n]&&<div className="tile" key={n}><b>{t}</b><p>{m['about'+n]}</p></div>)}{m.links&&<div className="tile"><b>朋友们</b>{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="result" {...ext} href={b}>{a} ↗</a>:null})}</div>}{m.goal&&<p>{m.goal} <progress value={+m.percent} max="100"/></p>}
+ <div className="tile"><b>设备与相机</b><div className="camgrid">{[['a6000','Sony A6000','日常主力'],['zve10','Sony ZV-E10','拍视频'],['70d','Canon 70D','单反的仪式感'],['ricoh','理光双反','慢慢拍']].map(([id,name,note])=><figure key={id}><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><figcaption><strong>{name}</strong><small>{note}</small></figcaption></figure>)}</div><p>{m.about0}</p></div>
+ {['常用软件','成长时间轴','正在学习','成就','联系方式','书影音收藏','最近在做'].map((t,n)=>m['about'+(n+1)]&&<div className="tile" key={n}><b>{t}</b><p>{m['about'+(n+1)]}</p></div>)}{m.links&&<div className="tile"><b>朋友们</b>{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="result" {...ext} href={b}>{a} ↗</a>:null})}</div>}{m.goal&&<p>{m.goal} <progress value={+m.percent} max="100"/></p>}
  <button onClick={()=>{localStorage.removeItem('yy-theme');location.reload()}}>外观跟随系统</button></section>
 }
 
