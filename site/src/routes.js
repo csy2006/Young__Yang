@@ -5,12 +5,14 @@ export const extras=['music','photo','notes','places']
 export const interests=['life','photo','notes','places','lab']
 export const sections=[['动态','Feed'],['摄影','Photo'],['手记','Notes'],['足迹','Places'],['实验室','Lab']]
 export const stories=['pixelcraft','coffee-map','prismden','ashen-moon']
+export const cameras=['cam-a6000','cam-zve10','cam-70d','cam-ricoh']
 const offline=Boolean(window.embeddedArt)||location.protocol==='file:'
-export const pathFor=id=>id==='home'?'/':extras.includes(id)?'/life/'+id+'/':stories.includes(id)?'/work/'+id+'/':'/'+id+'/'
+export const pathFor=id=>id==='home'?'/':extras.includes(id)?'/life/'+id+'/':stories.includes(id)?'/work/'+id+'/':cameras.includes(id)?'/camera/'+id.slice(4)+'/':'/'+id+'/'
 export const linkFor=id=>(offline?'#':'')+pathFor(id)
 function locationID(){
  const segments=(offline?location.hash.slice(1):location.pathname).split('/').filter(Boolean)
  const last=segments.pop()
+ const seg=segments.join('/');if(seg.startsWith('camera/')){const id='cam-'+last;if(cameras.includes(id))return id}
  return ['gallery','lab',...pages,...stories,...extras].includes(last)?last:'home'
 }
 let current=locationID()
@@ -45,9 +47,9 @@ function swap(id){
  const from=document.querySelector('.screen.current')
  document.body.classList.remove('docked');const previous=current
  const root=document.documentElement
- const detail=stories.includes(id)||stories.includes(previous)
+ const detail=stories.includes(id)||stories.includes(previous)||cameras.includes(id)||cameras.includes(previous)
  const rank=p=>p==='gallery'?2.9:p==='lab'?2.8:p==='places'?2.6:p==='photo'?2.2:p==='notes'?2.4:pages.indexOf(p)
- const direction=stories.includes(id)?1:stories.includes(previous)?-1:Math.sign(rank(id)-rank(previous))
+ const direction=(stories.includes(id)||cameras.includes(id))?1:(stories.includes(previous)||cameras.includes(previous))?-1:Math.sign(rank(id)-rank(previous))
  function show(){
   flushSync(()=>{current=id;subscribers.forEach(fn=>fn())})
   const panel=document.querySelector('.screen.current')

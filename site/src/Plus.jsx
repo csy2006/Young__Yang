@@ -93,12 +93,16 @@ const CAMERAS=[
  ['70d','Canon 70D','单反的仪式感','APS-C · 2020 万像素','光学取景器里看出去的世界不一样。重一点，慢一点，但每一次快门都很有分量。'],
  ['ricoh','理光双反','慢慢拍','120 胶片 · 双镜头反光','腰平取景，左右是反的。一卷只有 12 张，所以每一张都先想好再按。']]
 export function Cameras({m}){
- const [open,set]=S(null),cam=CAMERAS.find(c=>c[0]===open)
- return <div className="tile"><b>相机</b><div className="camgrid">{CAMERAS.map(([id,name,note])=><button key={id} className="camcard" onClick={()=>set(open===id?null:id)} aria-expanded={open===id}><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><span><strong>{name}</strong><small>{note}</small></span></button>)}</div>
- {cam&&<div className="camdetail"><img src={'/cameras/'+cam[0]+'.webp'} alt={cam[1]}/><div><h4>{cam[1]}</h4><small>{cam[3]}</small><p>{cam[4]}</p></div></div>}
+ return <div className="tile"><b>相机</b><div className="camgrid">{CAMERAS.map(([id,name,note])=><button key={id} className="camcard" onClick={()=>openPage('cam-'+id)} ><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><span><strong>{name}</strong><small>{note}</small></span></button>)}</div>
  <p>{m.about0}</p></div>
 }
 
+export function CameraDetail({id}){
+ const cam=CAMERAS.find(c=>'cam-'+c[0]===id)||CAMERAS[0]
+ return <section className="wrap yy extra"><button className="chip" onClick={()=>history.state?.yyFrom?history.back():openPage('about')}>← 返回</button>
+ <div className="camhero"><img src={'/cameras/'+cam[0]+'.webp'} alt={cam[1]}/><div><small>{cam[2]}</small><h2>{cam[1]}</h2><p className="camspec">{cam[3]}</p><p>{cam[4]}</p>
+ <div className="line">{CAMERAS.filter(c=>c[0]!==cam[0]).map(c=><button key={c[0]} className="chip" onClick={()=>openPage('cam-'+c[0])}>{c[1]}</button>)}</div></div></div></section>
+}
 export function Stats(){
  const [pl,setPl]=S(null)
  E(()=>{fetch('/playlist.json').then(r=>r.json()).then(setPl).catch(()=>{})},[])
