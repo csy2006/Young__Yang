@@ -1,4 +1,5 @@
 import {repos} from './repos'
+import {FilmStrip} from './visual'
 import {push,pressProps} from './events'
 const lazyNamed=(loader,name)=>React.lazy(()=>loader().then(m=>({default:m[name]})))
 const Hub=lazyNamed(()=>import('./Plus'),'Hub')
@@ -157,7 +158,7 @@ function Pages(){
  const names=en?['Home','Work','Moments','Music','About']:['首页','作品','片段','音乐','关于我']
  useEffect(()=>{const title=id==='gallery'?'摄影专题':cameras.includes(id)?({ 'cam-a6000':'Sony A6000','cam-zve10':'Sony ZV-E10','cam-70d':'Canon 70D','cam-ricoh':'理光双反'}[id]):detail?works[stories.indexOf(id)].title[en]:interests.includes(id)?sections[interests.indexOf(id)][en]:names[pages.indexOf(id)];document.title='Young__Yang · '+title},[id,en])
  return <>
- <Screen active={id==='home'} label={names[0]}><Hero/><Dashboard/></Screen>
+ <Screen active={id==='home'} label={names[0]}><Hero/><FilmStrip/><Dashboard/></Screen>
  {id==='gallery'&&<Screen active label="摄影专题"><React.Suspense fallback={<PageFallback/>}><Gallery/></React.Suspense></Screen>}
  <Screen active={id==='work'} label={names[1]}><Projects/></Screen>
   {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}</Life></React.Suspense></Screen>)}

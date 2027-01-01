@@ -5,6 +5,7 @@ import {useLang,Segment,spring} from './ui'
 import {linkFor,openPage} from './routes'
 import {data} from './cms'
 import {frames,printURL,Thumbnail,name} from './frames'
+import {ColorWall} from './visual'
 export {frames,addPrints,printURL,Thumbnail,ExhibitLink} from './frames'
 export function Viewer({items,index,onIndex,onExit,stars=[],toggle}){
  const x=items[index],dlg=useRef(),start=useRef(),prev=useRef(0),strip=useRef(),reduced=useReducedMotion()
@@ -63,6 +64,7 @@ export default function Gallery(){
  <div className="exbar"><button onClick={()=>history.state?.yyFrom?history.back():openPage('life')}><ArrowLeft size={18}/> {en?'Back':'返回'}</button><small>YOUNG__YANG　 /　 PHOTO ARCHIVE</small></div>
  <div className="extitle"><div><h2>{en?'In passing':'光，经过这里'}</h2><p>{en?'Photographs':'摄影专题'}　{filtered.length} / {frames.length}</p></div>
  <Segment name="展示方式" cls="views3" items={[LayoutGrid,List,Film].map((Icon,n)=>({icon:<Icon size={18}/>,name:['网格','列表','胶片'][n]}))} value={mode} onChange={n=>{set(n);localStorage.yyGrid=n}}/></div>
+ <ColorWall onPick={x=>view(frames.indexOf(x),frames)}/>
  <div className="expills"><div>{groups.map(g=><button key={g} aria-pressed={g===category} onClick={()=>filter(g)}>{g==='收藏'&&<Heart size={14}/>}{g}</button>)}</div><button aria-label="反转顺序" onClick={()=>sort(!reverse)} aria-pressed={reverse}><ArrowUpDown size={16}/></button></div>
  {!frames.length?(data?<p>暂无公开照片。</p>:<button className="btn secondary" onClick={()=>location.reload()}>照片加载失败，点此重试</button>):!filtered.length&&<p>打开照片后轻触爱心，就能在这台设备上收藏。</p>}
  <motion.div key={mode+category+reverse} className={'prints v'+mode+(dense?' dense':'')} initial={{opacity:.3,y:10}} animate={{opacity:1,y:0}} transition={spring}
