@@ -12,6 +12,7 @@ export function Viewer({items,index,onIndex,onExit,stars=[],toggle}){
  const next=delta=>{zoom([1,0,0]);say('');onIndex((index+items.length+delta)%items.length)}
  const flip=()=>zoom(factor===1?[2.2,0,0]:[1,0,0])
  E(()=>{let el=dlg.current,prev=document.activeElement;el.showModal();return()=>{el.close();prev?.focus({preventScroll:true})}},[])
+ E(()=>{[1,-1,2,-2].forEach(d=>{const v=items[(index+d+items.length)%items.length];if(v){const im=new Image();im.src=printURL(v,true)}})},[index,items])
  E(()=>{let el=strip.current?.children[index];if(el)strip.current.scrollTo({left:el.offsetLeft-strip.current.clientWidth/2+el.offsetWidth/2,behavior:reduced?'instant':'smooth'})},[index])
  E(()=>{function key(e){if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1)}document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key)})
  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)
