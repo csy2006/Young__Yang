@@ -84,3 +84,7 @@ dialog.loupe{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-he
  #root nav .nav .lens{outline:1px solid #7c92a936}
  #root nav .nav[data-held] .lens{background-color:var(--sheen)}
 }
+.qqart{position:relative;background:linear-gradient(148deg,#668580,#1c2d3d);color:#fff9;display:grid;place-items:center;overflow:hidden;aspect-ratio:1}
+.qqart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.widgets,.widget{min-width:0}
+html,body{overflow-x:hidden}
