@@ -117,7 +117,7 @@ export function Weibo(){
  E(()=>{fetch('/weibo.json').then(r=>r.json()).then(set).catch(()=>set({posts:[]}))},[])
  return <div className="tile weibopage">
   <div className="wbhead">{d?.user?.avatar&&<img src={d.user.avatar} alt=""/>}<div><b>白敬亭</b><small>{d?.user?d.user.desc||'':'微博主页同步中…'}</small>
-  {d?.user&&<small>粉丝 {Number(d.user.followers).toLocaleString()}</small>}</div>
+  {d?.user&&<small>粉丝 {d.user.followers}</small>}</div>
   <a href="https://weibo.com/u/2112496475" target="_blank" rel="noreferrer">去微博看</a></div>
   {!d&&<p>加载中…</p>}
   {d&&d.posts.length===0&&<p>暂时拉不到微博动态，点右上角去微博看。</p>}
