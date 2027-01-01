@@ -206,3 +206,11 @@ body::before,body::after{opacity:.24}
 .hero .mascot img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain!important}
 .hero .mascot img{object-fit:none!important;width:100%!important;height:100%!important}
 .hero .outfit{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-size:34px;z-index:4;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.hero .mascot img{object-fit:cover!important}
+.hero .actions button,.hero .actions a{animation:yyBtn 2.6s ease-in-out infinite}
+.hero .actions>*:nth-child(2){animation-delay:-1.3s}
+@keyframes yyBtn{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-.6deg)}}
+.hero .actions svg{animation:yyBtnIcon 1.8s ease-in-out infinite}
+@keyframes yyBtnIcon{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
+.hero .actions button:active,.hero .actions a:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.hero .actions button,.hero .actions a,.hero .actions svg{animation:none!important}}
