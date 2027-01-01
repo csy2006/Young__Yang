@@ -187,3 +187,9 @@ body::before,body::after{opacity:.24}
 .schlist li{display:flex;gap:10px;align-items:baseline}
 .schlist time{color:var(--blue);white-space:nowrap;font-weight:700}
 .schlist small{color:var(--muted);margin-left:auto;white-space:nowrap}
+.yy-keys{display:none!important}
+.yy-paw{position:absolute;bottom:14%;width:15%;height:13%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fdf6ec 0 55%,#e8d9c4 78%,transparent 80%);z-index:3;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(60,40,20,.25))}
+.yy-paw.left{left:31%;animation:yyPaw .36s ease-in-out infinite}
+.yy-paw.right{right:31%;animation:yyPaw .36s ease-in-out -.18s infinite}
+@keyframes yyPaw{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(7px) scale(.94)}}
+@media(prefers-reduced-motion:reduce){.yy-paw{animation:none!important}}
