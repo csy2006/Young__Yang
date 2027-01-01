@@ -80,7 +80,7 @@ function Hero(){
  return <section className="hero wrap" id="home">
  <div className="intro"><div className="hello"><Hello/><svg viewBox="0 0 50 42" aria-hidden="true"><path d="m7 22 5-16m4 22 16-16m-7 24 19-3"/></svg></div>
  <h1 className="wordmark" aria-label="Young__Yang"><span aria-hidden="true">{[...'Young__Yang'].map((c,i)=><motion.span key={i} initial={reduced?false:{opacity:0,y:23,filter:'blur(6px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} transition={{duration:.48,ease,delay:.027*i}}>{c}</motion.span>)}</span><i/></h1>
- <p>{en?'Data science student at GPNU. I code in C and React, listen to Khalil Fong and take my camera for coffee.':'广师大 · 数据科学与大数据技术。写代码，听方大同，用相机记下日常。'}</p>
+ <p>{en?'Data science student at GPNU. I code in C and React, listen to Khalil Fong and take my camera for coffee.':<><span style={{display:'block'}}>广师大 · 数据科学与大数据技术</span>写代码，听方大同，用相机记下日常。</>}</p>
  <div className="actions"><button className="btn primary" onClick={()=>go(1)}><LayoutGrid size={18}/>{en?'My work':'我的作品'}</button><button className="btn secondary" onClick={()=>openPage("gallery")}><Camera size={18}/>{en?'Photography':'摄影专题'}</button></div>
  </div><Mascot/></section>
 }
