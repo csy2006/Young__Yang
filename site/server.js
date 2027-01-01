@@ -50,6 +50,14 @@ export default {async fetch(req,env){
   await storePut(env,'weibo-bai',JSON.stringify(data))
   return json({ok:true,count:data.posts.length})
  }
+ if(p==='/wbimg'&&req.method==='GET'){
+  const u=url.searchParams.get('u')||''
+  let host='';try{host=new URL(u).hostname}catch{}
+  if(!/(^|\.)sinaimg\.cn$/.test(host))return reply('Bad',400)
+  const r=await fetch(u,{headers:{'Referer':'https://weibo.com/','User-Agent':'Mozilla/5.0'}})
+  if(!r.ok)return reply('Missing',404)
+  return new Response(r.body,{headers:{'Content-Type':r.headers.get('Content-Type')||'image/jpeg','Cache-Control':'public, max-age=86400'}})
+ }
  if(p==='/owner')return json(auth)
  if(p==='/community'&&req.method==='POST'&&req.headers.get('Origin')===url.origin&&req.headers.get('X-YY')==='visit')return community(req,env)
  if(p==='/activity'){

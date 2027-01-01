@@ -116,13 +116,13 @@ export function Weibo(){
  const [d,set]=S(null)
  E(()=>{fetch('/weibo.json').then(r=>r.json()).then(set).catch(()=>set({posts:[]}))},[])
  return <div className="tile weibopage">
-  <div className="wbhead">{d?.user?.avatar&&<img src={d.user.avatar} alt="" referrerPolicy="no-referrer"/>}<div><b>白敬亭</b><small>{d?.user?d.user.desc||'':'微博主页同步中…'}</small>
+  <div className="wbhead">{d?.user?.avatar&&<img src={'/wbimg?u='+encodeURIComponent(d.user.avatar)} alt="" referrerPolicy="no-referrer"/>}<div><b>白敬亭</b><small>{d?.user?d.user.desc||'':'微博主页同步中…'}</small>
   {d?.user&&<small>粉丝 {d.user.followers}</small>}</div>
   <a href="https://weibo.com/u/2112496475" target="_blank" rel="noreferrer">去微博看</a></div>
   {!d&&<p>加载中…</p>}
   {d&&d.posts.length===0&&<p>暂时拉不到微博动态，点右上角去微博看。</p>}
   {(d?.posts||[]).map(p=><article key={p.id} className="wbpost"><time>{p.time}</time><p>{p.text}</p>
-   {p.img&&<img src={p.img} alt="" loading="lazy" referrerPolicy="no-referrer"/>}
+   {p.img&&<img src={'/wbimg?u='+encodeURIComponent(p.img)} alt="" loading="lazy" referrerPolicy="no-referrer"/>}
    <small>转发 {p.reposts} · 评论 {p.comments} · 点赞 {p.likes}</small></article>)}
  </div>
 }
