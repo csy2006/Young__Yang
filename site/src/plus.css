@@ -147,3 +147,4 @@ body::before,body::after{opacity:.24}
 .filmtrack{display:flex!important;gap:10px;width:max-content;animation:filmroll 46s linear infinite;padding:8px 5px}
 .filmtrack img{height:118px!important;width:158px!important;object-fit:cover;border-radius:6px;display:block}
 @media(max-width:640px){.filmtrack img{height:92px!important;width:124px!important}}
+.hero .wordmark>span>span{animation:yyWave 2.2s ease-in-out infinite!important}
