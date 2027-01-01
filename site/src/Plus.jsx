@@ -67,7 +67,7 @@ export function Like({id}){
 export function Social(){
  const [list,set]=S([]),[privateMail,mail]=S(false),[text,type]=S(''),[msg,status]=S('')
  E(()=>{api('wall').then(x=>set(x.wall)).catch(()=>status('留言暂时不可用'))},[])
- return <section className="yy wrap extra"><h3>访客留言</h3><div className="line"><button aria-pressed={!privateMail} onClick={()=>mail(false)}>公开留言</button><button aria-pressed={privateMail} onClick={()=>mail(true)}>私信站主</button></div><textarea maxLength={500} placeholder={privateMail?'仅站主可见':'审核通过后公开'} value={text} onChange={e=>type(e.target.value)}/><button disabled={!text.trim()} onClick={async()=>{try{await api('send',{text,privateMail});type('');status(privateMail?'已送达':'已送审')}catch{status('暂时没能发送，请稍后再试')}}}><Send size={14}/>发送</button> {msg}
+ return <section className="yy wrap extra"><h3>访客留言</h3><div className="line"><button aria-pressed={!privateMail} onClick={()=>mail(false)}>公开留言</button><button aria-pressed={privateMail} onClick={()=>mail(true)}>私信站主</button></div><textarea maxLength={500} placeholder={privateMail?'仅站主可见':'推荐一首你最近循环的歌，或留一句话（审核通过后公开）'} value={text} onChange={e=>type(e.target.value)}/><button disabled={!text.trim()} onClick={async()=>{try{await api('send',{text,privateMail});type('');status(privateMail?'已送达':'已送审')}catch{status('暂时没能发送，请稍后再试')}}}><Send size={14}/>发送</button> {msg}
  {list.map(x=><article className="tile" key={x.id}><small>{x.date} · 匿名</small><p>{x.text}</p>{x.reply&&<b>Young__Yang · {x.reply}</b>}<button onClick={()=>api('report',{id:x.id}).then(()=>status('已举报')).catch(()=>status('稍后重试'))}>举报</button></article>)}</section>
 }
 export function ProjectExtra({w}){

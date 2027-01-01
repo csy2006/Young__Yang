@@ -80,7 +80,7 @@ function Hero(){
  return <section className="hero wrap" id="home">
  <div className="intro"><div className="hello"><Hello/><svg viewBox="0 0 50 42" aria-hidden="true"><path d="m7 22 5-16m4 22 16-16m-7 24 19-3"/></svg></div>
  <h1 className="wordmark" aria-label="Young__Yang"><span aria-hidden="true">{[...'Young__Yang'].map((c,i)=><motion.span key={i} initial={reduced?false:{opacity:0,y:23,filter:'blur(6px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} transition={{duration:.48,ease,delay:.027*i}}>{c}</motion.span>)}</span><i/></h1>
- <p>{en?'I code in C and React, listen to Khalil Fong and take my camera for coffee.':'写代码，听方大同，用相机记下日常。'}</p>
+ <p>{en?'Data science student at GPNU. I code in C and React, listen to Khalil Fong and take my camera for coffee.':'广东技术师范大学 · 数据科学与大数据技术。写代码，听方大同，用相机记下日常。'}</p>
  <div className="actions"><button className="btn primary" onClick={()=>go(1)}><LayoutGrid size={18}/>{en?'My work':'我的作品'}</button><button className="btn secondary" onClick={()=>openPage("gallery")}><Camera size={18}/>{en?'Photography':'摄影专题'}</button></div>
  </div><Mascot/></section>
 }
@@ -88,7 +88,7 @@ function Cover({w,detail=false}){
  const cover=data?.find(x=>x.id===w.art)?.image||assets[w.art]||(repos.some(x=>x.id===w.art)?"/covers/"+w.art+".webp":null)
  const logo={coffee2:<>Shantou<br/>Coffee<br/>Map</>,pixel:<>Pixel<br/>Craft</>,moon:<>烬月</>,prism:<>PrismDen</>}
  return <motion.div className={'cover '+(w.custom?'designed':w.art)} layout transition={{type:'spring',stiffness:345,damping:34}} style={{viewTransitionName:w.custom?stories[works.indexOf(w)]:undefined,borderRadius:detail?22:20}}>
- {w.custom&&!cover?<Print w={w}/>:<img src={cover} draggable="false" loading={w.source&&!detail?'lazy':'eager'} alt=""/>}<div aria-hidden="true" className="poster">{!data?.find(x=>x.id===w.art)?.image&&logo[w.art]}</div>
+ {w.custom&&!cover?<Print w={w}/>:<img src={cover} draggable="false" loading={w.source&&!detail?'lazy':'eager'} alt={w.title[0]}/>}<div aria-hidden="true" className="poster">{!data?.find(x=>x.id===w.art)?.image&&logo[w.art]}</div>
  </motion.div>
 }
 function Projects(){
@@ -142,7 +142,7 @@ function About(){
  return <Overview about clock={<Clock/>}><div className="about-body"><div><h3>{i?'A little about Young__Yang.':'前端、摄影与咖啡'}</h3>
  <p>{i?'I work with React and C. In an interface I care about how quickly a button springs back after a tap. In a photograph I wonder how much of an edge can survive a trip through a grid of beads.':'我写前端，也写 C。用 React 做界面时，我喜欢琢磨手指松开以后，按钮该用多快的速度弹回来。研究图像时，我又会盯着照片里的一条边，想知道它变成拼豆以后，还能留下多少细节。'}</p>
  <p>{i?'I’m a Khalil Fong fan and made a tribute to his music. I also like photography and pour-over coffee. If you know a café to add to my Shantou map, tell me its name and your usual order.':'我喜欢方大同，给他做过一个纪念网站。也喜欢摄影和手冲咖啡，在地图上收集了一些汕头的小店。如果你也有私藏，欢迎告诉我店名和你常点的那一杯。'}</p>
- <div className="actions"><a className="btn primary" href={profile+'/Coffee-Map-of-YoungYang/issues'} {...ext}><Coffee size={19}/>{i?'Suggest a café':'推荐咖啡馆'}</a><a className="btn secondary" href={profile} {...ext}><Github/>GitHub</a></div></div>
+ <p>{i?'Now: sophomore year, finals season. I am in the AIoT lab working on computer vision and edge devices, and building this site as I go.':'现在：大二上，期末季。在智联 AIoT 实验室做计算机视觉和边缘设备，边学边把这个站做下去。'}</p><p>{i?'Now: sophomore year, finals season. I am in the AIoT lab working on computer vision and edge devices, and building this site as I go.':'现在：大二上，期末季。在智联 AIoT 实验室做计算机视觉和边缘设备，边学边把这个站做下去。'}</p><div className="actions"><a className="btn primary" href={profile+'/Coffee-Map-of-YoungYang/issues'} {...ext}><Coffee size={19}/>{i?'Suggest a café':'推荐咖啡馆'}</a><a className="btn secondary" href={profile} {...ext}><Github/>GitHub</a></div></div>
  <div className="print" aria-hidden="true"><div><img src={assets.coffee2} alt=""/></div><em>Shantou, one cup at a time.</em></div></div></Overview>
 }
 function Panel({active,children,label}){

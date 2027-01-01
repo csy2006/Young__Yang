@@ -16,7 +16,7 @@ export function setup(){
  const kind=[groups[group],english[group]]
  const slug='p-'+x.id.toLowerCase().replace(/[^a-z0-9-]/g,'-')
  stories.push(slug)
- works.push({art:x.id,group,title,kind,repo:x.id,tags:[kind[0],...(j>=0?[x.id]:[])],blurb:[body,body],custom:true,source:!live,paint:{label,dark,light,icon},url:x.url})
+ works.push({art:x.id,group,title,kind,repo:x.id,tags:[kind[0],...({'-Nakamori-Akina':['React','Music'],'Calculator1.0':['C','Stack'],'Calculator2.0':['C','Parser'],ewokos:['Kernel','Edge AI'],'Image-denise':['Denoise','Lab'],'In-Memory-of-Khalil-Fong':['React','Music'],'In-Memory-of-Khalil-Fong-Responsive-Optimization':['Responsive'],lightcraft:['Rust','Photo'],'Student-Score-Controll-System':['C','JSON'],test:['Bilateral Filter'],'Time--Letter--YXL':['Web'],'youngyang-lab':['Lab'],YXL:['Photo','Batch']}[x.id]||[])],blurb:[body,body],custom:true,source:!live,paint:{label,dark,light,icon},url:x.url})
  }
  refresh()
 }
