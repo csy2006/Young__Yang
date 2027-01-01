@@ -102,3 +102,22 @@ h1.wordmark{font-family:Caveat,cursive;font-weight:700;letter-spacing:.01em;tran
 @media(max-width:700px){h1.wordmark{font-size:min(17vw,96px)}}
 body,button,input,select,textarea{font-family:Caveat,"Ma Shan Zheng","PingFang SC","Microsoft YaHei",cursive!important}
 body{font-size:19px}
+/* 灵动层：自己会动 */
+@keyframes yyFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+@keyframes yyBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes yySway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+@keyframes yyHue{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(14deg)}100%{filter:hue-rotate(0)}}
+@keyframes yyDrift{0%{transform:translate(0,0)}33%{transform:translate(26px,-18px)}66%{transform:translate(-18px,12px)}100%{transform:translate(0,0)}}
+@keyframes yyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero .mascot,.mascotwrap img{animation:yyFloat 5.5s ease-in-out infinite}
+.hello{display:inline-block;animation:yySway 6s ease-in-out infinite;transform-origin:20% 90%}
+.card,.workcard,.camcard{animation:yyBob 7s ease-in-out infinite}
+.card:nth-child(2n),.workcard:nth-child(2n){animation-delay:-2.3s}
+.card:nth-child(3n),.workcard:nth-child(3n){animation-delay:-4.1s}
+.filmstrip img{animation:yyHue 14s ease-in-out infinite}
+.ahgrid span,.cwgrid button{transition:transform .35s var(--spring)}
+.ahgrid span:hover,.cwgrid button:hover{transform:scale(1.06) rotate(-1deg)}
+body::before,body::after{content:"";position:fixed;width:46vmax;height:46vmax;border-radius:50%;pointer-events:none;z-index:0;filter:blur(70px);opacity:.16}
+body::before{background:#7aa7ff;top:-18vmax;left:-14vmax;animation:yyDrift 26s ease-in-out infinite}
+body::after{background:#ffb37a;bottom:-20vmax;right:-14vmax;animation:yyDrift 32s ease-in-out infinite reverse}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
