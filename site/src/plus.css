@@ -200,3 +200,4 @@ body::before,body::after{opacity:.24}
 .wxchips i{font-style:normal;background:var(--surface,#f4f1ea);border:1px solid var(--border,#e5dfd2);border-radius:999px;padding:3px 12px;font-size:.85em;color:var(--muted)}
 .wxchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .wxchips i{text-align:center}
+.hero .mascot img{width:100%!important;height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
