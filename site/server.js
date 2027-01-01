@@ -33,7 +33,7 @@ export default {async fetch(req,env){
    for(const block of txt.split('BEGIN:VEVENT').slice(1)){
     const get=k=>(block.match(new RegExp(k+'[^:\\r\\n]*:([^\\r\\n]+)'))||[])[1]?.trim()
     const start=parseD(get('DTSTART')||''),title=get('SUMMARY')
-    if(start&&title&&start>=now-864e5&&start<=until)events.push({title,start,cal,allDay:!/T\d/.test(get('DTSTART')||'')})
+    if(start&&title&&start>=now&&start<=until)events.push({title,start,cal,allDay:!/T\d/.test(get('DTSTART')||'')})
    }}catch{}}))
   events.sort((a,b)=>a.start-b.start)
   return new Response(JSON.stringify({events:events.slice(0,30)}),{headers:{'Content-Type':'application/json','Cache-Control':'public,max-age=900'}})

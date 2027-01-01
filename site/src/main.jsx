@@ -9,6 +9,7 @@ const ProjectExtra=lazyNamed(()=>import('./Plus'),'ProjectExtra')
 const Tools=lazyNamed(()=>import('./Studio'),'Tools')
 const Info=lazyNamed(()=>import('./Plus'),'Info'),Stats=lazyNamed(()=>import('./Plus'),'Stats'),CameraDetail=lazyNamed(()=>import('./Plus'),'CameraDetail')
 const Social=lazyNamed(()=>import('./Plus'),'Social')
+const WeatherCal=lazyNamed(()=>import('./Plus'),'WeatherCal'),Cameras=lazyNamed(()=>import('./Plus'),'Cameras')
 const MusicPlayer=lazyNamed(()=>import('./Plus'),'MusicPlayer')
 const Hello=()=>{let h=new Date().getHours();return rows('个人资料')[0]?.hello||((h<6?'Still up?':h<12?'Morning,':h<18?'Hey,':'Evening,')+' I’m')}
 const PageFallback=()=><div className="page-loading" aria-busy="true"/>
@@ -163,7 +164,7 @@ function Pages(){
  <Screen active={id==='home'} label={names[0]}><Hero/><FilmStrip/><Dashboard/></Screen>
  {id==='gallery'&&<Screen active label="摄影专题"><React.Suspense fallback={<PageFallback/>}><Gallery/></React.Suspense></Screen>}
  <Screen active={id==='work'} label={names[1]}><Projects/></Screen>
-  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}</Life></React.Suspense></Screen>)}
+  {interests.map((v,n)=><Screen key={v} active={id===v} label={sections[n][en]}><React.Suspense fallback={<PageFallback/>}><Life index={n}>{v==="lab"&&<><Lab/><Tools/></>}{v==="life"&&<><WeatherCal/><Cameras m={{}}/></>}</Life></React.Suspense></Screen>)}
  <Screen active={id==='music'} label={names[3]}><section className="wrap life"><React.Suspense fallback={<PageFallback/>}><Music/></React.Suspense></section></Screen>
  <Screen active={id==='about'} label={names[4]}><About/><Preferences/><React.Suspense fallback={null}><Info/></React.Suspense><React.Suspense fallback={null}><Stats/></React.Suspense><React.Suspense fallback={null}><Social/></React.Suspense><footer className="wrap"><Mark/><span>© {new Date().getFullYear()} Young__Yang</span><button onClick={()=>go(0)}>{en?'Home':'回首页'}</button></footer></Screen>
  {cameras.includes(id)&&<Screen active key={id} label={id}><React.Suspense fallback={<PageFallback/>}><CameraDetail id={id}/></React.Suspense></Screen>}

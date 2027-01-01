@@ -114,7 +114,7 @@ export function WeatherCal(){
 export function Info(){
  const m=me()
  return <section className="wrap yy extra">
- <Cameras m={m}/><GithubFeed/><WeatherCal/>
+ <GithubFeed/>
  <div className="tile"><b>关于我</b><p>{m.about2}</p><p>{m.about3}</p><p>{m.about7}</p><p>{m.about1}</p>{m.links&&<div className="line">{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="chip" {...ext} href={b}>{a} ↗</a>:null})}</div>}</div>
  </section>
 }
@@ -126,7 +126,7 @@ const CAMERAS=[
  ['ricoh','理光双反','慢慢拍','120 胶片 · 双镜头反光','腰平取景，左右是反的。一卷只有 12 张，所以每一张都先想好再按。']]
 export function Cameras({m}){
  return <div className="tile"><b>相机</b><div className="camgrid">{CAMERAS.map(([id,name,note])=><button key={id} className="camcard" onClick={()=>openPage('cam-'+id)} ><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><span><strong>{name}</strong><small>{note}</small></span></button>)}</div>
- <p>{m.about0}</p></div>
+ {m.about0&&<p>{m.about0}</p>}</div>
 }
 
 export function CameraDetail({id}){
