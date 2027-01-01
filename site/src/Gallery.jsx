@@ -46,9 +46,10 @@ export function Viewer({items,index,onIndex,onExit,stars=[],toggle}){
  <div className="strip" ref={strip}>{items.map((v,i)=><button key={v.id} aria-pressed={index===i} onClick={()=>next(i-index)}><Thumbnail x={v}/></button>)}</div></motion.div></dialog>
 }
 export default function Gallery(){
- const en=useLang(),[mode,set]=S(Number(localStorage.yyGrid)||0),[category,filter]=S('全部'),[reverse,sort]=S(false),[stars,save]=S(JSON.parse(localStorage.yyStars||'[]')),[idx,open]=S(null),[dense,pack]=S(false),pinch=useRef()
- const groups=['全部',...new Set(frames.map(x=>x.group)),'收藏']
- const filtered=frames.filter(x=>category==='全部'||x.group===category||category==='收藏'&&stars.includes(x.id))
+ const en=useLang(),[mode,set]=S(Number(localStorage.yyGrid)||0),[category,filter]=S('精选'),[reverse,sort]=S(false),[stars,save]=S(JSON.parse(localStorage.yyStars||'[]')),[idx,open]=S(null),[dense,pack]=S(false),pinch=useRef()
+ const featured=['054','061','062','064','065','072','073','075','076','077','078','080']
+ const groups=['精选','全部',...new Set(frames.map(x=>x.group)),'收藏']
+ const filtered=category==='精选'?featured.map(id=>frames.find(x=>x.id===id)).filter(Boolean):frames.filter(x=>category==='全部'||x.group===category||category==='收藏'&&stars.includes(x.id))
  if(reverse)filtered.reverse()
  const [snapshot,snap]=S([])
  function view(i,list=filtered){snap(list);open(i)}
