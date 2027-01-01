@@ -1,0 +1,172 @@
+<style>
+#curate{width:100%;margin:0 0 14px;display:flex;gap:14px;align-items:center;text-align:left;background:#f1f5fe;border:0;border-radius:18px;color:#151a29;padding:12px;font-weight:650}
+#curate small,#collection small{display:block;font-weight:450;color:#646c80}
+#curate img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+#curate span:last-child{margin-left:auto;font-size:24px;color:#245bdf}
+#collection{padding:0 0 18px;background:none}
+#collection h2{font-size:23px;letter-spacing:-.04em;margin:0}
+#collection button,#photoEdit button{margin:0;min-height:44px;touch-action:manipulation;font-size:15px;font-weight:550}
+.c-head,.c-tools,.c-line,.c-steps{display:flex;align-items:center;gap:8px}
+.c-head,.c-line{justify-content:space-between}
+.c-head button{color:#245bdf;border:0;background:none;padding:8px}
+.c-tools{position:sticky;top:0;background:#f3f5f9ee;backdrop-filter:blur(15px);padding:10px 0;z-index:2}
+.c-tools input,.c-tools select{min-width:0;margin:0;height:44px;padding:8px 10px}
+.c-tools select{width:27%}
+.c-tools input{flex:1}
+.c-tools button{flex:none;padding:7px 10px}
+#collection button[aria-pressed=true]{color:white;background:#252b39}
+#cGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+#cGrid button{position:relative;overflow:hidden;padding:0;border:0;text-align:left;box-shadow:0 2px 9px #1a305009;border-radius:15px;min-width:0}
+#cGrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#e0e5ef}
+#cGrid b,#cGrid small{display:block;padding:0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cGrid b{margin-top:6px;font-size:14px}
+#cGrid small{padding-bottom:8px;font-size:12px}
+#cGrid em{position:absolute;left:6px;top:6px;color:white;font:600 11px/1.8 system-ui;background:#202532bd;padding:1px 8px;border-radius:20px}
+#cCount{margin:0 0 10px;font-size:13px;color:#646c80}
+#cNotice{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;background:#151820ed;border-radius:24px;padding:9px 18px;color:white;font-size:14px;z-index:3;max-width:90vw;width:max-content}
+#cNotice:empty,#cGrid:empty{display:none}
+#photoEdit{width:min(94%,440px);border:0;border-radius:26px;max-height:92dvh;overscroll-behavior:contain;padding:0;color:#181c29;box-shadow:0 20px 75px #0b193735}
+#photoEdit::backdrop{background:#0a101b66;backdrop-filter:blur(5px)}
+#pForm{padding:0 20px 16px}
+#pForm .c-line{padding:8px 0}
+#pForm .c-line:first-child{position:sticky;top:0;z-index:1;background:white}
+#pForm .c-line:first-child button{color:#245bdf;padding:8px;background:none;border:0}
+#pForm label{font-size:14px;font-weight:550}
+#pForm input,#pForm select{margin:3px 0 11px;height:46px}
+#pForm input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#245bdf}
+#pPreview{display:block;margin:0 auto 12px;width:100%;height:clamp(95px,20dvh,180px);object-fit:contain;background:#f3f5f9;border-radius:14px}
+.c-steps{margin:4px 0 12px}
+.c-steps button{flex:1;min-width:0;padding:6px}
+#pForm #pPosition{width:24%;text-align:center;margin:0;padding:4px}
+#pForm .coverCheck{display:flex;min-height:44px;gap:8px;align-items:center}
+#pError{color:#bc2535;font-size:14px;overflow-wrap:anywhere}
+#pActions{position:sticky;bottom:-1px;background:white;border-top:1px solid #eceefa;margin-top:8px;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+#pActions button{flex:1}
+#pDelete{color:#c52632;border:none;background:#fff1f2}
+#pForm button:disabled{opacity:.5}
+@media(max-width:520px){
+ #cGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #cGrid b{font-size:13px}
+ #photoEdit{width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:94dvh}
+ #pForm{padding:0 16px}
+ .c-tools{gap:5px}
+ #collection .c-tools button{font-size:14px}
+ .c-steps{gap:5px}
+}
+@media(prefers-reduced-motion:no-preference){#photoEdit[open]{animation:sheetIn .28s cubic-bezier(.18,.85,.22,1)}@keyframes sheetIn{from{opacity:.5;transform:translateY(45px)}}}
+</style>
+<section id="collection" hidden>
+<div class="c-head"><button id="cBack">‹ 后台</button><h2>摄影专题</h2><a href="/gallery/" target="_blank" rel="noopener">预览 ↗</a></div>
+<div class="c-tools"><input type="search" id="cFind" placeholder="名称 / 编号" aria-label="搜索照片"><select id="cGroup" aria-label="筛选分类"><option value="">全部</option></select><button id="cBin" aria-pressed="false">回收站</button></div>
+<p id="cCount"></p><div id="cGrid"></div><div id="cNotice" role="status"></div>
+</section>
+<dialog id="photoEdit" aria-label="编辑专题照片">
+<form id="pForm">
+<div class="c-line"><b id="pLabel">编辑照片</b><button type="button" id="pCancel">取消</button></div>
+<img id="pPreview" alt="">
+<div id="pFields">
+<label>照片名称<input required maxlength="100" id="pTitle" autocomplete="off"></label>
+<label>分类<select id="pGroup"></select></label>
+<label for="pPosition">专题位置</label>
+<div class="c-steps"><button type="button" data-move="start">首位</button><button type="button" data-move="-1">前移</button><input aria-label="位置" id="pPosition" inputmode="numeric" type="number" min="1" required><button type="button" data-move="1">后移</button><button type="button" data-move="end">末位</button></div>
+<label class="coverCheck"><input id="pCover" type="checkbox">设为首页和生活页的专题封面</label>
+</div>
+<div id="pError" role="alert"></div>
+<div id="pActions" class="c-line"><button type="button" id="pDelete">删除</button><button type="submit" id="pSave">保存修改</button></div>
+</form></dialog>
+<script>
+const groups=['城市','人物','细节','自然','建筑']
+const printable=x=>x.type==='专题'||(x.type==='照片'&&x.image&&x.thumb&&groups.includes(x.exhibit))
+const activePrint=x=>printable(x)&&x.hidden!=='1'&&(!x.access||x.access==='公开')&&(!x.publishAt||Date.parse(x.publishAt)<=Date.now())
+const printThumb=x=>x.type==='专题'?'/prints/v3/'+x.id+'-t.webp':x.thumb
+const coverOf=list=>list.find(x=>x.cover==='1')||list[0]
+function galleryButton(){
+ const all=items.filter(activePrint),cover=coverOf(all)
+ $('cBadge').textContent=all.length+' 幅 · 管理照片与封面'
+ $('cArt').hidden=!cover
+ if(cover)$('cArt').src=printThumb(cover)
+}
+let bin=false,focusPrint,busy=false,noticeTimer
+for(const group of groups)for(const k of ['cGroup','pGroup'])$(k).add(new Option(group,group))
+function collection(reset=true){
+ $('panel').hidden=true;$('edit').hidden=true;$('collection').hidden=false
+ $('status').textContent='光，经过这里'
+ if(reset){scrollTo(0,0);bin=false;$('cFind').value='';$('cGroup').value=''}
+ renderPrints()
+}
+function renderPrints(){
+ const all=items.filter(bin?x=>printable(x)&&x.hidden==='1':activePrint)
+ const cover=bin?null:coverOf(all)
+ const q=$('cFind').value.trim().toLowerCase(),filter=$('cGroup').value
+ $('cBin').setAttribute('aria-pressed',String(bin))
+ const grid=$('cGrid'),frag=document.createDocumentFragment()
+ all.forEach((x,i)=>{
+ if(filter&&filter!==x.exhibit||q&&!(x.title+' '+x.id).toLowerCase().includes(q))return
+ const b=document.createElement('button'),img=new Image(),t=document.createElement('b'),s=document.createElement('small')
+ b.dataset.id=x.id;img.alt='';img.loading='lazy';img.src=printThumb(x);t.textContent=x.title
+ s.textContent=(bin?'已删除':String(i+1).padStart(2,'0'))+' · '+x.exhibit
+ b.append(img,t,s)
+ if(cover===x){const badge=document.createElement('em');badge.textContent='封面';b.append(badge)}
+ b.onclick=()=>editPrint(x,i,all,cover)
+ frag.append(b)
+ })
+ $('cCount').textContent=(bin?'回收站':'已公开')+' · '+frag.childElementCount+' / '+all.length+' 幅'+(bin?'　点击照片恢复':'　点击照片编辑')
+ grid.replaceChildren(frag)
+}
+function editPrint(x,i,all,cover){
+ focusPrint=x
+ $('pLabel').textContent=bin?x.title:'编辑照片　'+(i+1)+' / '+all.length
+ $('pPreview').src=printThumb(x);$('pPreview').alt=x.title
+ $('pTitle').value=x.title;$('pGroup').value=x.exhibit
+ $('pCover').checked=cover===x
+ $('pPosition').max=all.length;$('pPosition').value=i+1
+ $('pError').textContent='';$('pSave').textContent=bin?'恢复照片':'保存修改'
+ $('pFields').hidden=bin;$('pDelete').hidden=bin;$('pForm').noValidate=bin
+ $('photoEdit').showModal();$('photoEdit').scrollTop=0
+}
+for(const button of document.querySelectorAll('[data-move]'))button.onclick=()=>{
+ const field=$('pPosition'),delta=button.dataset.move
+ field.value=delta==='start'?1:delta==='end'?field.max:Math.min(+field.max,Math.max(1,+field.value+Number(delta)))
+}
+async function writePrint(remove=false){
+ if(busy)return
+ const x=focusPrint,all=items.filter(activePrint)
+ if(remove&&!confirm('将「'+x.title+'」移入回收站？公开页面会移除这张照片，可以恢复。'))return
+ if(!remove&&!bin&&!$('pTitle').value.trim()){$('pError').textContent='请填写名称';return}
+ let result
+ if(remove||bin){
+ result=items.map(v=>v===x?{...v,hidden:remove?'1':'0',cover:'0'}:v)
+ }else{
+ const cover=$('pCover').checked
+ const edit={...x,title:$('pTitle').value.trim(),exhibit:$('pGroup').value,cover:cover?'1':'0'}
+ all.splice(all.indexOf(x),1)
+ all.splice(Number($('pPosition').value)-1,0,edit)
+ let idx=0
+ result=items.map(v=>{
+ const updated=activePrint(v)?all[idx++]:v
+ return cover&&printable(updated)&&updated!==edit&&updated.cover==='1'?{...updated,cover:'0'}:updated
+ })
+ }
+ busy=true
+ const dialog=$('photoEdit'),buttons=[...dialog.querySelectorAll('button,input,select')]
+ buttons.forEach(b=>b.disabled=true);$('pError').textContent='正在保存…'
+ try{
+ version=await api('data',JSON.stringify({items:result,version}));items=result
+ dialog.close();renderPrints();galleryButton()
+ const target=Array.from($('cGrid').children).find(b=>b.dataset.id===x.id)
+ if(target)target.scrollIntoView({block:'nearest'})
+ $('cNotice').textContent=remove?'已移入回收站':bin?'照片已恢复':'修改已保存'
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('cNotice').textContent='',2000)
+ }catch(err){$('pError').textContent=err.message}
+ finally{busy=false;buttons.forEach(b=>b.disabled=false)}
+}
+$('pForm').onsubmit=e=>{e.preventDefault();writePrint()}
+$('pDelete').onclick=()=>writePrint(true)
+$('photoEdit').oncancel=e=>{if(busy)e.preventDefault()}
+$('pCancel').onclick=()=>$('photoEdit').close()
+$('cFind').oninput=renderPrints;$('cGroup').onchange=renderPrints
+$('cBin').onclick=()=>{bin=!bin;$('cFind').value='';$('cGroup').value='';renderPrints();scrollTo(0,0)}
+$('curate').onclick=()=>{location.hash='gallery'}
+$('cBack').onclick=()=>{history.replaceState(null,'',location.pathname);list()}
+window.addEventListener('hashchange',()=>{if(items){if(location.hash==='#gallery')collection();else list()}})
+</script>

@@ -1,0 +1,3 @@
+ADMIN_PASSWORD=replace-with-owner-password
+SESSION_SECRET=replace-with-a-long-random-string
+PLAYLIST_KEY=replace-with-a-long-random-string

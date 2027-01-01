@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Young__Yang · 内容管理</title>
+<style>*{box-sizing:border-box}body{background:#f3f5f9;color:#171923;font:16px/1.65 system-ui;margin:5vh auto;width:min(92%,760px)}a{color:#245efa}section{background:white;border-radius:24px;padding:5%;box-shadow:0 8px 35px #2339600a}input,select,textarea,button{font:inherit;padding:10px 14px;border:1px solid #dddfea;border-radius:13px;background:white;color:inherit;max-width:100%}input,textarea,select{width:100%;margin:4px 0 16px}button{cursor:pointer;margin:4px}button[type=submit]{color:white;background:#175aff}img{max-width:100%;max-height:200px}#items{display:grid;gap:5px}#items button{text-align:left}p{color:#565d70}#status{position:sticky;top:0;background:#f3f5f9}button:disabled{opacity:.4}</style>
+<a href="/">查看网站</a> · <a href="/signout-with-chatgpt?return_to=/">退出</a>
+<h1>Young__Yang 的后台</h1><p id="status">正在读取…</p>
+<style>body{margin:20px auto 100px}h1{font-size:26px}button{cursor:pointer;margin:4px;min-height:44px}button:active{transform:scale(.96)}.sort{display:flex;align-items:center;border-bottom:1px solid #eee}.sort button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}pre,article{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:14px;background:#f3f6fb;border-radius:16px}section{margin-bottom:16px}label[hidden]{display:none!important}select{display:block}textarea{min-height:110px}#items{display:block}</style><script src="/exifr.js"></script><section id="panel" hidden><button id="curate"><img id="cArt" alt="" hidden><span>摄影专题<small id="cBadge"></small></span><span>›</span></button><details><summary>管理工具与统计</summary><div id="dashboard"></div><div id="out"></div></details><hr><select id="category"><option>照片</option><option>手记</option><option>生活</option><option>作品</option><option>音乐</option><option>个人资料</option></select><button id="add">＋ 新建</button><div id="items"></div></section>
+<section id="edit" hidden><form><label>标题 / 名字<input required maxlength="100" name="title"></label><label id="workgroup">作品分类<select name="group"><option value="">默认分类</option><option>影像</option><option>城市</option><option>游戏</option><option>音乐</option><option>工具</option><option>实验</option></select></label><label>正文 / 简介（手记支持 Markdown）<textarea rows="7" name="body"></textarea></label><label>外部链接（可选）<input type="url" name="url" pattern="https://.*" placeholder="https://"></label><label>配图（发布后公开）<input type="file" accept="image/*" id="file"></label><img id="pic" alt=""><br><button type="button" id="clear">移除配图</button><p>按上方可见性保存。草稿和私人内容仅在后台可见。</p><button type="submit">保存</button><button id="hide" type="button">下架</button><button id="cancel" type="button">取消</button></form></section>
+<script>
+const $=id=>document.getElementById(id),form=document.forms[0],msg=s=>$('status').textContent=s
+let items,version,row
+async function api(path,body){
+const r=await fetch('/admin/'+path,{method:body?'POST':'GET',body,headers:{'X-YY':'edit'}})
+if(!r.ok)throw Error(await r.text());return r.json()}
+function list(){
+$('collection').hidden=true;galleryButton()
+$('panel').hidden=false;$('edit').hidden=true;$('items').replaceChildren()
+const group=$('category').value;$('add').hidden=group==='个人资料'
+const selected=items.filter(x=>x.type===group)
+for(const x of selected){const b=document.createElement('button');b.textContent=(x.hidden==='1'?'[已下架] ':'')+x.title;b.onclick=()=>edit(x);if(x.access&&x.access!=='公开')b.textContent='['+x.access+'] '+b.textContent;sortable(x,b)}
+msg(group+' · '+selected.length+' 条');scrollTo(0,0)}
+function edit(x){row={...x};$('panel').hidden=true;$('edit').hidden=false;form.reset();fieldsFor(x);$("workgroup").hidden=x.type!=="作品";form.elements.group.value=x.group||"";for(const k of ['title','body','url'])form.elements[k].value=x[k]||'';$('pic').src=x.image||'';$('hide').hidden=!x.title||x.hidden==='1'||x.id==='me';msg(x.type);scrollTo(0,0)}
+$('category').onchange=list;$('cancel').onclick=list;$('add').onclick=()=>edit({type:$('category').value,id:crypto.randomUUID()})
+$('clear').onclick=()=>{row.image='';row.thumb='';$('file').value='';$('pic').removeAttribute('src')}
+$('file').onchange=()=>{if($('file').files[0])$('pic').src=URL.createObjectURL($('file').files[0])}
+async function save(hidden){
+document.querySelectorAll('button').forEach(b=>b.disabled=true);msg('正在保存…')
+try{
+const f=$('file').files[0]
+if(f&&!hidden){const im=await createImageBitmap(f),c=document.createElement('canvas'),k=Math.min(1,2000/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);row.image=await api('image',await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88)))}
+if(!hidden&&row.type==='照片'&&row.image&&(f||!row.thumb)){msg('正在生成小图…');row.thumb=await upload(f||await (await fetch(row.image)).blob(),380)}
+if(!hidden&&row.type==='生活'&&$('albumFiles')?.files.length){const more=[...$('albumFiles').files];if(more.length>8)throw Error('最多追加 8 张图');const album=[];for(const img of more){msg('正在上传 '+(album.length+1)+' / '+more.length);album.push(await upload(img))}row.album=album.join(',')}
+if(!hidden&&$('clip')?.files[0]){const kind=row.type==='音乐'?'audio':'video';row[kind]=await api(kind,$('clip').files[0])}
+const next=hidden?{...row,hidden:'1'}:{...row,...Object.fromEntries(new FormData(form)),hidden:'0'}
+if(next.coords&&!/^[-+]?\d+(?:\.\d+)?[,，]\s*[-+]?\d+(?:\.\d+)?$/.test(next.coords))throw Error('请使用纬度,经度格式')
+if(next.publishAt&&!hidden)next.publishAt=new Date(next.publishAt).toISOString()
+const updated=items.some(x=>x.id===row.id)?items.map(x=>x.id===row.id?next:x):[next,...items]
+version=await api('data',JSON.stringify({items:updated,version}));items=updated;clearTimeout(timer);delete sessionStorage.yyDraft;list();msg(hidden?'已下架':'已保存 · '+(next.access||'公开'))
+}catch(e){msg('保存失败 '+e.message)}finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+form.onsubmit=e=>{e.preventDefault();save(false)};$('hide').onclick=()=>save(true)
+const more=document.createElement('div')
+form.insertBefore(more,form.querySelector('label:nth-child(3)'))
+const fields={coords:'公开地图坐标（可选，纬度,经度）',date:'内容日期',tags:'标签 / 相机参数 / 专辑年份',mood:'心情与天气',place:'公开地点（可选）',publishAt:'定时发布（本机时间）',story:'开发故事',status:'首页个人状态',hello:'首页问候语',accent:'强调色（#rrggbb）',goal:'年度目标',percent:'进度 0–100',about0:'设备与相机',about1:'常用软件',about2:'成长时间轴',about3:'正在学习',about4:'成就',about5:'联系方式',about6:'书影音收藏',about7:'最近在做',links:'友情链接（每行一个，名称 空格 https://网址）'}
+function fieldsFor(x){
+ more.replaceChildren()
+ const profile=x.type==='个人资料',work=x.type==='作品'
+ const keys=profile?['status','hello','accent','goal','percent','about0','about1','about2','about3','about4','about5','about6','about7','links','background','motion']:['date','tags',...work?['story','pinned']:['mood','place',...(x.type==='照片'?['exhibit']:[]),...(['照片','生活'].includes(x.type)?['coords']:[])],'access','publishAt']
+ for(const key of keys){
+ const label=document.createElement('label'),selects={exhibit:['摄影专题','仅相册','城市','人物','细节','自然','建筑'],access:['可见性','公开','私人','草稿'],pinned:['置顶','0','1'],background:['背景','默认','暖白','雾蓝'],motion:['动效','系统','少']},opts=selects[key]
+ label.textContent=opts?.[0]||fields[key]
+ const el=document.createElement(opts?'select':key==='links'||key==='story'||key.startsWith('about')?'textarea':'input')
+ el.name=key
+ if(opts)opts.slice(1).forEach(t=>el.add(new Option(key==='pinned'?(t==='1'?'置顶':'普通'):t,t)))
+ else el.type=key==='date'?'date':key==='publishAt'?'datetime-local':'text'
+ el.value=key==='publishAt'&&x[key]?new Date(Date.parse(x[key])-new Date(x[key]).getTimezoneOffset()*60000).toISOString().slice(0,16):x[key]||(key==='date'&&!x.title?new Date().toLocaleDateString('sv-SE'):opts?.[1]||'')
+ label.append(el);more.append(label)
+ }
+ if(x.type==='生活'){
+ const lab=document.createElement('label'),f=document.createElement('input');lab.textContent='多图动态 · 可再选 8 张，重新选择会替换附图';f.id='albumFiles';f.type='file';f.multiple=true;f.accept='image/*';lab.append(f);more.append(lab)
+ if(x.album){const box=document.createElement('div');for(const src of x.album.split(',')){const img=document.createElement('img');img.src=src;img.style='width:64px;height:64px;object-fit:cover;border-radius:8px;margin:4px';box.append(img)}more.append(box);action(box,'移除附图',()=>{row.album='';box.remove()})}}
+ if(['手记','音乐','生活'].includes(x.type)){
+ const audio=x.type==='音乐',lab=document.createElement('label'),el=document.createElement('input');el.type='file';el.id='clip';el.accept=audio?'audio/mpeg':'video/mp4';lab.textContent=audio?'仅上传有授权的 MP3，或在外部链接粘贴 QQ 音乐分享网址':'视频 MP4（20 MB 内）';lab.append(el);more.append(lab)}
+}
+async function upload(f,size=2000){const im=await createImageBitmap(f),c=document.createElement('canvas'),k=Math.min(1,size/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();return api('image',await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88)))}
+async function commit(next){version=await api('data',JSON.stringify({items:next,version}));items=next;list()}
+function action(parent,title,fn){const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){msg(e.message)}finally{b.disabled=false}};parent.append(b);return b}
+function sortable(x,b){
+ const box=document.createElement('div');box.className='sort';box.draggable=true;box.append(b);$('items').append(box)
+ const move=async(a,c)=>{const next=items.slice();next.splice(c,0,...next.splice(a,1));await commit(next)}
+ box.ondragstart=e=>e.dataTransfer.setData('text/plain',x.id);box.ondragover=e=>e.preventDefault();box.ondrop=e=>{e.preventDefault();const n=items.findIndex(i=>i.id===e.dataTransfer.getData('text/plain'));if(n>=0)move(n,items.indexOf(x)).catch(e=>msg(e.message))}
+ const siblings=items.filter(i=>i.type===x.type)
+ for(const n of [-1,1]){const y=siblings[siblings.indexOf(x)+n];if(y)action(box,n<0?'↑':'↓',()=>move(items.indexOf(x),items.indexOf(y)))}
+}
+const dashboard=$('dashboard'),out=$('out'),mod=(action,id,text)=>api('mod',JSON.stringify({action,id,text}))
+action(dashboard,'访问统计与留言',async()=>{
+ const s=await mod('dashboard');out.replaceChildren()
+ const title=document.createElement('pre')
+ title.textContent='日期 · 浏览 / 访问会话\n'+Object.entries(s.days||{}).slice(-14).map(([d,v])=>d+'  '+v.views+' / '+v.sessions).join('\n')+'\n热门页面\n'+Object.entries(s.views||{}).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x.join(' · ')).join('\n')+'\n地区 '+JSON.stringify(s.regions||{})+'\n小羊互动 '+(s.pets||0)+'\n保存记录\n'+(s.log||[]).slice(0,6).join('\n');out.append(title)
+ for(const m of s.messages||[]){const a=document.createElement('article');a.textContent=(m.privateMail?'私信 ':m.ok?'已公开 ':'待审核 ')+(m.report?'已举报 ':'')+m.date+' '+m.text
+ if(!m.privateMail){action(a,'审核并回复',async()=>{const t=prompt('回复后公开，留空可直接通过',m.reply||'');if(t!==null){await mod('approve',m.id,t);a.remove()}});action(a,'下架',async()=>{await mod('hide',m.id);a.remove()})}
+ action(a,'删除',async()=>{if(confirm('删除留言？')){await mod('delete',m.id);a.remove()}});out.append(a)}
+})
+action(dashboard,'备份内容',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.download='YoungYang-'+Date.now()+'.json';a.click()})
+action(dashboard,'恢复备份',()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{let next=JSON.parse(await f.files[0].text());if(Array.isArray(next)&&confirm('用备份覆盖当前内容？媒体文件仍从本站读取。'))await commit(next)}catch(e){msg(e.message)}};f.click()})
+action(dashboard,'批量相册',()=>{const f=document.createElement('input');f.type='file';f.multiple=true;f.accept='image/*';f.onchange=async()=>{try{const a=[];for(const file of f.files){msg('导入 '+file.name);a.push({type:'照片',date:new Date().toLocaleDateString('sv-SE'),id:crypto.randomUUID(),title:file.name.replace(/\.[^.]+$/,''),tags:await exif(file),image:await upload(file),thumb:await upload(file,380),access:'草稿'})}await commit([...a,...items]);msg('已保存 '+a.length+' 份草稿')}catch(e){msg(e.message)}};f.click()})
+action(dashboard,'更新 QQ 音乐',()=>{
+ const f=document.createElement('input');f.type='file';f.accept='.json'
+ f.onchange=async()=>{try{
+ const data=JSON.parse(await f.files[0].text())
+ if(!Array.isArray(data?.songs))throw Error('请选择 QQ音乐歌单.json')
+ const old=await (await fetch('/playlist.json')).json()
+ const key=s=>s[4]||JSON.stringify(s.slice(0,3)),before=new Set(old.songs.map(key)),after=new Set(data.songs.map(key))
+ const add=[...after].filter(x=>!before.has(x)).length,remove=[...before].filter(x=>!after.has(x)).length
+ if(confirm('公开更新「我喜欢」为 '+data.songs.length+' 首？新增 '+add+' 首，移除 '+remove+' 首。只影响网站。'))msg('已同步 '+await api('playlist',JSON.stringify(data))+' 首，刷新音乐页即可查看')
+ }catch(e){msg('更新失败 '+e.message)}}
+ f.click()
+})
+action(dashboard,'同步 GitHub',async()=>{
+ const res=await fetch('https://api.github.com/users/csy2006/repos?per_page=100')
+ if(!res.ok)throw Error('GitHub 限流，请稍后重试')
+ const next=items.slice()
+ for(const repo of await res.json()){
+ if(repo.private||repo.name.toLowerCase().replace(/[^a-z]/g,'').includes('huixingzhiban'))continue
+ const old=next.find(x=>x.type==='作品'&&x.url===repo.html_url)
+ if(old){const i=next.indexOf(old);next[i]={...old,created:repo.created_at,tags:old.tags||repo.language||''}}
+ else next.push({title:repo.name,id:crypto.randomUUID(),url:repo.html_url,body:repo.description||'',tags:repo.language||'',created:repo.created_at,type:'作品',access:'草稿'})
+ }
+ await commit(next);msg('同步完成，新增仓库存为草稿')
+})
+async function exif(f){try{const m=await exifr.parse(f,['Model','LensModel','ISO','FNumber','ExposureTime','FocalLength']);return [m.Model,m.LensModel,m.ISO&&'ISO '+m.ISO,m.FNumber&&'f/'+m.FNumber,m.ExposureTime&&m.ExposureTime+'s',m.FocalLength&&m.FocalLength+'mm'].filter(Boolean).join(' · ')}catch{return ''}}
+$('file').addEventListener('change',async()=>{if(row.type==='照片'&&$('file').files[0])form.elements.tags.value=await exif($('file').files[0])})
+let timer
+form.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!$('edit').hidden)sessionStorage.yyDraft=JSON.stringify({...row,...Object.fromEntries(new FormData(form))})},380)}
+action(dashboard,'恢复本次草稿',()=>{if(sessionStorage.yyDraft)edit(JSON.parse(sessionStorage.yyDraft));else msg('当前标签页没有未保存的草稿')})
+
+
+api('data').then(d=>{items=d.items;version=d.version;if(location.hash==='#gallery')return collection();list();const target=items.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));if(target){if(target.type==='专题')collection();else edit(target)}}).catch(e=>msg('读取失败 '+e.message))
+</script>
+<!-- curator -->
+</html>

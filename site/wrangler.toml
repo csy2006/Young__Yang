@@ -1,0 +1,33 @@
+# Young__Yang on Cloudflare Workers（无卡方案：KV + D1 + 密码登录，不用 R2/Access）
+# Secrets（不要把真实值写在这里）：
+#   ADMIN_PASSWORD  站主登录密码
+#   SESSION_SECRET  会话 cookie 签名密钥（长随机串）
+#   PLAYLIST_KEY    Mac QQ 音乐同步工具的共享密钥（POST /sync-qq）
+# 生产环境用 wrangler secret put 设置，或部署时以 secret_text binding 传入；
+# 本地开发把假值放 .dev.vars（已 gitignore）。
+name = "youngyang"
+main = "build/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Static files (vite build output + build-pages.mjs page directories).
+# Assets are served before the Worker; the Worker only runs on a miss,
+# which covers the dynamic routes and the /work/p-* fallback.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+
+# 专题图 prints/v3/* 与后台上传 media/*（二进制）
+# 部署时把 id 换成真实 KV namespace id（本地 dev 用占位即可）。
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "81b79117d0e544e593b78b249441932f"
+
+# content/social/qq-favorites/calendar/login-limit（kv_store 表，见 schema.sql）
+# 部署时把 database_id 换成真实 D1 database id（本地 dev 用占位即可）。
+[[d1_databases]]
+binding = "DB"
+database_name = "youngyang"
+database_id = "9601b51c-7030-4485-b72c-133baa978eef"
