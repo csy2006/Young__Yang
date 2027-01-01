@@ -80,16 +80,12 @@ export function ProjectExtra({w}){
  <h3>相关作品</h3>{related.map(t=><button className="result" key={t.art} onClick={()=>openPage(page(t))}>{record(t).title||t.title[0]}<ChevronRight/></button>)}</section>
 }
 export function Info(){
- const m=me(),[langs,stats]=S({})
- E(()=>{fetch('https://api.github.com/users/csy2006/repos?per_page=100').then(r=>r.json()).then(a=>{if(Array.isArray(a)){const total={};for(const r of a)if(r.language&&visible().some(w=>w.repo===r.name))total[r.language]=(total[r.language]||0)+1;stats(total)}}).catch(()=>{})},[])
-
- return <section className="wrap yy extra"><h3>我的档案</h3><small>{visible().length} 件作品 · {rows('照片').length+frames.filter(x=>!x.image).length} 张照片 · {rows('手记').length} 篇手记</small><div className="line">{[...new Set(visible().flatMap(w=>w.tags).filter(t=>t.length<13))].slice(0,8).map(t=><span className="chip" key={t}>{t}</span>)}</div>
- {Object.keys(langs).length>0&&<div className="tile"><b>仓库主语言</b>{Object.entries(langs).sort((a,b)=>b[1]-a[1]).map(([k,v])=><label key={k}>{k} · {v} <progress value={v} max={visible().length}/></label>)}</div>}
- <div className="tile"><b>设备与相机</b><div className="camgrid">{[['a6000','Sony A6000','日常主力'],['zve10','Sony ZV-E10','拍视频'],['70d','Canon 70D','单反的仪式感'],['ricoh','理光双反','慢慢拍']].map(([id,name,note])=><figure key={id}><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><figcaption><strong>{name}</strong><small>{note}</small></figcaption></figure>)}</div><p>{m.about0}</p></div>
- {['常用软件','成长时间轴','正在学习','成就','联系方式','书影音收藏','最近在做'].map((t,n)=>m['about'+(n+1)]&&<div className="tile" key={n}><b>{t}</b><p>{m['about'+(n+1)]}</p></div>)}{m.links&&<div className="tile"><b>朋友们</b>{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="result" {...ext} href={b}>{a} ↗</a>:null})}</div>}{m.goal&&<p>{m.goal} <progress value={+m.percent} max="100"/></p>}
- <button onClick={()=>{localStorage.removeItem('yy-theme');location.reload()}}>外观跟随系统</button></section>
+ const m=me()
+ return <section className="wrap yy extra">
+ <div className="tile"><b>相机</b><div className="camgrid">{[['a6000','Sony A6000','日常主力'],['zve10','Sony ZV-E10','拍视频'],['70d','Canon 70D','单反的仪式感'],['ricoh','理光双反','慢慢拍']].map(([id,name,note])=><figure key={id}><img src={'/cameras/'+id+'.webp'} alt={name} loading="lazy"/><figcaption><strong>{name}</strong><small>{note}</small></figcaption></figure>)}</div><p>{m.about0}</p></div>
+ <div className="tile"><b>关于我</b><p>{m.about2}</p><p>{m.about3}</p><p>{m.about7}</p><p>{m.about1}</p>{m.links&&<div className="line">{m.links.split('\n').map((s,i)=>{const [a,b]=s.trim().split(/\s+/);return /^https:\/\//i.test(b)?<a key={i} className="chip" {...ext} href={b}>{a} ↗</a>:null})}</div>}</div>
+ </section>
 }
-
 
 export function Stats(){
  const [pl,setPl]=S(null)
