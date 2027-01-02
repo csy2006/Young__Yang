@@ -60,3 +60,5 @@ html:has(.youshu),body:has(.youshu){background:#f4f4f2}
 .ysgrid article{transition:transform .2s ease,box-shadow .2s ease;cursor:pointer}
 @media(min-width:1100px){.ysgrid{grid-template-columns:repeat(4,1fr)}.youshu{padding-left:48px;padding-right:48px}}
 @media(max-width:480px){.ysgrid{grid-template-columns:1fr 1fr}.youshu{padding:14px 12px 110px}}
+html,body{margin:0;padding:0}
+.youshu{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;margin:0!important;animation:none!important}
