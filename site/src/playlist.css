@@ -56,3 +56,6 @@
 .albummeta small{color:var(--muted)}
 .albumplay{background:var(--ink);color:var(--bg);position:relative;z-index:2}
 @media(max-width:640px){.albumrow{min-height:172px}.album3d{height:164px}.album3d img{width:260px;height:260px}}
+.albumrow,.albummeta b{color:var(--ink)!important}
+.albumlist{overflow:visible}
+.albumrow{overflow:visible}
