@@ -52,6 +52,6 @@ export default function Youshu(){
 <section className="yscard">{['已退役','卖出的'].map(r=><label className="ysrow" key={r}><span>{r}</span><input type="checkbox" defaultChecked={detail[4]===r||(r==='卖出的'&&detail[4]==='已卖出')}/></label>)}</section>
 <section className="yscard"><label>备注<textarea placeholder="添加备注"/></label></section></div>}
 <button className="ysdel" onClick={()=>{if(confirm('确定删除 '+detail[0]+'？')){const nd=data.filter(x=>x!==detail&&x[0]!==detail[0]);setData(nd);localStorage.setItem('yy-youshu',JSON.stringify(nd));setDetail(null)}}}>删除</button></div>}
-<nav className="ysnav">{[[Wallet,'有数'],[Heart,'心愿'],[TrendingUp,'趋势'],[Settings,'设置']].map(([Icon,n],i)=><button key={n} className={tab===i?'on':''} onClick={()=>setTab(i)}><Icon size={22}/>{n}</button>)}<button className="ysplus" onClick={()=>{setDetail(['新物品',0,1,0,'服役中','电子终端']);setEdit(true)}}><Plus/></button></nav>
+<nav className="ysnav"><div className="yspill">{[[Wallet,'有数'],[Heart,'心愿'],[TrendingUp,'趋势'],[Settings,'设置']].map(([Icon,n],i)=><button key={n} className={tab===i?'on':''} onClick={()=>setTab(i)}><Icon size={22}/>{n}</button> )}</div><button className="ysplus" onClick={()=>{setDetail(['新物品',0,1,0,'服役中','电子终端']);setEdit(true)}}><Plus/></button></nav>
  </div>,document.body)
 }

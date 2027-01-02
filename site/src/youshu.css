@@ -103,3 +103,5 @@ html,body{margin:0;padding:0}
 .ysnav{right:12px!important;height:64px;padding:0;background:transparent!important;box-shadow:none!important;border:0;gap:12px;align-items:stretch}
 .ysnav>button:not(.ysplus){background:#ffffffcc;backdrop-filter:blur(18px);border-radius:999px}
 .ysplus{position:static!important;width:64px!important;height:64px!important;flex:none}
+.yspill{flex:1;display:flex;background:#ffffffcc;backdrop-filter:blur(18px);border-radius:999px;box-shadow:0 14px 40px #0002;border:1px solid #0001}
+.yspill button{flex:1;background:transparent!important}
