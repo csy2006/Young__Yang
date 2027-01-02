@@ -96,3 +96,4 @@ html,body{margin:0;padding:0}
 .ysplus{right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 14px)!important}
 @media(min-width:700px){.ysnav{left:calc(50% - 260px)!important;right:calc(50% - 188px)!important}.ysplus{right:calc(50% - 260px)!important}}
 .ysplus{flex:none!important}
+.ysnav{translate:none!important;left:12px!important;right:84px!important}
