@@ -39,6 +39,21 @@ export default {async fetch(req,env){
   return new Response(JSON.stringify({events:events.slice(0,14)}),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}})
  }
 
+
+ if(p==='/album-info.json'&&req.method==='GET'){
+  const mid=(url.searchParams.get('mid')||'').replace(/[^A-Za-z0-9]/g,'')
+  if(!mid)return reply('Bad',400)
+  const cached=await storeJSON(env,'album-'+mid)
+  if(cached)return json(cached)
+  try{
+   const data=encodeURIComponent(JSON.stringify({album:{module:'music.musichallAlbum.AlbumInfoServer',method:'GetAlbumDetail',param:{albumMid:mid}}}))
+   const r=await fetch('https://u.y.qq.com/cgi-bin/musicu.fcg?data='+data,{headers:{Referer:'https://y.qq.com/'}})
+   const j=await r.json();const b=j?.album?.data?.basicInfo||{}
+   const info={name:b.albumName||'',publishDate:b.publishDate||'',desc:b.desc||'',genre:b.genre||b.genreNew||'',language:b.language||'',type:b.albumType||'',company:b.brand?.name||'',awards:(b.awards||[]).map(a=>a.title||a.name||'').filter(Boolean),recText:b.recText||'',labels:(b.recLabels||[]).map(a=>a.label||a.name||a).filter(Boolean)}
+   if(info.name)await storePut(env,'album-'+mid,JSON.stringify(info))
+   return json(info)
+  }catch{return json({})}
+ }
  if(p==='/weibo.json'&&req.method==='GET'){
   const data=await storeJSON(env,'weibo-bai')||{user:null,posts:[]}
   return new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}})

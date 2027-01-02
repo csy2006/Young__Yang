@@ -80,3 +80,14 @@
 .albumbox{transform:rotateX(48deg) rotateZ(-45deg)}
 .albumbox .side1{justify-content:center;text-align:center}
 .albumbox .side2{right:auto;left:-22px;transform:rotateY(-90deg);transform-origin:right;background:linear-gradient(90deg,#0d0d0d,#333)}
+.albumdetail{width:100%}
+.adtop{display:flex;gap:18px;align-items:flex-start}
+.adcover{position:relative;width:46%;flex:none}
+.adcover .qqart{width:100%;border-radius:12px;position:relative;z-index:2}
+.advinyl{position:absolute;right:-34%;top:4%;width:92%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#16171a 0 2px,#2c2d2f 3px 4px);z-index:1}
+.admeta{flex:1;text-align:right;display:grid;gap:6px;justify-items:end}
+.admeta h3{font-size:24px;margin:0}.admeta strong{font-size:34px}.admeta p{margin:0;color:var(--muted)}
+.adtags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.adtags span{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.addesc{line-height:1.7;color:var(--muted)}.addesc button{color:var(--blue);margin-left:6px}
+.adbtns{display:flex;gap:12px;margin:16px 0}.adbtns button{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;padding:13px;border-radius:999px;background:var(--soft);font-weight:700}
+.admore{margin-top:20px}.adgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.adgrid span{color:var(--muted);font-size:13px}.adgrid b{display:block;color:var(--ink);font-size:16px;margin-top:4px}

@@ -49,6 +49,7 @@ function poster(s){
 export default function Playlist(){
  const [mode,tab]=useState(0),[exact,choose]=useState(null)
  const [albumLimit,expand]=useState(36),albumOffset=useRef(0)
+ const [ainfo,setAinfo]=useState(null),[amore,setAmore]=useState(false)
  const album=Array.isArray(exact)?exact:null
  function change(n){tab(n);show(40);setQ('');choose(null)}
  const en=useLang(),[data,load]=useState(globalThis.qqOffline),[q,setQ]=useState(''),[sort,order]=useState(0),[selected,select]=useState(null),[limit,show]=useState(40),[retry,setRetry]=useState(0)
@@ -75,6 +76,7 @@ export default function Playlist(){
  tab(0);filter(t);choose(artist?{artist:t}:s)
  requestAnimationFrame(()=>panel?.scrollTo({top:0,behavior:'instant'}))
  }
+ useEffect(()=>{setAmore(false);setAinfo(null);if(album?.[5])fetch('/album-info.json?mid='+album[5]).then(r=>r.json()).then(setAinfo).catch(()=>{})},[album?.[5]])
  function backToAlbums(){
  const panel=top.current?.closest('main');change(2)
  requestAnimationFrame(()=>panel?.scrollTo({top:albumOffset.current,behavior:'instant'}))
@@ -84,10 +86,7 @@ export default function Playlist(){
  <motion.div key="songs" className="qqbody" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={spring}>
  {album&&<button className="albumBack" onClick={backToAlbums}><ChevronLeft size={18}/>{en?'Albums':'返回专辑墙'}</button>}
  <motion.div key={album?album[5]||album[2]:'favorites'} className="qqintro" initial={{opacity:.5,y:7}} animate={{opacity:1,y:0}} transition={spring}>
- {album?<><div className="qqhero albumCover"><Art mid={album[5]} hero/></div><div>
- <small>{en?'Album':'专辑'}</small><h3>{album[2]}</h3><p>{album[1]}</p>
- <small>{en?'Saved tracks: '+rows.length:'已收藏 '+rows.length+' 首'}</small>
- </div></>:<><div className="qqhero">{songs.slice(0,4).map((s,i)=><Art key={i} mid={s[5]} hero/>)}<Heart fill="white" color="white"/></div>
+ {album?<div className="albumdetail"><div className="adtop"><div className="adcover"><Art mid={album[5]} hero/><span className="advinyl"/></div><div className="admeta"><p>{album[1]}</p><h3>{album[2]}</h3>{ainfo?.publishDate&&<><strong>{ainfo.publishDate.slice(0,4)}</strong><small>发行时间 {ainfo.publishDate}</small></>}<small>{[ainfo?.genre,ainfo?.language,rows.length+'首'].filter(Boolean).join(' · ')}</small>{ainfo?.company&&<small>{ainfo.company}</small>}</div></div>{ainfo?.awards?.length>0&&<div className="adtags">{ainfo.awards.map(a=><span key={a}>{a}</span>)}</div>}{ainfo?.desc&&<p className="addesc">{amore?ainfo.desc:ainfo.desc.slice(0,180)}<button onClick={()=>setAmore(!amore)}>{amore?'收起':'更多'}</button></p>}<div className="adbtns"><button><Heart size={18}/>收藏</button><button onClick={()=>rows[0]&&select(rows[0].s)}><Play size={18}/>全部播放</button></div><small>{rows.length}首歌曲 · 可播{Math.round(rows.reduce((s,x)=>s+(x.s[3]||0),0)/60)}分钟</small>{amore&&ainfo&&<div className="admore"><h4>更多专辑信息</h4><div className="adgrid"><span>发行日期<b>{ainfo.publishDate||'—'}</b></span><span>唱片公司<b>{ainfo.company||'—'}</b></span><span>类型<b>{ainfo.type||ainfo.genre||'—'}</b></span><span>语种<b>{ainfo.language||'—'}</b></span></div>{ainfo.recText&&<><h5>推荐理由</h5><p>{ainfo.recText}</p></>}<h5>专辑简介</h5><p style={{whiteSpace:'pre-wrap'}}>{ainfo.desc}</p></div>}</div>:<><div className="qqhero">{songs.slice(0,4).map((s,i)=><Art key={i} mid={s[5]} hero/>)}<Heart fill="white" color="white"/></div>
  <div><small>QQ 音乐</small><h3>{en?'My favorites':'我喜欢'}</h3><p>Young__Yang</p><small>{songs.length.toLocaleString('en-US')} {en?'tracks':'首'} · {data.date} {en?'synced':'同步'}</small></div></>}
  </motion.div>
  <div className="qqbar" ref={top}><div className="modes">{(en?['Songs','Albums','Stats']:['歌曲','专辑','报告']).map((t,i)=><button key={t} aria-pressed={mode===[0,2,1][i]} onClick={()=>change([0,2,1][i])}>{t}{mode===[0,2,1][i]&&<motion.i layoutId="music-line" transition={spring}/>}</button>)}</div>
