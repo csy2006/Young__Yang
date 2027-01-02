@@ -100,3 +100,6 @@ html,body{margin:0;padding:0}
 .ysplus{position:fixed!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 18px)!important;width:62px!important;height:62px!important;translate:none!important;transform:none!important;margin:0!important}
 .ysnav{bottom:calc(env(safe-area-inset-bottom) + 18px)!important;right:86px!important;height:62px;align-items:center}
 @media(min-width:700px){.ysplus{right:calc(50% - 260px)!important}.ysnav{right:calc(50% - 186px)!important}}
+.ysnav{right:12px!important;height:64px;padding:0;background:transparent!important;box-shadow:none!important;border:0;gap:12px;align-items:stretch}
+.ysnav>button:not(.ysplus){background:#ffffffcc;backdrop-filter:blur(18px);border-radius:999px}
+.ysplus{position:static!important;width:64px!important;height:64px!important;flex:none}
