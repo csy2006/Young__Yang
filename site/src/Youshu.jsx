@@ -1,4 +1,5 @@
 import React,{useState} from 'react'
+import {createPortal} from 'react-dom'
 import {Search,Plus,Heart,TrendingUp,Settings,Wallet,ChevronLeft} from 'lucide-react'
 import './youshu.css'
 import {openPage} from './routes'
@@ -15,7 +16,7 @@ export default function Youshu(){
  if(sort==='物品价值')list=[...list].sort((a,b)=>b[1]-a[1])
  if(sort==='服役时长')list=[...list].sort((a,b)=>b[2]-a[2])
  const serving=data.filter(x=>x[4]==='服役中').sort((a,b)=>b[3]-a[3])
- return <div className={'youshu'+(dark?' ysdark':'')}>
+ return createPortal(<div className={'youshu'+(dark?' ysdark':'')}>
   {tab===0&&<><header><button onClick={()=>openPage('today')} aria-label="返回片段">‹ 返回</button><h2>有数</h2><Search/></header>
   <div className="ysblack"><small>资产总览 {stats[cat][0]}</small><strong>¥{stats[cat][1]}</strong><span>总资产 · 日均成本 ¥{stats[cat][2]}</span><div className="ysbar"><i style={{width:'50%'}}/><i style={{width:'8%',background:'#f5c542'}}/><i style={{width:'42%',background:'#999'}}/></div><small>服役中19 · 已退役3 · 已卖出16</small></div>
   <div className="yschips">{cats.map(c=><button key={c} className={cat===c?'on':''} onClick={()=>setCat(c)}>{c}</button>)}</div>
@@ -52,5 +53,5 @@ export default function Youshu(){
 <section className="yscard"><label>备注<textarea placeholder="添加备注"/></label></section></div>}
 <button className="ysdel" onClick={()=>{if(confirm('确定删除 '+detail[0]+'？')){const nd=data.filter(x=>x!==detail&&x[0]!==detail[0]);setData(nd);localStorage.setItem('yy-youshu',JSON.stringify(nd));setDetail(null)}}}>删除</button></div>}
 <nav className="ysnav">{[[Wallet,'有数'],[Heart,'心愿'],[TrendingUp,'趋势'],[Settings,'设置']].map(([Icon,n],i)=><button key={n} className={tab===i?'on':''} onClick={()=>setTab(i)}><Icon size={22}/>{n}</button>)}<button className="ysplus" onClick={()=>{setDetail(['新物品',0,1,0,'服役中','电子终端']);setEdit(true)}}><Plus/></button></nav>
- </div>
+ </div>,document.body)
 }

@@ -65,3 +65,7 @@ html,body{margin:0;padding:0}
 .ysnav{left:14px!important;right:14px!important;width:auto!important;transform:none!important}
 @media(min-width:1100px){.ysnav{left:48px!important;right:48px!important}}
 .youshu header{margin-top:-14px}
+.youshu{font-family:"Ma Shan Zheng",Caveat,cursive!important;background:var(--bg,#fafafa);color:var(--ink,#111);padding-top:env(safe-area-inset-top)}
+.youshu *{font-family:inherit!important}
+.ysnav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(92vw,520px);background:#ffffffcc;backdrop-filter:blur(18px);border:1px solid #0001}
+.yschips button,.yscard,.ysgrid article{background:#ffffffd9;backdrop-filter:blur(12px)}
