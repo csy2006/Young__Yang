@@ -226,3 +226,7 @@ body::before,body::after{opacity:.24}
 .wbpost img{max-width:100%;border-radius:14px;margin:8px 0}
 .wbpost small{color:var(--muted)}
 
+*{-webkit-touch-callout:none}
+body{user-select:none;-webkit-user-select:none}
+img{-webkit-user-drag:none;user-select:none}
+input,textarea,[contenteditable]{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}

@@ -2,6 +2,7 @@ import {repos} from './repos'
 import '@fontsource/ma-shan-zheng/400.css'
 import {FilmStrip} from './visual'
 import {push,pressProps} from './events'
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});document.addEventListener('copy',e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()});
 const lazyRetry=loader=>loader().catch(e=>{if(!sessionStorage.yyReload){sessionStorage.yyReload='1';location.reload()}throw e})
 const lazyNamed=(loader,name)=>React.lazy(()=>lazyRetry(loader).then(m=>({default:m[name]})))
 const Hub=lazyNamed(()=>import('./Plus'),'Hub')
