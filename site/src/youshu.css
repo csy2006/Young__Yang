@@ -54,3 +54,9 @@ html:has(.youshu),body:has(.youshu){background:#f4f4f2}
 @media(min-width:700px){.youshu{padding-left:max(14px,calc((100vw - 520px)/2));padding-right:max(14px,calc((100vw - 520px)/2))}.ysnav{left:max(14px,calc((100vw - 520px)/2));right:max(14px,calc((100vw - 520px)/2))}}
 .youshu{left:0;top:0;right:0;bottom:0;transform:none;box-sizing:border-box}
 @media(min-width:700px){.youshu{padding-left:24px;padding-right:24px}.ysgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.ysnav{left:24px;right:24px}}
+.youshu button{transition:transform .15s ease,background .2s ease;cursor:pointer}
+.youshu button:active{transform:scale(.96)}
+@media(hover:hover){.ysgrid article:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0001}.yschips button:hover{background:#e8f6ec}}
+.ysgrid article{transition:transform .2s ease,box-shadow .2s ease;cursor:pointer}
+@media(min-width:1100px){.ysgrid{grid-template-columns:repeat(4,1fr)}.youshu{padding-left:48px;padding-right:48px}}
+@media(max-width:480px){.ysgrid{grid-template-columns:1fr 1fr}.youshu{padding:14px 12px 110px}}
