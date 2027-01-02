@@ -230,3 +230,11 @@ body::before,body::after{opacity:.24}
 body{user-select:none;-webkit-user-select:none}
 img{-webkit-user-drag:none;user-select:none}
 input,textarea,[contenteditable]{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+@keyframes yyPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main section,main .wrap{animation:yyPageIn .28s ease both}
+.youshu{animation:yyPageIn .28s ease both}
+.ysdetail{animation:yyPageIn .26s ease both}
+.yssheet>div{animation:yySheetIn .26s ease both}
+@keyframes yySheetIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.albumdetail{animation:yyPageIn .26s ease both}
+@media(prefers-reduced-motion:reduce){main section,.youshu,.ysdetail,.albumdetail{animation:none}}
