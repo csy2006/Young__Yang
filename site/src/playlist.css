@@ -47,3 +47,12 @@
 .report .albumwall button{display:block!important;width:auto!important;height:auto!important;padding:0!important}
 .report .albumwall img,.report .albumwall .qqart{width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover}
 .report .ahgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:6px;width:100%}
+.albumlist{background:var(--card);color:var(--ink);overflow:hidden}
+.albumtitle small{font-size:20px;color:var(--muted)}
+.albumrow{border-bottom:1px solid var(--line);padding:6px 2px;min-height:190px;position:relative}
+.album3d{width:62%;height:180px;perspective:900px;margin-left:-16%}
+.album3d img{width:300px;height:300px;transform:rotateX(56deg) rotateZ(-45deg);box-shadow:26px 34px 40px #0006,10px 10px 0 #222,20px 20px 0 #111}
+.albummeta{position:relative;z-index:2}
+.albummeta small{color:var(--muted)}
+.albumplay{background:var(--ink);color:var(--bg);position:relative;z-index:2}
+@media(max-width:640px){.albumrow{min-height:172px}.album3d{height:164px}.album3d img{width:260px;height:260px}}
