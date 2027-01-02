@@ -78,3 +78,5 @@
 .albumrow{margin-top:-18px;z-index:1}
 .albumrow:first-of-type{margin-top:6px}
 .albumbox{transform:rotateX(48deg) rotateZ(-45deg)}
+.albumbox .side1{justify-content:center;text-align:center}
+.albumbox .side2{right:auto;left:-22px;transform:rotateY(-90deg);transform-origin:right;background:linear-gradient(90deg,#0d0d0d,#333)}
