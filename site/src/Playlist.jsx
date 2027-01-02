@@ -15,6 +15,7 @@ const url=s=>s[4]?official+'songDetail/'+s[4]:find(s[0]+' '+s[1])
 const duration=n=>n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):''
 const norm=s=>s.toLocaleLowerCase().normalize('NFKC').replace(/\s/g,'')
 function Report({songs,history,mode,focus,limit,more}){
+ useEffect(()=>{if(mode!==2)return;const rows=[...document.querySelectorAll('.albumrow')];const on=()=>{const y=innerHeight/3;let best=null,bd=1e9;for(const r of rows){const b=r.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-y);if(d<bd){bd=d;best=r}}rows.forEach(r=>r.classList.toggle('albumfocus',r===best))};on();addEventListener('scroll',on,{passive:true,capture:true});return()=>removeEventListener('scroll',on,{capture:true})},[mode,limit])
  const {artists,albums,total}=useMemo(()=>{
  const a=new Map(),b=new Map();let total=0
  for(const s of songs){

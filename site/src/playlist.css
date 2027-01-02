@@ -70,3 +70,8 @@
 .albumrow{margin-top:-46px}
 .albumrow:first-of-type{margin-top:0}
 .albumbox .side1{color:#ddd;font-size:11px;font-style:normal;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.albumrow{margin-top:26px;min-height:210px}
+.albumrow:first-of-type{margin-top:10px}
+.album3d,.albummeta{transition:transform .45s ease}
+.albumrow.albumfocus .album3d{transform:scale(1.07)}
+.albumrow.albumfocus .albummeta{transform:scale(1.1);transform-origin:right center}
