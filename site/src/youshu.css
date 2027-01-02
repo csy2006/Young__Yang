@@ -31,3 +31,18 @@
 .youshu *{font-family:inherit}
 .ysnav{z-index:1000}
 .ysdetail{z-index:1001}.ysed{z-index:1002}.yssheet{z-index:1003}
+.youshu{font-size:16px;line-height:1.45;letter-spacing:0}
+.youshu h2{font-size:28px;font-weight:800;margin:0}
+.youshu h3{font-size:18px;font-weight:700}
+.youshu h4,.youshu h5{font-size:16px;font-weight:700;margin:8px 0}
+.youshu b{font-weight:650}
+.youshu small{font-size:13px;color:#888}
+.ysblack small{color:#bbb}.ysblack strong{font-size:38px;font-weight:800}
+.ysgrid article b{font-size:16px;line-height:1.35}
+.ysgrid article strong{font-size:22px;font-weight:800}
+.ysgrid article small{font-size:13px}
+.ysrow{font-size:16px}
+.ysdetail h2{font-size:26px}
+.ysdetail p{color:#777}
+.ysnav button{font-size:12px}
+.yschips button{font-size:15px}
