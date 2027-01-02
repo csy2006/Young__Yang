@@ -33,3 +33,13 @@
 .qqsheet>button,.qqsheet>a{gap:15px;min-height:54px;font-size:16px;text-align:left;width:100%}.qqsheet svg{width:20px;flex:none}
 @media(hover:hover){.qqlist .qqrow:hover{background:var(--soft)}.qqrow>a:hover strong,.qqbar button:hover,.qqbar label:hover,.qqsheet>button:hover{color:var(--jade)}}
 @media(max-width:700px){.qqintro{gap:18px;margin:0 0 13px}.qqintro p{font-size:14px}.qqintro small{font-size:12px}.qqintro h3{font-size:26px}.qqhero{width:min(29vw,118px);border-radius:17px}.qqrow time{display:none}.qqrow{gap:0;min-height:65px}.qqrow>a{gap:11px;padding:8px 0}.qqrow .qqart{width:48px}.qqrow button{margin-right:-8px}.qqbar{gap:1px}.qqbar a{height:42px}.qqrow small{font-size:12.5px}.qqrow strong{font-weight:550}}
+.albumlist{background:#111;color:#fff;border-radius:22px;padding:22px 18px 8px;margin-top:12px}
+.albumtitle{font-size:34px;margin:0 0 8px;font-weight:800}
+.albumrow{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;border-bottom:1px solid #ffffff22;color:#fff;padding:18px 2px;text-align:right;cursor:pointer}
+.album3d{flex:none;width:150px;height:110px;perspective:600px}
+.album3d img{width:150px;height:150px;object-fit:cover;border-radius:6px;transform:rotateX(52deg) rotateZ(-38deg);transform-origin:center;box-shadow:18px 22px 28px #0009,-4px 4px 0 #ffffff2a}
+.albummeta{margin-left:auto;display:flex;flex-direction:column;gap:5px;align-items:flex-end;min-width:0}
+.albummeta b{font-size:21px;line-height:1.2}
+.albummeta small{color:#a8a8ad;font-size:15px}
+.albumplay{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+@media(max-width:640px){.album3d{width:118px;height:92px}.album3d img{width:118px;height:118px}.albummeta b{font-size:18px}}

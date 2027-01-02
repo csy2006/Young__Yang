@@ -1,6 +1,6 @@
 import React,{useState,useMemo,useEffect,useRef} from 'react'
 import NumberFlow from '@number-flow/react'
-import {ChevronLeft,ChevronRight,Download,Heart,Ellipsis,Search,ArrowDownWideNarrow,Shuffle,Disc3,ExternalLink,Link2,UserRound,Music2,X} from 'lucide-react'
+import {Play,ChevronLeft,ChevronRight,Download,Heart,Ellipsis,Search,ArrowDownWideNarrow,Shuffle,Disc3,ExternalLink,Link2,UserRound,Music2,X} from 'lucide-react'
 import {AnimatePresence,motion} from 'motion/react'
 import {Sheet,useLang,ext,spring} from './ui'
 import {push} from './events'
@@ -27,11 +27,12 @@ function Report({songs,history,mode,focus,limit,more}){
  }
  return {artists:[...a].sort((a,b)=>b[1]-a[1]),albums:[...b.values()].sort((a,b)=>b.n-a.n),total}
  },[songs])
- if(mode===2)return <motion.div className="albumgrid" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={spring}>{albums.slice(0,limit).map(({s,n},i)=><button key={s[5]||i} onClick={()=>focus(s[2],s)}><Art mid={s[5]}/><b>{s[2]}</b><small>{n} 首 · {s[1]}</small></button>)}{limit<albums.length&&<button className="qqmore" onClick={()=>more(limit+36)}>更多专辑</button>}</motion.div>
+ if(mode===2)return <motion.div className="albumlist" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={spring}><h2 className="albumtitle">Album</h2>{albums.slice(0,limit).map(({s,n},i)=><button key={s[5]||i} className="albumrow" onClick={()=>focus(s[2],s)}><span className="album3d"><Art mid={s[5]}/></span><span className="albummeta"><b>{s[2]}</b><small>{s[1]}</small><small>{n}首</small></span>{i===0&&<span className="albumplay"><Play size={20} fill="currentColor"/></span>}</button>)}{limit<albums.length&&<button className="qqmore" onClick={()=>more(limit+36)}>更多专辑</button>}</motion.div>
  return <motion.div className="report" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={spring}>
  <div>{[[artists.length,'位歌手'],[albums.length,'张专辑'],[Math.floor(total/3600),'小时曲长']].map(([v,t])=><span key={t}><NumberFlow value={v}/>{t}</span>)}</div>
  {history?.length>1&&<details><summary>收藏变化 · {history.at(-1)[1]-history.at(-2)[1]>=0?'+':''}{history.at(-1)[1]-history.at(-2)[1]} 首</summary>{history.slice().reverse().map(([d,v])=><p key={d}>{d}　{v} 首</p>)}</details>}
  <h3>收藏最多的歌手</h3>{artists.slice(0,10).map(([t,n],i)=><button key={t} onClick={()=>focus(t,null,true)}><span>{i+1}</span><b>{t}</b><motion.i initial={{scaleX:0}} animate={{scaleX:n/artists[0][1]}} transition={{duration:.52,delay:i*.035}}/>{n}</button>)}
+ <AlbumWall songs={songs} onPick={s=>focus(s[2],s)}/><ArtistHeat songs={songs}/>
  </motion.div>
 }
 function poster(s){
@@ -88,7 +89,6 @@ export default function Playlist(){
  </div></>:<><div className="qqhero">{songs.slice(0,4).map((s,i)=><Art key={i} mid={s[5]} hero/>)}<Heart fill="white" color="white"/></div>
  <div><small>QQ 音乐</small><h3>{en?'My favorites':'我喜欢'}</h3><p>Young__Yang</p><small>{songs.length.toLocaleString('en-US')} {en?'tracks':'首'} · {data.date} {en?'synced':'同步'}</small></div></>}
  </motion.div>
- {!album&&mode===0&&<><AlbumWall songs={songs} onPick={s=>focus(s[2],s)}/><ArtistHeat songs={songs}/></>}
  <div className="qqbar" ref={top}><div className="modes">{(en?['Songs','Albums','Stats']:['歌曲','专辑','报告']).map((t,i)=><button key={t} aria-pressed={mode===[0,2,1][i]} onClick={()=>change([0,2,1][i])}>{t}{mode===[0,2,1][i]&&<motion.i layoutId="music-line" transition={spring}/>}</button>)}</div>
  <button type="button" onClick={pick} disabled={!rows.length} aria-label="随机推荐"><Shuffle size={21}/></button>
  {mode===0&&<label><ArrowDownWideNarrow size={21}/><select value={sort} aria-label="排序" onChange={e=>{order(+e.target.value);show(40)}}>{orders.map((s,n)=><option key={s} value={n}>{s}</option>)}</select></label>}</div>
