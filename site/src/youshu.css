@@ -48,3 +48,7 @@
 .yschips button{font-size:15px}
 .ysgrid article em{font-style:normal;font-size:12px;color:#fff;background:#35c759;border-radius:6px;padding:3px 8px;width:fit-content}
 .youshu,.youshu button,.youshu input,.youshu select,.youshu textarea{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif!important}
+.youshu{inset:0;width:100vw;height:100dvh;max-width:none;margin:0;background:#f4f4f2}
+.youshu.ysdark{background:#151515}
+html:has(.youshu),body:has(.youshu){background:#f4f4f2}
+@media(min-width:700px){.youshu{padding-left:max(14px,calc((100vw - 520px)/2));padding-right:max(14px,calc((100vw - 520px)/2))}.ysnav{left:max(14px,calc((100vw - 520px)/2));right:max(14px,calc((100vw - 520px)/2))}}
