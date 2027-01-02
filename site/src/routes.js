@@ -7,7 +7,7 @@ export const sections=[['日常','Today'],['白敬亭','Bai'],['动态','Feed'],
 export const stories=['pixelcraft','coffee-map','prismden','ashen-moon']
 export const cameras=['cam-a6000','cam-zve10','cam-70d','cam-ricoh']
 const offline=Boolean(window.embeddedArt)||location.protocol==='file:'
-export const pathFor=id=>id==='home'?'/':extras.includes(id)?'/life/'+id+'/':stories.includes(id)?'/work/'+id+'/':cameras.includes(id)?'/camera/'+id.slice(4)+'/':'/'+id+'/'
+export const pathFor=id=>id==='youshu'?'/youshu/':id==='home'?'/':extras.includes(id)?'/life/'+id+'/':stories.includes(id)?'/work/'+id+'/':cameras.includes(id)?'/camera/'+id.slice(4)+'/':'/'+id+'/'
 export const linkFor=id=>(offline?'#':'')+pathFor(id)
 function locationID(){
  const segments=(offline?location.hash.slice(1):location.pathname).split('/').filter(Boolean)
