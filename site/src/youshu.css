@@ -52,3 +52,5 @@
 .youshu.ysdark{background:#151515}
 html:has(.youshu),body:has(.youshu){background:#f4f4f2}
 @media(min-width:700px){.youshu{padding-left:max(14px,calc((100vw - 520px)/2));padding-right:max(14px,calc((100vw - 520px)/2))}.ysnav{left:max(14px,calc((100vw - 520px)/2));right:max(14px,calc((100vw - 520px)/2))}}
+.youshu{left:0;top:0;right:0;bottom:0;transform:none;box-sizing:border-box}
+@media(min-width:700px){.youshu{padding-left:24px;padding-right:24px}.ysgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.ysnav{left:24px;right:24px}}
