@@ -75,3 +75,5 @@
 .album3d,.albummeta{transition:transform .45s ease}
 .albumrow.albumfocus .album3d{transform:scale(1.07)}
 .albumrow.albumfocus .albummeta{transform:scale(1.1);transform-origin:right center}
+.albumrow{margin-top:-18px;z-index:1}
+.albumrow:first-of-type{margin-top:6px}
