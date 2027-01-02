@@ -77,3 +77,4 @@
 .albumrow.albumfocus .albummeta{transform:scale(1.1);transform-origin:right center}
 .albumrow{margin-top:-18px;z-index:1}
 .albumrow:first-of-type{margin-top:6px}
+.albumbox{transform:rotateX(48deg) rotateZ(-45deg)}
