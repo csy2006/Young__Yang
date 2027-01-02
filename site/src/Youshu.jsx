@@ -7,19 +7,20 @@ const cats=['全部','电子终端','穿戴设备','Photograph','未分类']
 const stats={'全部':['38/38','22370.54','113.57'],'电子终端':['8/15','12067.02','24.65'],'穿戴设备':['2/2','1638.00','0.83'],'Photograph':['7/17','1590.70','2.75'],'未分类':['2/4','229.78','1.87']}
 const wishes=[['AirPods Pro',608],['iPad Mini 7',3100],['OPPO Find X9s Pro',3988],['SONY A6700',6500],['腾龙18-300 E',2000]]
 export default function Youshu(){
+ const [detail,setDetail]=useState(null),[edit,setEdit]=useState(false),[data,setData]=useState(()=>{try{return JSON.parse(localStorage.getItem('yy-youshu'))||items}catch{return items}})
  const [tab,setTab]=useState(0),[cat,setCat]=useState('全部'),[st,setSt]=useState('全部'),[sort,setSort]=useState(''),[dark,setDark]=useState(false),[multi,setMulti]=useState(false),[sel,setSel]=useState([]),[sheet,setSheet]=useState('')
- let list=items.filter(x=>(cat==='全部'||x[5]===cat)&&(st==='全部'||x[4]===st))
+ let list=data.filter(x=>(cat==='全部'||x[5]===cat)&&(st==='全部'||x[4]===st))
  if(sort==='日均成本')list=[...list].sort((a,b)=>b[3]-a[3])
  if(sort==='物品价值')list=[...list].sort((a,b)=>b[1]-a[1])
  if(sort==='服役时长')list=[...list].sort((a,b)=>b[2]-a[2])
- const serving=items.filter(x=>x[4]==='服役中').sort((a,b)=>b[3]-a[3])
+ const serving=data.filter(x=>x[4]==='服役中').sort((a,b)=>b[3]-a[3])
  return <div className={'youshu'+(dark?' ysdark':'')}>
   {tab===0&&<><header><h2>有数</h2><Search/></header>
   <div className="ysblack"><small>资产总览 {stats[cat][0]}</small><strong>¥{stats[cat][1]}</strong><span>总资产 · 日均成本 ¥{stats[cat][2]}</span><div className="ysbar"><i style={{width:'50%'}}/><i style={{width:'8%',background:'#f5c542'}}/><i style={{width:'42%',background:'#999'}}/></div><small>服役中19 · 已退役3 · 已卖出16</small></div>
   <div className="yschips">{cats.map(c=><button key={c} className={cat===c?'on':''} onClick={()=>setCat(c)}>{c}</button>)}</div>
   <div className="yschips">{['全部','服役中','已退役','已卖出'].map(c=><button key={c} className={st===c?'on':''} onClick={()=>setSt(c)}>{c}</button>)}<button onClick={()=>setSheet('sort')}>排序</button><button onClick={()=>setSheet('filter')}>筛选</button><button onClick={()=>setMulti(!multi)}>{multi?'关闭多选':'多选'}</button></div>
   {multi&&<p>已选:{sel.length} <button onClick={()=>setSel(list.map(x=>x[0]))}>全选</button> 分享 删除 分类 标签 更多</p>}
-  <div className="ysgrid">{list.map(x=><article key={x[0]} onClick={()=>multi&&setSel(sel.includes(x[0])?sel.filter(s=>s!==x[0]):[...sel,x[0]])}><span className={'ysdot '+x[4]}/><small>{x[4]}</small><div className="ystile">{x[0][0]}</div><b>{x[0]}</b><small>¥{x[1].toFixed(2)} | {x[2]}天</small><strong>¥{x[3].toFixed(2)}<small>/天</small></strong>{x[0]==='MacBook Neo'&&<em>目标已达成</em>}</article>)}</div></>}
+  <div className="ysgrid">{list.map(x=><article key={x[0]} onClick={()=>multi?setSel(sel.includes(x[0])?sel.filter(s=>s!==x[0]):[...sel,x[0]]):setDetail(x)}><span className={'ysdot '+x[4]}/><small>{x[4]}</small><div className="ystile">{x[0][0]}</div><b>{x[0]}</b><small>¥{x[1].toFixed(2)} | {x[2]}天</small><strong>¥{x[3].toFixed(2)}<small>/天</small></strong>{x[0]==='MacBook Neo'&&<em>目标已达成</em>}</article>)}</div></>}
   {tab===1&&<><header><h2>心愿</h2></header><div className="ysblack"><small>心愿总值</small><strong>¥16196.00</strong><span>心愿数量 5</span></div>{wishes.map(w=><div className="ysrow" key={w[0]}><span className="ystile">{w[0][0]}</span><b>{w[0]}</b><strong>¥{w[1].toFixed(2)}</strong></div>)}</>}
   {tab===2&&<><header><h2>趋势 <small>洞悉</small></h2></header><div className="yschips">{['全部','本月','近7天','近30天','近90天'].map(c=><button key={c}>{c}</button>)}</div>
   <section className="yscard"><h3>智能发现</h3><p>最高日均成本 机械革命极光X 2025</p><p>最低日均成本 Ultanzi补光灯</p><p>持有最久 卡西欧G-SHOCK GA110-SL</p><p>保值率最高 佳能SX220HS</p></section>
@@ -35,6 +36,11 @@ export default function Youshu(){
   {sheet==='rank'&&serving.map(x=><div className="ysrow" key={x[0]}><b>{x[0]}</b><span>¥{x[3].toFixed(2)}/天</span></div>)}
   {!['sort','filter','rank'].includes(sheet)&&<p>{sheet}功能已就绪</p>}
   <button onClick={()=>setSheet('')}>关闭</button></div></div>}
-  <nav className="ysnav">{[[Wallet,'有数'],[Heart,'心愿'],[TrendingUp,'趋势'],[Settings,'设置']].map(([Icon,n],i)=><button key={n} className={tab===i?'on':''} onClick={()=>setTab(i)}><Icon size={22}/>{n}</button>)}<button className="ysplus" onClick={()=>setSheet('添加物品')}><Plus/></button></nav>
+  {detail&&<div className="ysdetail"><div className="ysdtop"><button onClick={()=>setDetail(null)}>✕</button><button onClick={()=>setEdit(!edit)}>✎</button></div><div className="ystile big">{detail[0][0]}</div><h2>{detail[0]}</h2><strong className="ysdaily">¥{detail[3].toFixed(2)}/天</strong><p>总价：¥{detail[1].toFixed(2)} | 已服役{detail[2]}天</p>
+<section className="yscard"><h3>日均成本</h3><svg viewBox="0 0 320 140" className="yschart"><path d={(()=>{let p='M0,130';for(let i=1;i<=20;i++){const d=Math.max(1,detail[2]*i/20),v=detail[1]/d,y=130-Math.min(120,Math.log10(v+1)*45);p+=' L'+(i*16)+','+y}return p})()} fill="none" stroke="#35c759" strokeWidth="3"/></svg><small>0 · 10 · 100 · 1k · 1w　今天</small></section>
+<section className="yscard"><div className="ysrow"><span>价格</span><b>¥{detail[1].toFixed(2)}</b></div><div className="ysrow"><span>类别</span><b>{detail[5]}</b></div><div className="ysrow"><span>购买日期</span><b>{new Date(Date.now()-detail[2]*864e5).toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'})}</b></div><div className="ysrow"><span>状态</span><b>{detail[4]}</b></div></section>
+{edit&&<section className="yscard"><label>名称<input defaultValue={detail[0]} id="ysname"/></label><label>价格<input defaultValue={detail[1]} id="ysprice" type="number"/></label><button onClick={()=>{const nd=data.map(x=>x[0]===detail[0]?[document.getElementById('ysname').value,+document.getElementById('ysprice').value,x[2],+document.getElementById('ysprice').value/x[2],x[4],x[5]]:x);setData(nd);localStorage.setItem('yy-youshu',JSON.stringify(nd));setDetail(nd.find(x=>x[2]===detail[2]));setEdit(false)}}>保存</button></section>}
+<button className="ysdel" onClick={()=>{if(confirm('确定删除 '+detail[0]+'？')){const nd=data.filter(x=>x!==detail&&x[0]!==detail[0]);setData(nd);localStorage.setItem('yy-youshu',JSON.stringify(nd));setDetail(null)}}}>删除</button></div>}
+<nav className="ysnav">{[[Wallet,'有数'],[Heart,'心愿'],[TrendingUp,'趋势'],[Settings,'设置']].map(([Icon,n],i)=><button key={n} className={tab===i?'on':''} onClick={()=>setTab(i)}><Icon size={22}/>{n}</button>)}<button className="ysplus" onClick={()=>setSheet('添加物品')}><Plus/></button></nav>
  </div>
 }
