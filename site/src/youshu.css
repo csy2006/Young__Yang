@@ -80,3 +80,9 @@ html,body{margin:0;padding:0}
 .ysblack{background:#111!important;color:#fff!important;border-radius:20px}
 .ysnav{left:50%!important;transform:translateX(-50%)!important;width:min(92vw,520px)!important}
 .ystile{font-size:28px;background:#f0f0ee;color:#555}
+.youshu{padding:20px 18px 120px}
+.ysblack{padding:24px;border-radius:24px;box-shadow:0 16px 40px #0003}
+.ysgrid{gap:14px}.ysgrid article{border-radius:20px;padding:16px;box-shadow:0 4px 18px #0000000d;border:1px solid #00000008}
+.yschips button{border-radius:999px;padding:9px 16px;box-shadow:0 2px 10px #0000000a}
+.yscard{border-radius:20px;box-shadow:0 4px 18px #0000000d}
+.ysnav{border-radius:999px;box-shadow:0 14px 40px #0002;padding:12px 20px}
