@@ -91,3 +91,5 @@
 .addesc{line-height:1.7;color:var(--muted)}.addesc button{color:var(--blue);margin-left:6px}
 .adbtns{display:flex;gap:12px;margin:16px 0}.adbtns button{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;padding:13px;border-radius:999px;background:var(--soft);font-weight:700}
 .admore{margin-top:20px}.adgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.adgrid span{color:var(--muted);font-size:13px}.adgrid b{display:block;color:var(--ink);font-size:16px;margin-top:4px}
+.adeschead{display:flex;justify-content:space-between;align-items:center}
+.adeschead button{color:var(--blue);font-size:14px}
