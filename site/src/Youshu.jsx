@@ -1,6 +1,7 @@
 import React,{useState} from 'react'
 import {Search,Plus,Heart,TrendingUp,Settings,Wallet,ChevronLeft} from 'lucide-react'
 import './youshu.css'
+import {openPage} from './routes'
 const items=[
 ['荣耀平板9',1499,1129,1.32,'服役中','电子终端'],['MacBook Neo',157.75,78,2.02,'已卖出','电子终端'],['小米金沙江磁吸充电宝',216.9,122,1.77,'服役中','未分类'],['剃须刀',12.88,135,.09,'服役中','未分类'],['腾龙18-300',194.96,9,21.66,'已卖出','Photograph'],['大疆Air3',254.98,9,28.33,'已卖出','Photograph'],['富士一次性胶片相机',99.75,167,.59,'服役中','Photograph'],['OPPO Pencil3 Pro',277.1,51,5.43,'已卖出','电子终端'],['OPPO Pad Mini',288.19,43,6.7,'已卖出','电子终端'],['铭匠AF 50mm F1.8',1,7,.14,'已卖出','Photograph'],['Ultanzi补光灯',79.15,1055,.07,'服役中','Photograph'],['OPPO Enco R3',60,529,.11,'服役中','电子终端'],['OPPO Find N2',252,120,2.1,'已卖出','电子终端'],['佳能SX220HS',120,656,.18,'已卖出','Photograph'],['Sony 55-210mm F3.5-6.3',250,705,.35,'已卖出','Photograph'],['卡西欧G-SHOCK GA110-SL',1390,4234,.32,'服役中','穿戴设备'],['云腾696三脚架',98.9,709,.13,'服役中','Photograph'],['佳能70D+腾龙18-200',301,167,1.8,'已卖出','Photograph'],['Xiaomi 1S口袋照片打印机',228.06,264,.86,'已卖出','Photograph'],['纽曼移动硬盘X2',215.82,535,.4,'服役中','电子终端'],['七工匠55mm F1.4 II',515,1240,.41,'服役中','Photograph'],['OPPO Find X8',808,257,3.14,'已卖出','电子终端'],['DJI Mini4 Pro',295,56,5.26,'已卖出','Photograph'],['索尼A6000',1250,920,1.35,'已卖出','Photograph'],['RICOHFLEX MODEL VII',353.7,354,.99,'服役中','Photograph'],['神牛TT520III',186.2,571,.32,'服役中','Photograph'],['QCY T17',37,1651,.02,'已退役','电子终端'],['小米Air2 SE',89,1204,.07,'已退役','电子终端'],['小米移动电源',111,1324,.08,'服役中','未分类'],['iPad 2017',999,2629,.37,'已退役','电子终端'],['Sony PZ 16-50',258,1251,.2,'服役中','Photograph'],['Sony ZVE-10',758,239,3.17,'已卖出','Photograph'],['OPPO Enco X3',472,321,1.47,'服役中','电子终端'],['小米手环9 Pro',248,492,.5,'服役中','穿戴设备'],['机械革命极光X 2025',5759.2,535,10.76,'服役中','电子终端'],['Redmi Pad SE',524,653,.8,'已卖出','电子终端'],['Redmi Note 10 Pro',850,1251,.67,'已卖出','电子终端'],['iPhone 14 Pro',3100,316,9.81,'服役中','电子终端']]
 const cats=['全部','电子终端','穿戴设备','Photograph','未分类']
@@ -15,7 +16,7 @@ export default function Youshu(){
  if(sort==='服役时长')list=[...list].sort((a,b)=>b[2]-a[2])
  const serving=data.filter(x=>x[4]==='服役中').sort((a,b)=>b[3]-a[3])
  return <div className={'youshu'+(dark?' ysdark':'')}>
-  {tab===0&&<><header><h2>有数</h2><Search/></header>
+  {tab===0&&<><header><button onClick={()=>openPage('today')} aria-label="返回片段">‹ 返回</button><h2>有数</h2><Search/></header>
   <div className="ysblack"><small>资产总览 {stats[cat][0]}</small><strong>¥{stats[cat][1]}</strong><span>总资产 · 日均成本 ¥{stats[cat][2]}</span><div className="ysbar"><i style={{width:'50%'}}/><i style={{width:'8%',background:'#f5c542'}}/><i style={{width:'42%',background:'#999'}}/></div><small>服役中19 · 已退役3 · 已卖出16</small></div>
   <div className="yschips">{cats.map(c=><button key={c} className={cat===c?'on':''} onClick={()=>setCat(c)}>{c}</button>)}</div>
   <div className="yschips">{['全部','服役中','已退役','已卖出'].map(c=><button key={c} className={st===c?'on':''} onClick={()=>setSt(c)}>{c}</button>)}<button onClick={()=>setSheet('sort')}>排序</button><button onClick={()=>setSheet('filter')}>筛选</button><button onClick={()=>setMulti(!multi)}>{multi?'关闭多选':'多选'}</button></div>
