@@ -46,3 +46,5 @@
 .ysdetail p{color:#777}
 .ysnav button{font-size:12px}
 .yschips button{font-size:15px}
+.ysgrid article em{font-style:normal;font-size:12px;color:#fff;background:#35c759;border-radius:6px;padding:3px 8px;width:fit-content}
+.youshu,.youshu button,.youshu input,.youshu select,.youshu textarea{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif!important}

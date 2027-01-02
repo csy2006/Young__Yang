@@ -190,6 +190,7 @@ function GithubToast(){
 }
 
 function App(){
+ const route=useRoute(),ys=route==='youshu'
  const [en,language]=useState(read('yy-en')),[dark,set]=useState(()=>localStorage.getItem('yy-theme')==='dark'||(localStorage.getItem('yy-theme')!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)),reduced=useReducedMotion()
  useEffect(()=>{document.documentElement.lang=en?'en':'zh-CN';document.documentElement.dataset.mode=dark?'dark':'light'
  document.querySelector('meta[name=theme-color]').content=dark?'#101114':'#fafafa'
@@ -202,8 +203,8 @@ function App(){
   document.startViewTransition(()=>flushSync(()=>{root.dataset.mode=dark?'light':'dark';set(!dark)}))
  }
  return <MotionConfig reducedMotion={rows("个人资料")[0]?.motion==="少"?"always":"user"}><Locale.Provider value={+en}>
- <Header night={dark} theme={change} language={()=>language(!en)}/>
- <Pages/><React.Suspense fallback={null}><Hub/></React.Suspense><Buddy/><GithubToast/><React.Suspense fallback={null}><MusicPlayer/></React.Suspense>
+ {!ys&&<Header night={dark} theme={change} language={()=>language(!en)}/>}
+ <Pages/>{!ys&&<><React.Suspense fallback={null}><Hub/></React.Suspense><Buddy/></>}<GithubToast/><React.Suspense fallback={null}><MusicPlayer/></React.Suspense>
  </Locale.Provider></MotionConfig>
 }
 load().then(addPrints).then(setup).then(()=>{createRoot(document.getElementById('root')).render(<App/>);const prefetch=()=>{import('./Gallery');import('./Life');import('./Plus')};if('requestIdleCallback'in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500)})
