@@ -27,3 +27,7 @@
 .ysed textarea{width:100%;min-height:70px;border:1px solid #ddd;border-radius:10px;padding:10px}
 .youshu{position:fixed;inset:0;z-index:90;overflow:auto;border-radius:0;padding-bottom:110px}
 .ysnav{position:fixed;left:14px;right:14px;bottom:18px;z-index:91}
+.youshu{z-index:999;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.youshu *{font-family:inherit}
+.ysnav{z-index:1000}
+.ysdetail{z-index:1001}.ysed{z-index:1002}.yssheet{z-index:1003}
