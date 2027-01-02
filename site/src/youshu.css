@@ -91,3 +91,7 @@ html,body{margin:0;padding:0}
 .youshu header{background:transparent!important}
 .ysnav{left:18px!important;transform:none!important;width:calc(100vw - 110px)!important;max-width:460px}
 @media(min-width:700px){.ysnav{left:calc(50% - 260px)!important}.ysplus{right:calc(50% - 330px)}}
+.ysnav{left:12px!important;right:84px!important;width:auto!important;max-width:none!important;transform:none!important;display:flex!important}
+.ysnav button{flex:1}
+.ysplus{right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 14px)!important}
+@media(min-width:700px){.ysnav{left:calc(50% - 260px)!important;right:calc(50% - 188px)!important}.ysplus{right:calc(50% - 260px)!important}}
