@@ -97,3 +97,6 @@ html,body{margin:0;padding:0}
 @media(min-width:700px){.ysnav{left:calc(50% - 260px)!important;right:calc(50% - 188px)!important}.ysplus{right:calc(50% - 260px)!important}}
 .ysplus{flex:none!important}
 .ysnav{translate:none!important;left:12px!important;right:84px!important}
+.ysplus{position:fixed!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 18px)!important;width:62px!important;height:62px!important;translate:none!important;transform:none!important;margin:0!important}
+.ysnav{bottom:calc(env(safe-area-inset-bottom) + 18px)!important;right:86px!important;height:62px;align-items:center}
+@media(min-width:700px){.ysplus{right:calc(50% - 260px)!important}.ysnav{right:calc(50% - 186px)!important}}
