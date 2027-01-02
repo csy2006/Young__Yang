@@ -73,3 +73,10 @@ html,body{margin:0;padding:0}
 .youshu header{margin-top:0;padding-top:6px}
 .ysnav{gap:8px;justify-content:space-between;padding:10px 18px}
 .ysnav button{min-width:56px}
+.youshu{background:#f4f4f2!important;color:#111!important}
+.youshu.ysdark{background:#151515!important;color:#f2f2f2!important}
+.ysgrid article,.yscard{background:#fff!important;color:#111!important}
+.ysdark .ysgrid article,.ysdark .yscard{background:#222!important;color:#f2f2f2!important}
+.ysblack{background:#111!important;color:#fff!important;border-radius:20px}
+.ysnav{left:50%!important;transform:translateX(-50%)!important;width:min(92vw,520px)!important}
+.ystile{font-size:28px;background:#f0f0ee;color:#555}

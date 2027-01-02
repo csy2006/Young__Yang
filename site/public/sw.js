@@ -1,4 +1,4 @@
-const name='young-v10'
+const name='young-v11'
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['/', '/img/mascot.webp','/img/coast.webp','/img/avatar.webp'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
