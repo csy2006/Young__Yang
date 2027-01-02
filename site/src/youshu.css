@@ -1,0 +1,16 @@
+.youshu{background:#f4f4f2;color:#111;border-radius:24px;padding:18px 14px 96px;position:relative;min-height:70vh}
+.youshu.ysdark{background:#151515;color:#f2f2f2}
+.youshu header{display:flex;justify-content:space-between;align-items:center}
+.ysblack{background:#111;color:#fff;border-radius:20px;padding:20px;display:grid;gap:8px;margin:12px 0}
+.ysblack strong{font-size:36px}.ysbar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#333}.ysbar i{background:#35c759;display:block}
+.yschips{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.yschips button{flex:none;padding:8px 14px;border-radius:999px;background:#fff;color:#111}.ysdark .yschips button{background:#262626;color:#fff}.yschips button.on{background:#35c759;color:#fff}
+.ysgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ysgrid article{background:#fff;border-radius:18px;padding:14px;display:grid;gap:6px}.ysdark .ysgrid article,.ysdark .yscard{background:#222}
+.ystile{width:52px;height:52px;border-radius:14px;background:#e8f6ec;color:#1d9e4b;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.ysdot{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}.ysdot.服役中{background:#35c759}.ysdot.已退役{background:#f5c542}
+.ysrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid #0001;background:none;color:inherit}
+.yscard{background:#fff;border-radius:18px;padding:16px;margin:12px 0}
+.yspro{background:linear-gradient(120deg,#35c759,#7ee2a0);color:#fff;padding:20px;border-radius:18px;font-weight:800}
+.ysnav{position:sticky;bottom:76px;display:flex;justify-content:space-around;background:#fff;border-radius:999px;padding:10px;margin-top:20px;box-shadow:0 8px 30px #0002}.ysdark .ysnav{background:#262626}
+.ysnav button{display:grid;justify-items:center;gap:2px;color:#888}.ysnav button.on{color:#1d9e4b}
+.ysplus{width:52px;height:52px;border-radius:50%;background:#35c759!important;color:#fff!important;display:grid;place-items:center}
+.yssheet{position:fixed;inset:0;background:#0007;z-index:99;display:grid;align-items:end}.yssheet>div{background:#fff;color:#111;border-radius:24px 24px 0 0;padding:20px;max-height:80vh;overflow:auto}

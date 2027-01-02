@@ -1,9 +1,9 @@
 import {useSyncExternalStore} from 'react'
 import {flushSync} from 'react-dom'
 export const pages=['home','work','life','music','about']
-export const extras=['music','photo','notes','places','today','weibo']
-export const interests=['today','weibo','life','photo','notes','places','lab']
-export const sections=[['日常','Today'],['白敬亭','Bai'],['动态','Feed'],['摄影','Photo'],['手记','Notes'],['足迹','Places'],['实验室','Lab']]
+export const extras=['music','photo','notes','places','today','weibo','youshu']
+export const interests=['today','weibo','life','photo','notes','places','lab','youshu']
+export const sections=[['日常','Today'],['白敬亭','Bai'],['动态','Feed'],['摄影','Photo'],['手记','Notes'],['足迹','Places'],['实验室','Lab'],['有数','Assets']]
 export const stories=['pixelcraft','coffee-map','prismden','ashen-moon']
 export const cameras=['cam-a6000','cam-zve10','cam-70d','cam-ricoh']
 const offline=Boolean(window.embeddedArt)||location.protocol==='file:'

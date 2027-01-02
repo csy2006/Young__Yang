@@ -3,6 +3,7 @@ import {Moments,Footprints} from './Today'
 const Playlist=React.lazy(()=>import('./Playlist'))
 const MusicLinks=React.lazy(()=>import('./Plus').then(m=>({default:m.MusicLinks})))
 const Journal=React.lazy(()=>import('./Plus').then(m=>({default:m.Journal})))
+const Youshu=React.lazy(()=>import('./Youshu'))
 const Preset=React.lazy(()=>import('./Plus').then(m=>({default:m.Preset})))
 import {Entries,data} from './cms'
 import React,{useState,useMemo,useEffect,useRef} from 'react'
@@ -82,6 +83,6 @@ function Notes(){
  <AnimatePresence initial={false}>{open===n&&<motion.div className="note-body" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.25}}><p>{a[i]}</p><p>{b[i]}</p><button className="all-work" onClick={()=>openPage(dailyLinks[n])}>{[i?'Browse cafés':'去挑咖啡',i?'Visit the shelf':'去看歌单',i?'Try framing':'去试试构图'][n]}</button></motion.div>}</AnimatePresence></div>)}</div>
 }
 export function Life({index,children}){
- const i=useLang(),Part=[null,null,Moments,Photo,Notes,Footprints,null][index]
+ const i=useLang(),Part=[null,null,Moments,Photo,Notes,Footprints,null,()=><React.Suspense fallback={null}><Youshu/></React.Suspense>][index]
  return <section className="wrap life"><div className="heading"><h2><Star/>{i?'Off the clock':'我的日常'}</h2><Segment cls="topics" name={i?'Topics':'生活栏目'} value={index} onChange={n=>openPage(interests[n])} items={sections.map(s=>({name:s[i]}))}/></div>{index===2||index===3?<ExhibitLink/>:null}{index===3&&<React.Suspense fallback={null}><Journal photos/></React.Suspense>}{Part?<Part/>:children}{index===3&&<React.Suspense fallback={null}><Preset/></React.Suspense>}{index===5&&<details className="walks"><summary>汕头咖啡散步 · 48 家</summary><CoffeeList/></details>}</section>
 }
