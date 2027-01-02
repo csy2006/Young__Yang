@@ -105,3 +105,5 @@ html,body{margin:0;padding:0}
 .ysplus{position:static!important;width:64px!important;height:64px!important;flex:none}
 .yspill{flex:1;display:flex;background:#ffffffcc;backdrop-filter:blur(18px);border-radius:999px;box-shadow:0 14px 40px #0002;border:1px solid #0001}
 .yspill button{flex:1;background:transparent!important}
+.ysnav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important}
+.ysplus{position:relative!important;inset:auto!important}
